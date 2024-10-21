@@ -1,6 +1,6 @@
-package org.messanger.models;
+package org.messanger;
 
-public class PseudoManager {
+public class ContactManager {
     private String pseudo = "";
 
     public String getPseudo() { return pseudo; }

@@ -1,11 +1,13 @@
 package org.messanger.models;
 
+import org.messanger.ContactManager;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-class PseudoManagerTest {
+class ContactManagerTest {
     @org.junit.jupiter.api.Test
     void changePseudo() {
-        PseudoManager pseudo = new PseudoManager();
+        ContactManager pseudo = new ContactManager();
         assertDoesNotThrow(() -> pseudo.changePseudo("AAA"));
         assertEquals("AAA", pseudo.getPseudo());
     }
