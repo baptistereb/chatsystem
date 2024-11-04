@@ -1,7 +1,7 @@
 package org.messanger;
 
-public class DiscoverNetwork {
-    public static void DiscoverNetwork() {
+public class DiscoverNetwork extends Thread {
+    public DiscoverNetwork(User me) {
 
     }
 }
