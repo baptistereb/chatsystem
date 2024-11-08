@@ -28,8 +28,6 @@ public class DiscoverNetwork extends Thread {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Choisissez un pseudo : ");
         this.my_pseudo = scanner.nextLine();
-        scanner.close();
-
         Sender.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_reception);
     }
 }
