@@ -5,16 +5,21 @@ import org.messanger.data.User;
 import java.util.UUID;
 
 public class DiscoverNetwork extends Thread {
-    private final int port_discovery = 31337;
+    private final int port_discovery_emission = 31337;
+    private final int port_discovery_reception = 31337;
+    private final int port_clavardage_reception = 31415;
+    private final String my_uid = UUID.randomUUID().toString();
+    private String my_pseudo = "yo";
 
     public DiscoverNetwork() throws Exception {
-        User me = new User("pseudo", UUID.randomUUID().toString(), "127.0.0.1", 34567);
         ContactManager contactList = new ContactManager();
-        UDPReceiver Receiver = new UDPReceiver(port_discovery,contactList);
+
+        UDPReceiver Receiver = new UDPReceiver(port_discovery_reception, contactList);
+
         Receiver.start();
 
         UDPSender test = new UDPSender(31338);
 
-        //test.sendMessage("SCREAM_WHO_AM_I 34567 "+me.getID().toString()+" "+me.getUsername(),"192.168.40.255", port_discovery);
+        test.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_emission);
     }
 }
