@@ -37,7 +37,7 @@ public class UDPReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
-            System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"]" + received);
+            System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
             parseMessage(received, inPacket.getAddress().toString());
         }
         socket.close();
