@@ -16,7 +16,7 @@ public class UDPSender {
         buf = msg.getBytes();
     }
 
-    public void sendMessage(String message, User recipient) throws Exception {
+    public void sendMessage(String message, String IPaddress, int port) throws Exception {
         DatagramSocket socket = new DatagramSocket(12346);
 
         if(message.length() <= 1024) {
@@ -26,11 +26,11 @@ public class UDPSender {
         }
 
         DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
-        InetAddress senderAddress = InetAddress.getByName(recipient.getIP());
-        DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, recipient.getPort());
+        InetAddress senderAddress = InetAddress.getByName(IPaddress);
+        DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, port);
         socket.send(outPacket);
 
-        System.out.println("[NetworkSender] [/127.0.0.1:"+this.listeningPort+"] -> ["+senderAddress+":"+recipient.getPort()+"]" + message);
+        System.out.println("[NetworkSender] [/127.0.0.1:"+this.listeningPort+"] -> ["+IPaddress+":"+port+"]" + message);
 
         socket.close();
     }
