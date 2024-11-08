@@ -1,5 +1,4 @@
-package org.messanger.controllers;
-import org.messanger.models.User;
+package org.messanger.data;
 
 import java.util.HashMap;
 import java.util.Map;

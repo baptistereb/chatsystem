@@ -1,12 +1,14 @@
-package org.messanger.models;
+package org.messanger.Discovery;
+
+import org.messanger.data.User;
 
 import java.net.*;
 
-public class NetworkSender {
+public class UDPSender {
     private static byte[] buf = new byte[1024];
     private int listeningPort;
 
-    public NetworkSender(int port) {
+    public UDPSender(int port) {
         this.listeningPort = port;
     }
 
@@ -31,7 +33,5 @@ public class NetworkSender {
         System.out.println("[NetworkSender] [/127.0.0.1:"+this.listeningPort+"] -> ["+senderAddress+":"+recipient.getPort()+"]" + message);
 
         socket.close();
-
-        System.out.println("end");
     }
 }

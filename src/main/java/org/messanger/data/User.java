@@ -1,4 +1,4 @@
-package org.messanger.models;
+package org.messanger.data;
 
 public class User {
     private String username;

@@ -1,6 +1,6 @@
 package org.messanger.models;
 
-import org.messanger.controllers.ContactManager;
+import org.messanger.data.ContactManager;
 
 import static org.junit.jupiter.api.Assertions.*;
 

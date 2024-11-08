@@ -1,11 +1,11 @@
-package org.messanger.models;
+package org.messanger.Discovery;
 import java.io.IOException;
 import java.net.*;
 
-public class NetworkReceiver extends Thread {
+public class UDPReceiver extends Thread {
     private int listeningPort;
 
-    public NetworkReceiver(int port) {
+    public UDPReceiver(int port) {
         this.listeningPort = port;
         this.setName("NetworkReceiver");
     }
@@ -14,7 +14,7 @@ public class NetworkReceiver extends Thread {
     public void run() {
         DatagramSocket socket = null;
         try {
-            socket = new DatagramSocket(12345);
+            socket = new DatagramSocket(this.listeningPort);
         } catch (SocketException e) {
             throw new RuntimeException(e);
         }
