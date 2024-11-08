@@ -10,9 +10,8 @@ public class NetworkSender {
         buf = msg.getBytes();
     }
 
-    public static void sendMessage(String message, User recipient) throws Exception {
+    public void sendMessage(String message, User recipient) throws Exception {
         DatagramSocket socket = new DatagramSocket(12346);
-        boolean running = true;
 
         if(message.length() <= 1024) {
             setMsg(message);
@@ -20,12 +19,13 @@ public class NetworkSender {
             throw new Exception("Message too long");
         }
 
-        while (running) {
-            DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
-            InetAddress senderAddress = InetAddress.getByName(recipient.getIP());
-            DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, recipient.getPort());
-            socket.send(outPacket);
-        }
+        DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
+        InetAddress senderAddress = InetAddress.getByName(recipient.getIP());
+        DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, recipient.getPort());
+        socket.send(outPacket);
+
+        System.out.println("[NetworkSender] [/127.0.0.1:"+this.listeningPort+"] -> ["+senderAddress+":"+recipient.getPort()+"]" + message);
+
         socket.close();
 
         System.out.println("end");
