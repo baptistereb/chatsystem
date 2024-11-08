@@ -3,7 +3,7 @@ import java.util.Objects;
 
 public class User {
     private String username;
-    private final String uuid;
+    private String uuid;
     private String ip;
     private int port;
 
@@ -45,5 +45,17 @@ public class User {
         if (obj == null || getClass() != obj.getClass()) return false;
         User user = (User) obj;
         return Objects.equals(uuid, user.uuid);
+    }
+
+    public void setIp(String ip) {
+        this.ip = ip;
+    }
+
+    public void setPort(int port) {
+        this.port = port;
+    }
+
+    public void setUuid(String newUuid) {
+        this.uuid = newUuid;
     }
 }

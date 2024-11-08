@@ -2,24 +2,34 @@ package org.messanger.Discovery;
 import org.messanger.data.ContactManager;
 import org.messanger.data.User;
 
+import java.util.Scanner;
 import java.util.UUID;
 
 public class DiscoverNetwork extends Thread {
     private final int port_discovery_emission = 31337;
-    private final int port_discovery_reception = 31337;
+    private final int port_discovery_reception = 31338;
     private final int port_clavardage_reception = 31415;
     private final String my_uid = UUID.randomUUID().toString();
     private String my_pseudo = "yo";
+    private UDPSender Sender;
+    private UDPReceiver Receiver;
 
     public DiscoverNetwork() throws Exception {
         ContactManager contactList = new ContactManager();
-
-        UDPReceiver Receiver = new UDPReceiver(port_discovery_reception, contactList);
+        Sender = new UDPSender(port_discovery_emission);
+        Receiver = new UDPReceiver(port_discovery_reception, contactList, Sender, this);
 
         Receiver.start();
 
-        UDPSender test = new UDPSender(31338);
+        askPseudo();
+    }
 
-        test.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_emission);
+    public void askPseudo() throws Exception {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Choisissez un pseudo : ");
+        this.my_pseudo = scanner.nextLine();
+        scanner.close();
+
+        Sender.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_emission);
     }
 }

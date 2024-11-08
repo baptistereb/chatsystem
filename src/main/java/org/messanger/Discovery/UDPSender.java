@@ -6,10 +6,10 @@ import java.net.*;
 
 public class UDPSender {
     private static byte[] buf = new byte[1024];
-    private int listeningPort;
+    private int sendingPort;
 
     public UDPSender(int port) {
-        this.listeningPort = port;
+        this.sendingPort = port;
     }
 
     private static void setMsg(String msg) {
@@ -17,9 +17,9 @@ public class UDPSender {
     }
 
     public void sendMessage(String message, String IPaddress, int port) throws Exception {
-        DatagramSocket socket = new DatagramSocket(12346);
+        DatagramSocket socket = new DatagramSocket(sendingPort);
 
-        if(message.length() <= 1024) {
+        if(message.length() <= 256) {
             setMsg(message);
         } else {
             throw new Exception("Message too long");
@@ -30,7 +30,7 @@ public class UDPSender {
         DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, port);
         socket.send(outPacket);
 
-        System.out.println("[NetworkSender] [/127.0.0.1:"+this.listeningPort+"] -> ["+IPaddress+":"+port+"] : " + message);
+        System.out.println("[NetworkSender] [/127.0.0.1:"+this.sendingPort+"] -> ["+IPaddress+":"+port+"] : " + message);
 
         socket.close();
     }

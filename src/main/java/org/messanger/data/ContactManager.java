@@ -1,6 +1,7 @@
 package org.messanger.data;
 
 import java.util.HashMap;
+import java.util.InvalidPropertiesFormatException;
 import java.util.Map;
 
 
@@ -27,15 +28,52 @@ public class ContactManager {
         return contactList.get(uuid);
     }
 
-    public synchronized boolean isUserKnown(User user) {
-       for (User contact : contactList.values()) {
-            if ( contact.equals(user) ||
-                    (contact.getPort() == user.getPort() && contact.getIP().equals(user.getIP())) ||
-                    contact.getUsername().equals(user.getUsername())) {
-                return true;
+    public synchronized boolean isUserKnown(User user) throws AlreadyTakenUsernameException {
+        for (User contact : contactList.values()) {
+            if (contact.getUsername().equals(user.getUsername())) {
+                if (contact.equals(user)) {
+                    //meme personne , on update l'ip/port dans le doute
+                    updateIPPort(contact.getID(), user.getIP(), user.getPort());
+                    return true;
+                } else {
+                    //Quelqu'un d'autre essaye de prendre un pseudo déjà pris
+                    throw new AlreadyTakenUsernameException("Username already taken");
+                }
+            } else {
+                //pas le meme pseudo
+                if (contact.equals(user)) {
+                    //meme personne , on update l'ip/port+ username dans le doute
+                    updateIPPort(contact.getID(), user.getIP(), user.getPort());
+                    updateUsername(contact.getID(), user.getUsername());
+                    return true;
+                } else if (contact.getIP().equals(user.getIP()) && contact.getPort() == user.getPort()) {
+                    //Autre session sur meme IP meme Port
+                    updateUuid(user.getIP(), user.getPort(), user.getID());
+                    updateUsername(user.getID(), user.getUsername());
+                    return true;
+                }
             }
         }
         return false;
+    }
+
+    public synchronized  void updateUsername(String uuid, String username) {
+        User user = contactList.get(uuid);
+        user.setUsername(username);
+    }
+
+    public synchronized  void updateIPPort(String uuid, String ip, int port) {
+        User user = contactList.get(uuid);
+        user.setIp(ip);
+        user.setPort(port);
+    }
+
+    public synchronized  void updateUuid(String IP, int port, String newUuid) {
+        for (User user : contactList.values()) {
+            if (user.getIP().equals(IP) && user.getPort() == port) {
+                user.setUuid(newUuid);
+            }
+        }
     }
 
     public synchronized void showContacts() {
@@ -50,7 +88,7 @@ public class ContactManager {
         contactList.clear();
     }
 
-    public synchronized void addUniqueContact(User user) {
+    public synchronized void addUniqueContact(User user) throws AlreadyTakenUsernameException {
         if (! this.isUserKnown(user)){
             this.addContact(user);
         }

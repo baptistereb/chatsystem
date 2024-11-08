@@ -1,7 +1,7 @@
 package org.messanger.Discovery;
 import org.messanger.data.ContactManager;
 import org.messanger.data.User;
-
+import org.messanger.Discovery.UDPSender;
 import java.io.IOException;
 import java.net.*;
 import java.util.UUID;
@@ -9,11 +9,15 @@ import java.util.UUID;
 public class UDPReceiver extends Thread {
     private int listeningPort;
     private ContactManager contactList ;
+    private UDPSender sender;
+    private DiscoverNetwork discovernetwork;
 
-    public UDPReceiver(int port, ContactManager CL) {
+    public UDPReceiver(int port, ContactManager CL, UDPSender Sender, DiscoverNetwork dn) {
         this.listeningPort = port;
         this.setName("NetworkReceiver");
         this.contactList= CL;
+        this.sender = Sender;
+        this.discovernetwork = dn;
     }
 
     @Override
@@ -54,7 +58,15 @@ public class UDPReceiver extends Thread {
                     String pseudo = parts[3];
                     if (!pseudo.isEmpty()) {
                         User user = new User(pseudo, uuid.toString(),IP, port);
-                        contactList.addUniqueContact(user);
+                        try {
+                            contactList.addUniqueContact(user);
+                        } catch (Exception e) {
+                           try {
+                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, port);
+                            } catch (Exception e1) {
+                                System.out.println("Reject : User already known but impossible to send message.");
+                            }
+                        }
                     } else {
                         System.out.println("Reject : Invalid pseudo.");
                     }
@@ -66,7 +78,16 @@ public class UDPReceiver extends Thread {
             } else {
                 System.out.println("Reject : Incorrect number of parameters in message.");
             }
-        } else {
+        } else if(parts[0].equalsIgnoreCase("WAIT_A_MINUTE_WHO_ARE_YOU")) {
+            System.out.println("Reject : User already known.");
+            try {
+                discovernetwork.askPseudo();
+            }
+            catch (Exception e) {
+                System.err.println("Pseudo error.");
+                System.exit(1);
+            }
+        }else{
             System.out.println("Reject : Message type is not SCREAM_WHO_AM_I.");
         }
     }
