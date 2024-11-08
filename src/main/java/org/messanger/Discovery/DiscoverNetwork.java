@@ -30,6 +30,6 @@ public class DiscoverNetwork extends Thread {
         this.my_pseudo = scanner.nextLine();
         scanner.close();
 
-        Sender.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_emission);
+        Sender.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_reception);
     }
 }

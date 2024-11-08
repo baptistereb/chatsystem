@@ -57,12 +57,17 @@ public class UDPReceiver extends Thread {
                     UUID uuid = UUID.fromString(parts[2]);
                     String pseudo = parts[3];
                     if (!pseudo.isEmpty()) {
-                        User user = new User(pseudo, uuid.toString(),IP, port);
+                        User user = new User(pseudo, uuid.toString(),IP, listeningPort);
                         try {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
                            try {
-                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, port);
+                               System.out.println(IP);
+                               System.out.println(listeningPort);
+                               if(IP.charAt(0)=='/') {
+                                      IP = IP.substring(1);
+                               }
+                               sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
                             } catch (Exception e1) {
                                 System.out.println("Reject : User already known but impossible to send message.");
                             }
