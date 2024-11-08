@@ -9,11 +9,13 @@ import java.util.UUID;
 public class Main {
     public static void main(String[] args) throws Exception {
         User me = new User("pseudo", UUID.randomUUID().toString(), "127.0.0.1", 34567);
-        User le = new User("Leandro", UUID.randomUUID().toString(), "192.168.40.127", 12345);
-        NetworkReceiver Receiver = new NetworkReceiver(12345);
+        NetworkReceiver Receiver = new NetworkReceiver(me.getPort());
         Receiver.start();
-        //DiscoverNetwork discoverNetwork = new DiscoverNetwork(me);
-        NetworkSender test = new NetworkSender();
+        DiscoverNetwork discoverNetwork = new DiscoverNetwork(me, );
+
+        /*NetworkSender test = new NetworkSender(12345);
+        User le = new User("Leandro", UUID.randomUUID().toString(), "192.168.40.127", 12345);
         test.sendMessage("yo le L",le);
+        */
     }
 }

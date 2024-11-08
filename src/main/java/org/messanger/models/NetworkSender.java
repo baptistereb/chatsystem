@@ -4,7 +4,11 @@ import java.net.*;
 
 public class NetworkSender {
     private static byte[] buf = new byte[1024];
-    private final int listeningPort = 12345;
+    private int listeningPort;
+
+    public NetworkSender(int port) {
+        this.listeningPort = port;
+    }
 
     private static void setMsg(String msg) {
         buf = msg.getBytes();
