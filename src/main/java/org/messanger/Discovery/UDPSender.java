@@ -34,4 +34,8 @@ public class UDPSender {
 
         socket.close();
     }
+
+    public void broadcastMessage(String message, int port) throws Exception {
+        this.sendMessage(message, "255.255.255.255", port);
+    }
 }
