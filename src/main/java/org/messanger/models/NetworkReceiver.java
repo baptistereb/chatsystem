@@ -31,7 +31,7 @@ public class NetworkReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
-            System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] " + received);
+            System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"]" + received);
         }
         socket.close();
         System.out.println("end listening");
