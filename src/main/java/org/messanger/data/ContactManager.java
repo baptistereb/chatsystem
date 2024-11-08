@@ -29,19 +29,20 @@ public class ContactManager {
 
     public synchronized boolean isUserKnown(User user) {
        for (User contact : contactList.values()) {
-            if (contact.getID().equals(user.getID()) ||
+            if ( contact.equals(user) ||
                     (contact.getPort() == user.getPort() && contact.getIP().equals(user.getIP())) ||
                     contact.getUsername().equals(user.getUsername())) {
                 return true;
             }
         }
-        return false; 
+        return false;
     }
 
     public synchronized void showContacts() {
         System.out.println("Contacts:");
+        System.out.println("ID Username IP Port");
         for (Map.Entry<String, User> entry : contactList.entrySet()) {
-            System.out.println(entry.getValue().getUsername() + " " + entry.getValue().getIP() + " " + entry.getValue().getPort());
+            System.out.println(entry.getValue().getID() + " " +entry.getValue().getUsername() + " " + entry.getValue().getIP() + " " + entry.getValue().getPort());
         }
     }
 
@@ -52,8 +53,8 @@ public class ContactManager {
     public synchronized void addUniqueContact(User user) {
         if (! this.isUserKnown(user)){
             this.addContact(user);
-            this.showContacts();
         }
+        this.showContacts();
     }
 
 
