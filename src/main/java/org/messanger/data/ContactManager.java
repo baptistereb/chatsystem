@@ -27,8 +27,34 @@ public class ContactManager {
         return contactList.get(uuid);
     }
 
-    public synchronized boolean isUserKnown(String uuid) {
-        return contactList.containsKey(uuid);
+    public synchronized boolean isUserKnown(User user) {
+       for (User contact : contactList.values()) {
+            if (contact.getID().equals(user.getID()) ||
+                    (contact.getPort() == user.getPort() && contact.getIP().equals(user.getIP())) ||
+                    contact.getUsername().equals(user.getUsername())) {
+                return true;
+            }
+        }
+        return false; 
     }
+
+    public synchronized void showContacts() {
+        System.out.println("Contacts:");
+        for (Map.Entry<String, User> entry : contactList.entrySet()) {
+            System.out.println(entry.getValue().getUsername() + " " + entry.getValue().getIP() + " " + entry.getValue().getPort());
+        }
+    }
+
+    public synchronized void clear() {
+        contactList.clear();
+    }
+
+    public synchronized void addUniqueContact(User user) {
+        if (! this.isUserKnown(user)){
+            this.addContact(user);
+            this.showContacts();
+        }
+    }
+
 
 }
