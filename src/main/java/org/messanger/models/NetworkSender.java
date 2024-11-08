@@ -1,5 +1,5 @@
-package org.messanger;
-import java.io.IOException;
+package org.messanger.models;
+
 import java.net.*;
 
 public class NetworkSender {

@@ -1,5 +1,8 @@
 package org.messanger;
-import org.messanger.*;
+import org.messanger.controllers.DiscoverNetwork;
+import org.messanger.models.NetworkReceiver;
+import org.messanger.models.User;
+
 import java.util.UUID;
 
 public class Main {

@@ -1,4 +1,4 @@
-package org.messanger;
+package org.messanger.models;
 import java.io.IOException;
 import java.net.*;
 
@@ -7,6 +7,7 @@ public class NetworkReceiver extends Thread {
 
     public NetworkReceiver(int port) {
         this.listeningPort = port;
+        this.setName("NetworkReceiver");
     }
 
     @Override
@@ -30,7 +31,7 @@ public class NetworkReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
-            System.out.println("Received : " + received);
+            System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] " + received);
         }
         socket.close();
         System.out.println("end listening");
