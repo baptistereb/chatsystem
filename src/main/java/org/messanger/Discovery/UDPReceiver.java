@@ -62,8 +62,6 @@ public class UDPReceiver extends Thread {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
                            try {
-                               System.out.println(IP);
-                               System.out.println(listeningPort);
                                if(IP.charAt(0)=='/') {
                                       IP = IP.substring(1);
                                }
@@ -89,7 +87,7 @@ public class UDPReceiver extends Thread {
                 discovernetwork.askPseudo();
             }
             catch (Exception e) {
-                System.err.println("Pseudo error.");
+                System.err.println(e);
                 System.exit(1);
             }
         }else{
