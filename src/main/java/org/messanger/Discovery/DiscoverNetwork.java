@@ -17,11 +17,12 @@ public class DiscoverNetwork extends Thread {
     public DiscoverNetwork() throws Exception {
         ContactManager contactList = new ContactManager();
         Sender = new UDPSender(port_discovery_emission);
-        Receiver = new UDPReceiver(port_discovery_reception, contactList, Sender, this);
+        Receiver = new UDPReceiver(port_discovery_reception, port_clavardage_reception, contactList, Sender, this);
 
         Receiver.start();
 
         askPseudo();
+        Sender.broadcastMessage("KNOCK_KNOCK", port_discovery_reception);
     }
 
     public void askPseudo() throws Exception {
@@ -29,5 +30,13 @@ public class DiscoverNetwork extends Thread {
         System.out.print("Choisissez un pseudo : ");
         this.my_pseudo = scanner.nextLine();
         Sender.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_reception);
+    }
+
+    public String getMyPseudo() {
+        return my_pseudo;
+    }
+
+    public String getUUID() {
+        return my_uid;
     }
 }

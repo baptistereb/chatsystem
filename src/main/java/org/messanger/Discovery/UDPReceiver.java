@@ -8,12 +8,14 @@ import java.util.UUID;
 
 public class UDPReceiver extends Thread {
     private int listeningPort;
+    private int clavardageReception;
     private ContactManager contactList ;
     private UDPSender sender;
     private DiscoverNetwork discovernetwork;
 
-    public UDPReceiver(int port, ContactManager CL, UDPSender Sender, DiscoverNetwork dn) {
+    public UDPReceiver(int port, int port_clavardage_reception, ContactManager CL, UDPSender Sender, DiscoverNetwork dn) {
         this.listeningPort = port;
+        this.clavardageReception = port_clavardage_reception;
         this.setName("NetworkReceiver");
         this.contactList= CL;
         this.sender = Sender;
@@ -50,6 +52,11 @@ public class UDPReceiver extends Thread {
 
     public void parseMessage(String message, String IP) {
         String[] parts = message.split(" ");
+
+        if(IP.charAt(0)=='/') {
+            IP = IP.substring(1);
+        }
+
         if (parts[0].equalsIgnoreCase("SCREAM_WHO_AM_I")) {
             if (parts.length == 4) {
                 try {
@@ -61,10 +68,8 @@ public class UDPReceiver extends Thread {
                         try {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
+                            System.err.println(e);
                            try {
-                               if(IP.charAt(0)=='/') {
-                                      IP = IP.substring(1);
-                               }
                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
                             } catch (Exception e1) {
                                 System.out.println("Reject : User already known but impossible to send message.");
@@ -90,7 +95,14 @@ public class UDPReceiver extends Thread {
                 System.err.println(e);
                 System.exit(1);
             }
-        }else{
+        } else if(parts[0].equalsIgnoreCase("KNOCK_KNOCK")) {
+            try {
+                sender.sendMessage("SCREAM_WHO_AM_I "+this.clavardageReception+" "+this.discovernetwork.getUUID()+" "+this.discovernetwork.getMyPseudo(), IP, this.listeningPort);
+            } catch (Exception e) {
+                System.err.println(e);
+                System.exit(1);
+            }
+        } else{
             System.out.println("Reject : Message type is not SCREAM_WHO_AM_I.");
         }
     }
