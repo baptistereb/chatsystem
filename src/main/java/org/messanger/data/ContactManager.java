@@ -77,13 +77,14 @@ public class ContactManager {
     }
 
     public synchronized void showContacts() {
-        System.out.println("--------------------------------- CONTACT LIST ---------------------------------");
-        System.out.println("ID                                   | IP              | Port  | Username");
-        System.out.println("--------------------------------------------------------------------------------");
+        String out = "--------------------------------- CONTACT LIST ---------------------------------\n";
+        out = out + "ID                                   | IP              | Port  | Username\n";
+        out = out + "--------------------------------------------------------------------------------\n";
         for (Map.Entry<String, User> entry : contactList.entrySet()) {
-            System.out.println(entry.getValue().getID() + " | " + entry.getValue().getIP() + " | " + entry.getValue().getPort() + " | " +entry.getValue().getUsername());
+            out = out + entry.getValue().getID() + " | " + entry.getValue().getIP() + " | " + entry.getValue().getPort() + " | " +entry.getValue().getUsername() + "\n";
         }
-        System.out.println("--------------------------------------------------------------------------------");
+        out = out + "--------------------------------------------------------------------------------\n";
+        System.out.println(out);
     }
 
     public synchronized void clear() {
