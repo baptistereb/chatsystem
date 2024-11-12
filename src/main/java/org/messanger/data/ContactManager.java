@@ -58,12 +58,12 @@ public class ContactManager {
     }
 
     public synchronized  void updateUsername(String uuid, String username) {
-        User user = contactList.get(uuid);
+        User user = getUserContact(uuid);
         user.setUsername(username);
     }
 
     public synchronized  void updateIPPort(String uuid, String ip, int port) {
-        User user = contactList.get(uuid);
+        User user = getUserContact(uuid);
         user.setIp(ip);
         user.setPort(port);
     }
@@ -71,9 +71,12 @@ public class ContactManager {
     public synchronized  void updateUuid(String IP, int port, String newUuid) {
         for (User user : contactList.values()) {
             if (user.getIP().equals(IP) && user.getPort() == port) {
+                contactList.put(newUuid, user);
                 user.setUuid(newUuid);
+
             }
         }
+
     }
 
     public synchronized void showContacts() {
