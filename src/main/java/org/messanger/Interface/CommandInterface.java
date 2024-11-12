@@ -1,32 +1,47 @@
 package org.messanger.Interface;
 
+import org.jline.reader.impl.completer.StringsCompleter;
+import org.jline.reader.impl.history.DefaultHistory;
 import org.messanger.Discovery.DiscoverNetwork;
 import org.messanger.data.ContactManager;
 
 import java.io.IOException;
-import java.util.Scanner;
+import java.util.*;
+
+import org.jline.reader.*;
 
 public class CommandInterface {
     private DiscoverNetwork discoverNetwork;
     private  ContactManager contactManager;
+    private final LineReader reader;
+    private final History history;
+
 
     public CommandInterface() throws Exception {
         clearScreen();
         System.out.println("Bienvenue dans Messanger le systeme de message qui calme votre énervement! Pour commencer indiquez nous qui vous êtes.");
         discoverNetwork = new DiscoverNetwork();
+
+        List<String> commands = Arrays.asList("help", "changepseudo", "showlist", "exit","clear");
+
         contactManager = discoverNetwork.getContactList();
+        this.history = new DefaultHistory();
+        Completer completer = new StringsCompleter(commands);
+        this.reader = LineReaderBuilder.builder()
+                .history(history)
+                .completer(completer)
+                .build();
     }
 
 
     public void start() throws Exception {
 
-        Scanner scanner = new Scanner(System.in);
         String command;
+        clearScreen();
         System.out.println("Bienvenue dans l'interface de commande ! Tapez 'help' pour voir les commandes disponibles.");
 
         while (true) {
-            System.out.print("> ");
-            command = scanner.nextLine().trim();
+            command = reader.readLine("> ").trim();
 
             switch (command.toLowerCase()) {
                 case "clear":
@@ -71,11 +86,10 @@ public class CommandInterface {
         System.out.println(out);
     }
 
-    // Change le pseudo de l'utilisateur en utilisant DiscoverNetwork
-    private void changePseudo() throws Exception {
+  private void changePseudo() throws Exception {
         discoverNetwork.askPseudo();
     }
-    // Affiche la liste des contacts en utilisant ContactManager
+
     private void showContactList() {
         contactManager.showContacts();
     }
