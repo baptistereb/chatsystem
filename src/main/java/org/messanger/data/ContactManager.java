@@ -6,7 +6,8 @@ import java.util.Map;
 
 
 public class ContactManager {
-    private final Map<String, User> contactList = new HashMap<>();
+
+  private final Map<String, User> contactList = new HashMap<>();
 
     public void ContactManager() {
 
@@ -98,7 +99,7 @@ public class ContactManager {
         if (! this.isUserKnown(user)){
             this.addContact(user);
         }
-        this.showContacts();
+        //this.showContacts();
     }
 
 

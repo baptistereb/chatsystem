@@ -32,7 +32,7 @@ public class UDPReceiver extends Thread {
         }
         boolean running = true;
         byte[] buf = new byte[256];
-        System.out.println("Listening on port "+this.listeningPort+"...");
+        //System.out.println("Listening on port "+this.listeningPort+"...");
 
         while (running) {
             DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
@@ -43,11 +43,11 @@ public class UDPReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
-            System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
+            //System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
             parseMessage(received, inPacket.getAddress().toString());
         }
         socket.close();
-        System.out.println("end listening");
+        //System.out.println("end listening");
     }
 
     public void parseMessage(String message, String IP) {
@@ -105,5 +105,9 @@ public class UDPReceiver extends Thread {
         } else{
             System.out.println("Reject : Message type is not SCREAM_WHO_AM_I.");
         }
+    }
+
+    public ContactManager getContactList() {
+        return contactList;
     }
 }

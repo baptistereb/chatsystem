@@ -30,7 +30,7 @@ public class UDPSender {
         DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, port);
         socket.send(outPacket);
 
-        System.out.println("[NetworkSender] [/127.0.0.1:"+this.sendingPort+"] -> ["+IPaddress+":"+port+"] : " + message);
+        //System.out.println("[NetworkSender] [/127.0.0.1:"+this.sendingPort+"] -> ["+IPaddress+":"+port+"] : " + message);
 
         socket.close();
     }
