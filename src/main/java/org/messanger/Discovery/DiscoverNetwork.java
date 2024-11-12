@@ -1,6 +1,6 @@
 package org.messanger.Discovery;
+import org.messanger.Interface.CommandInterface;
 import org.messanger.data.ContactManager;
-import org.messanger.data.User;
 
 import java.util.Scanner;
 import java.util.UUID;
@@ -23,6 +23,11 @@ public class DiscoverNetwork extends Thread {
 
         askPseudo();
         Sender.broadcastMessage("KNOCK_KNOCK", port_discovery_reception);
+
+    }
+
+    public ContactManager getContactList() {
+        return Receiver.getContactList();
     }
 
     public void askPseudo() throws Exception {
@@ -39,4 +44,6 @@ public class DiscoverNetwork extends Thread {
     public String getUUID() {
         return my_uid;
     }
+
+
 }
