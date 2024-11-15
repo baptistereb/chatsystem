@@ -35,11 +35,11 @@ public class DiscoverNetwork extends Thread {
 
     public void askPseudo() throws Exception {
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Choisissez un pseudo : ");
+        System.out.print("Choose a pseudo : ");
         String inputPseudo = scanner.nextLine();
 
         if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
-            System.out.println("Pseudo invalide ! Assurez-vous qu'il ne contient que des lettres et des chiffres sans espace.");
+            System.out.println("Invalid pseudo. Choose a shorter nickname (≤ 64 characters (<=1 stack)), containing only numbers and letters.");
             askPseudo();
             return;
         }
