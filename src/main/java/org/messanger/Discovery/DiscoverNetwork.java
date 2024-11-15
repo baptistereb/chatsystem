@@ -38,7 +38,7 @@ public class DiscoverNetwork extends Thread {
         System.out.print("Choisissez un pseudo : ");
         String inputPseudo = scanner.nextLine();
 
-        if (!inputPseudo.matches("^[a-zA-Z0-9]+$")) {
+        if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
             System.out.println("Pseudo invalide ! Assurez-vous qu'il ne contient que des lettres et des chiffres sans espace.");
             askPseudo();
             return;
