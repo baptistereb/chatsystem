@@ -113,6 +113,8 @@ public class ContactManager {
 
     public synchronized  void updateTTL(String uuid) {
         User user = getUserContact(uuid);
-        user.updateTTL();
+        if (user != null) {
+            user.updateTTL();
+        }
     }
 }
