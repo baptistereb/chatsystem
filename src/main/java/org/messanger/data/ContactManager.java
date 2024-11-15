@@ -72,6 +72,7 @@ public class ContactManager {
     public synchronized  void updateUuid(String IP, int port, String newUuid) {
         for (User user : contactList.values()) {
             if (user.getIP().equals(IP) && user.getPort() == port) {
+                contactList.remove(user.getID());
                 contactList.put(newUuid, user);
                 user.setUuid(newUuid);
             }
@@ -108,7 +109,7 @@ public class ContactManager {
             }
         }
     }
-    
+
     public synchronized  void updateTTL(String uuid) {
         User user = getUserContact(uuid);
         if (user != null) {
