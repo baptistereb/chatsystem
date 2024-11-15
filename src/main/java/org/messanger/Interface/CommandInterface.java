@@ -34,7 +34,7 @@ public class CommandInterface {
     }
 
 
-    public void start() throws Exception {
+    public void start() {
 
         String command;
         clearScreen();

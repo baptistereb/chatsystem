@@ -104,7 +104,7 @@ public class UDPReceiver extends Thread {
         }  else if(parts[0].equalsIgnoreCase("STILL_ALIVE")) {
             try {
                 String recieverUid = parts[1];
-                if (!contactList.isUserKnown(recieverUid)) {
+                if (contactList.getUserContact(recieverUid)==null) {
                     sender.sendMessage("KNOCK_KNOCK", IP, this.listeningPort);
                 }else{
                     this.contactList.updateTTL(recieverUid);
