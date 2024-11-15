@@ -1,9 +1,6 @@
 package org.messanger.Discovery;
 import org.messanger.data.ContactManager;
 import org.messanger.data.User;
-import org.messanger.Discovery.UDPSender;
-
-import javax.sound.midi.Receiver;
 import java.io.IOException;
 import java.net.*;
 import java.util.UUID;
