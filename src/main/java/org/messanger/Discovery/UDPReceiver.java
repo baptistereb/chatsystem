@@ -2,6 +2,8 @@ package org.messanger.Discovery;
 import org.messanger.data.ContactManager;
 import org.messanger.data.User;
 import org.messanger.Discovery.UDPSender;
+
+import javax.sound.midi.Receiver;
 import java.io.IOException;
 import java.net.*;
 import java.util.UUID;
@@ -104,7 +106,13 @@ public class UDPReceiver extends Thread {
             }
         }  else if(parts[0].equalsIgnoreCase("STILL_ALIVE")) {
             try {
-                this.contactList.updateTTL(parts[1]);
+                String recieverUid = parts[1];
+                if (!contactList.isUserKnown(recieverUid)) {
+                    sender.sendMessage("KNOCK_KNOCK", IP, this.listeningPort);
+                }else{
+                    this.contactList.updateTTL(recieverUid);
+                }
+
             } catch (Exception e) {
                 System.err.println(e);
                 System.exit(1);
