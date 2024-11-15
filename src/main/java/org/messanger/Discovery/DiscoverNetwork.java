@@ -33,7 +33,15 @@ public class DiscoverNetwork extends Thread {
     public void askPseudo() throws Exception {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Choisissez un pseudo : ");
-        this.my_pseudo = scanner.nextLine();
+        String inputPseudo = scanner.nextLine();
+
+        if (!inputPseudo.matches("^[a-zA-Z0-9]+$")) {
+            System.out.println("Pseudo invalide ! Assurez-vous qu'il ne contient que des lettres et des chiffres sans espace.");
+            askPseudo();
+            return;
+        }
+
+        this.my_pseudo = inputPseudo;
         Sender.broadcastMessage("SCREAM_WHO_AM_I "+port_clavardage_reception+" "+my_uid+" "+my_pseudo, port_discovery_reception);
     }
 
