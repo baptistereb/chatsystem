@@ -10,21 +10,23 @@ public class DiscoverNetwork extends Thread {
     private final int port_discovery_reception = 31338;
     private final int port_clavardage_reception = 31415;
     private final String my_uid = UUID.randomUUID().toString();
-    private String my_pseudo = "yo";
+    private String my_pseudo = my_uid;
     private UDPSender Sender;
     private UDPReceiver Receiver;
 
     public DiscoverNetwork() throws Exception {
         ContactManager contactList = new ContactManager();
         Sender = new UDPSender(port_discovery_emission);
+
+        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
+        contactGarbageCollector.start();
+
         this.Receiver = new UDPReceiver(this.port_discovery_reception, this.port_clavardage_reception, contactList, this.Sender, this);
 
         this.Receiver.start();
 
         askPseudo();
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
-        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
-        contactGarbageCollector.start();
     }
 
     public ContactManager getContactList() {
