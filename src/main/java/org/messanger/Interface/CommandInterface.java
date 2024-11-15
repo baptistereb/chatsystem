@@ -19,7 +19,7 @@ public class CommandInterface {
 
     public CommandInterface() throws Exception {
         clearScreen();
-        System.out.println("Bienvenue dans Messanger le systeme de message qui calme votre énervement! Pour commencer indiquez nous qui vous êtes.");
+        System.out.println("Welcome to Messanger, the message system that calms your nerves! Start by telling us who you are.");
         discoverNetwork = new DiscoverNetwork();
 
         List<String> commands = Arrays.asList("help", "changepseudo", "showlist", "exit","clear");
@@ -38,7 +38,7 @@ public class CommandInterface {
 
         String command;
         clearScreen();
-        System.out.println("Bienvenue dans l'interface de commande ! Tapez 'help' pour voir les commandes disponibles.");
+        System.out.println("Welcome to the command interface! Type ‘help’ to see the commands available.");
 
         while (true) {
             command = reader.readLine("> ").trim();
@@ -56,7 +56,7 @@ public class CommandInterface {
                     try {
                         changePseudo();
                     } catch (Exception e) {
-                        System.out.println("Erreur lors du changement de pseudo : " + e.getMessage());
+                        System.out.println("Error while changing pseudo : " + e.getMessage());
                     }
                     break;
 
@@ -65,24 +65,24 @@ public class CommandInterface {
                     break;
 
                 case "exit":
-                    System.out.println("Fermeture de l'application.");
+                    System.out.println("Exiting....");
                     System.exit(0);
                     break;
 
                 default:
-                    System.out.println("Commande inconnue. Tapez 'help' pour voir les commandes disponibles.");
+                    System.out.println("Unknown command. Type 'help' to see all the commands.");
             }
         }
     }
 
     // Affiche la liste des commandes disponibles
     private void displayHelp() {
-        String out = "Liste des commandes disponibles :\n";
-        out+="  help         - Affiche cette liste de commandes\n";
-        out+="  changepseudo - Change votre pseudo actuel\n";
-        out+="  showlist     - Affiche la liste des contacts\n";
-        out+="  clear        - Nettoie l'écran\n";
-        out+="  exit         - Quitte l'application\n";
+        String out = "List of available commands:\n";
+        out += "  help         - Displays this list of commands\n";
+        out += "  changepseudo - Changes your current nickname\n";
+        out += "  showlist     - Displays the list of contacts\n";
+        out += "  clear        - Clears the screen\n";
+        out += "  exit         - Exits the application\n";
         System.out.println(out);
     }
 
@@ -103,7 +103,7 @@ public class CommandInterface {
                 System.out.flush();
             }
         } catch (IOException | InterruptedException ex) {
-            System.out.println("Impossible de nettoyer l'écran.");
+            System.out.println("Impossible to clear.");
         }
     }
 }
