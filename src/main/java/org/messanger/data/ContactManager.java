@@ -102,5 +102,12 @@ public class ContactManager {
         //this.showContacts();
     }
 
-
+    public synchronized void updateTTLcontactlist() {
+        for (User user : contactList.values()) {
+            user.minusTTL();
+            if (user.getTTL() <= 0) {
+                contactList.remove(user.getID());
+            }
+        }
+    }
 }
