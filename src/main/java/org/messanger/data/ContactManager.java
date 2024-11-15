@@ -82,10 +82,10 @@ public class ContactManager {
 
     public synchronized void showContacts() {
         String out = "--------------------------------- CONTACT LIST ---------------------------------\n";
-        out = out + "ID                                   | IP           | Port  | Username\n";
+        out = out + "ID                                   | TTL | IP           | Port  | Username\n";
         out = out + "--------------------------------------------------------------------------------\n";
         for (Map.Entry<String, User> entry : contactList.entrySet()) {
-            out = out + entry.getValue().getID() + " | " + entry.getValue().getIP() + " | " + entry.getValue().getPort() + " | " +entry.getValue().getUsername() + "\n";
+            out = out + entry.getValue().getID() + " |  " + entry.getValue().getTTL() + "  | " + entry.getValue().getIP() + " | " + entry.getValue().getPort() + " | " +entry.getValue().getUsername() + "\n";
         }
         out = out + "--------------------------------------------------------------------------------\n";
         System.out.println(out);
