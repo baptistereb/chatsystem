@@ -24,6 +24,7 @@ public class DiscoverNetwork extends Thread {
         askPseudo();
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
+        contactGarbageCollector.start();
     }
 
     public ContactManager getContactList() {
