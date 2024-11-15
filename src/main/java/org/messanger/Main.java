@@ -8,8 +8,6 @@ public class Main {
         try {
             CommandInterface commandInterface = new CommandInterface();
             commandInterface.start();
-        }catch (Exception e){
-            e.printStackTrace();
-        }
+        }catch (Exception e){}
     }
 }
