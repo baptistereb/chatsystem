@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ContactManager {
 
-  private final ConcurrentHashMap<String, User> contactList = new HashMap<>();
+  private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
 
     public void ContactManager() {
 
@@ -108,7 +108,7 @@ public class ContactManager {
             }
         }
     }
-
+    
     public synchronized  void updateTTL(String uuid) {
         User user = getUserContact(uuid);
         if (user != null) {
