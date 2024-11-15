@@ -3,7 +3,6 @@ package org.messanger.Discovery;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import static java.rmi.server.LogStream.log;
 
 public class ContactGarbageCollector extends Thread {
     private UDPSender Sender;
