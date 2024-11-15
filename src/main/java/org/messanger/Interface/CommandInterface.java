@@ -7,29 +7,22 @@ import org.messanger.data.ContactManager;
 
 import java.io.IOException;
 import java.util.*;
+
 import org.jline.reader.*;
-import java.util.concurrent.CountDownLatch;
 
 public class CommandInterface {
     private DiscoverNetwork discoverNetwork;
-    private ContactManager contactManager;
+    private  ContactManager contactManager;
     private final LineReader reader;
     private final History history;
+
 
     public CommandInterface() throws Exception {
         clearScreen();
         System.out.println("Welcome to Messanger, the message system that calms your nerves! Start by telling us who you are.");
+        discoverNetwork = new DiscoverNetwork();
 
-        // Créer un CountDownLatch pour attendre que le pseudo soit validé
-        CountDownLatch latch = new CountDownLatch(1);
-
-        // Passer le latch à DiscoverNetwork
-        discoverNetwork = new DiscoverNetwork(latch);
-
-        // Attendre que l'utilisateur ait choisi un pseudo valide
-        latch.await();  // Bloque l'exécution jusqu'à ce que le pseudo soit validé
-
-        List<String> commands = Arrays.asList("help", "changepseudo", "showlist", "exit", "clear");
+        List<String> commands = Arrays.asList("help", "changepseudo", "showlist", "exit","clear");
 
         contactManager = discoverNetwork.getContactList();
         this.history = new DefaultHistory();
@@ -40,7 +33,9 @@ public class CommandInterface {
                 .build();
     }
 
+
     public void start() {
+
         String command;
         //clearScreen();
         System.out.println("Welcome to the command interface! Type ‘help’ to see the commands available.");
@@ -91,7 +86,7 @@ public class CommandInterface {
         System.out.println(out);
     }
 
-    private void changePseudo() throws Exception {
+  private void changePseudo() throws Exception {
         discoverNetwork.askPseudo();
     }
 
