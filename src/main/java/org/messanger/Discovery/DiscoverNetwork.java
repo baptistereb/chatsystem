@@ -2,11 +2,11 @@ package org.messanger.Discovery;
 
 import org.messanger.data.ContactManager;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.Scanner;
 
-public class DiscoverNetwork extends Thread {
+public class DiscoverNetwork {
     private final int port_discovery_emission = 31337;
     private final int port_discovery_reception = 31338;
     private final int port_clavardage_reception = 31415;
@@ -15,78 +15,76 @@ public class DiscoverNetwork extends Thread {
     private UDPSender Sender;
     private UDPReceiver Receiver;
     private boolean isAskingPseudo = false;
+    private CountDownLatch latch;  // Compteur pour synchroniser
 
-
-    public DiscoverNetwork() throws Exception {
-
+    public DiscoverNetwork(CountDownLatch latch) throws Exception {
+        this.latch = latch;
         ContactManager contactList = new ContactManager();
         Sender = new UDPSender(port_discovery_emission);
-
         this.Receiver = new UDPReceiver(this.port_discovery_reception, this.port_clavardage_reception, contactList, this.Sender, this);
         this.Receiver.start();
 
-        askPseudo();
+        askPseudo();  // Demander le pseudo avant de continuer
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
 
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
         contactGarbageCollector.start();
     }
 
-    public ContactManager getContactList() {
-        return Receiver.getContactList();
-    }
-
     public synchronized void askPseudo() throws Exception {
         if (isAskingPseudo) {
-            System.out.println("askPseudo already in progress. Skipping.");
-            return; // Si askPseudo est déjà en cours, on sort sans rien faire
+            return;  // Ne pas demander si déjà en cours
         }
 
-        isAskingPseudo = true; // Indiquer que askPseudo est en cours
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        isAskingPseudo = true;
+        Scanner reader = new Scanner(System.in);
 
         while (true) {
             System.out.print("Choose a pseudo: ");
-            String inputPseudo = reader.readLine();
+            String inputPseudo = reader.nextLine();
 
             // Validation du pseudo
             if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
                 System.out.println("Invalid pseudo. Choose a shorter nickname (≤ 64 characters), containing only numbers and letters.");
-                continue; // Demander à nouveau le pseudo si invalide
+                continue;  // Demander un nouveau pseudo si invalide
             }
 
-            this.my_pseudo = inputPseudo;
-
             // Diffuser un message avec le pseudo
-            this.Sender.broadcastMessage("SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo, this.port_discovery_reception);
+            this.Sender.broadcastMessage("SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + inputPseudo, this.port_discovery_reception);
 
-            long timeout = System.currentTimeMillis() + 3000;  // 10 secondes de délai
-            boolean waitForResponse = true;  // Attente active
+            // Attendre une réponse ou un rejet
+            long timeout = 10;  // Timeout de 10 secondes pour vérifier la réponse
+            boolean waitForResponse = true;
 
-            while (waitForResponse && System.currentTimeMillis() < timeout) {
-                Thread.sleep(100);  // Attendre un court instant pour éviter de bloquer le thread principal
-                if (!Receiver.isMessageReceived()) {
-                    continue;
-                } else {
-                    Receiver.resetMessageReceived();
+            long startTime = System.currentTimeMillis();
+            while (waitForResponse) {
+                Thread.sleep(100);  // Attendre un court instant pour ne pas bloquer
+                if (Receiver.isMessageReceived()) {
                     System.out.println("Reject: Received invalid response.");
-                    waitForResponse = false;  // Arrêter d'attendre si le message de rejet est reçu
-                    break;
+                    break;  // Si rejet reçu, sortir de la boucle
+                }
+
+                if (System.currentTimeMillis() - startTime > timeout * 1000) {
+                    System.out.println("No rejection received. Proceeding with pseudo.");
+                    break;  // Si pas de rejet, continuer
                 }
             }
 
-            if (waitForResponse) {
-                System.out.println("No rejection received. Proceeding with pseudo.");
-                break;  // Sortir de la boucle si aucun rejet n'est reçu dans les 10 secondes
-            } else {
-                System.out.println("Rejection received. Retrying...");
-                continue;  // Recommencer la demande de pseudo si rejeté
+            // Si rejet reçu ou pas de rejet (timeout), recommencer ou valider le pseudo
+            if (Receiver.isMessageReceived()) {
+                Receiver.resetMessageReceived();
+                continue;  // Si rejet, recommencer le choix du pseudo
             }
+
+            // Affecter le pseudo valide et sortir de la boucle
+            this.my_pseudo = inputPseudo;
+            System.out.println("Proceeding with pseudo: " + this.my_pseudo);
+            break;
         }
 
-        isAskingPseudo = false; // Réinitialiser l'indicateur lorsque askPseudo est terminé
+        isAskingPseudo = false;
+        latch.countDown();  // Décrémenter le latch pour signaler que le pseudo est prêt
     }
-
 
 
     public String getMyPseudo() {
@@ -103,5 +101,9 @@ public class DiscoverNetwork extends Thread {
 
     public UDPSender getSender() {
         return Sender;
+    }
+
+    public ContactManager getContactList() {
+        return Receiver.getContactList();
     }
 }

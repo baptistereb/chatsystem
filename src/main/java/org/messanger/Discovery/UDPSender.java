@@ -24,7 +24,7 @@ public class UDPSender {
             throw new Exception("Message too long");
         }
 
-        DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
+        //DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
         InetAddress senderAddress = InetAddress.getByName(IPaddress);
         DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, port);
         socket.send(outPacket);
