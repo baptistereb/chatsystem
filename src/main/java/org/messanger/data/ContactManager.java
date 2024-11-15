@@ -1,13 +1,13 @@
 package org.messanger.data;
 
 import java.util.HashMap;
-import java.util.InvalidPropertiesFormatException;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 
 public class ContactManager {
 
-  private final Map<String, User> contactList = new HashMap<>();
+  private final ConcurrentHashMap<String, User> contactList = new HashMap<>();
 
     public void ContactManager() {
 
@@ -74,10 +74,8 @@ public class ContactManager {
             if (user.getIP().equals(IP) && user.getPort() == port) {
                 contactList.put(newUuid, user);
                 user.setUuid(newUuid);
-
             }
         }
-
     }
 
     public synchronized void showContacts() {
