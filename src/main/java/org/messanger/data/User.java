@@ -6,12 +6,14 @@ public class User {
     private String uuid;
     private String ip;
     private int port;
+    private int TTL;
 
-    public User(String username, String uuid, String ip, int port) {
+    public User(String username, String uuid, String ip, int port, int ttl) {
         this.username = username;
         this.uuid = uuid;
         this.port = port;
         this.ip = ip;
+        this.TTL = ttl;
     }
 
     public String getUsername() {
@@ -28,6 +30,18 @@ public class User {
 
     public int getPort() {
         return port;
+    }
+
+    public int getTTL() {
+        return TTL;
+    }
+
+    public void minusTTL() {
+       this.TTL--;
+    }
+
+    public void updateTTL(int ttl) {
+        this.TTL=ttl;
     }
 
     public void setUsername(String username) {
