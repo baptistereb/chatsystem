@@ -1,25 +1,37 @@
 package org.messanger.Discovery;
 
-package org.messanger.Discovery;
-import org.messanger.data.ContactManager;
-import org.messanger.data.User;
-import java.io.IOException;
-import java.net.*;
-        import java.util.UUID;
+import java.util.Timer;
+import java.util.TimerTask;
+
+import static java.rmi.server.LogStream.log;
 
 public class ContactGarbageCollector extends Thread {
     private UDPSender Sender;
     private String my_uuid;
-    private final int max_ttl = 4; // 4 cycle before deleting someone from the table
+    private int ttl_period;
+    private DiscoverNetwork dn;
 
-    public ContactGarbageCollector(DiscoverNetwork dn, UDPSender udpSender, String uuid) {
-        this.Sender = udpSender;
+    public ContactGarbageCollector(DiscoverNetwork dn, String uuid, int ttl_period) {
         this.my_uuid = uuid;
-        //dn.getContactList();
+        this.ttl_period = ttl_period;
+        this.dn = dn;
     }
 
     @Override
     public void run() {
-
+        DiscoverNetwork discovernetwork = this.dn;
+        String my_uuid = this.my_uuid;
+        Timer timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                discovernetwork.getContactList().updateTTLcontactlist();
+                try {
+                    discovernetwork.getSender().broadcastMessage("STILL_ALIVE "+my_uuid, discovernetwork.getPort_discovery_reception());
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }, 0, this.ttl_period);
     }
 }

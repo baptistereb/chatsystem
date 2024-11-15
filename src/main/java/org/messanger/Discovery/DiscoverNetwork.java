@@ -23,7 +23,7 @@ public class DiscoverNetwork extends Thread {
 
         askPseudo();
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
-        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.Sender, this.my_uid);
+        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
     }
 
     public ContactManager getContactList() {
@@ -53,5 +53,11 @@ public class DiscoverNetwork extends Thread {
         return this.my_uid;
     }
 
+    public int getPort_discovery_reception() {
+        return this.port_discovery_reception;
+    }
 
+    public UDPSender getSender() {
+        return Sender;
+    }
 }

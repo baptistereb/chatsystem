@@ -7,13 +7,14 @@ public class User {
     private String ip;
     private int port;
     private int TTL;
+    private final int max_ttl = 5;
 
-    public User(String username, String uuid, String ip, int port, int ttl) {
+    public User(String username, String uuid, String ip, int port) {
         this.username = username;
         this.uuid = uuid;
         this.port = port;
         this.ip = ip;
-        this.TTL = ttl;
+        this.TTL = max_ttl;
     }
 
     public String getUsername() {
@@ -40,8 +41,8 @@ public class User {
        this.TTL--;
     }
 
-    public void updateTTL(int ttl) {
-        this.TTL=ttl;
+    public void updateTTL() {
+        this.TTL=this.max_ttl;
     }
 
     public void setUsername(String username) {

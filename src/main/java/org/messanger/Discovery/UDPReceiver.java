@@ -102,6 +102,13 @@ public class UDPReceiver extends Thread {
                 System.err.println(e);
                 System.exit(1);
             }
+        }  else if(parts[0].equalsIgnoreCase("STILL_ALIVE")) {
+            try {
+                this.contactList.updateTTL(parts[1]);
+            } catch (Exception e) {
+                System.err.println(e);
+                System.exit(1);
+            }
         } else{
             System.out.println("Reject : Message type is not SCREAM_WHO_AM_I.");
         }
