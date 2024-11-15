@@ -110,7 +110,7 @@ public class UDPReceiver extends Thread {
                 System.exit(1);
             }
         } else{
-            System.out.println("Reject : Message type is not SCREAM_WHO_AM_I.");
+            System.out.println("Reject : Message not recognized");
         }
     }
 
