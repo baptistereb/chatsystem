@@ -1,26 +1,30 @@
-# ~~Burn~~ Replace with your own after reading
+# ~~ChatSystem by des étudiants~~ Mess-Anger by MetaViePrivee Inc.
 
-This private repository is created for you so that your teachers have access to it.
+> **Note:** If you want to test the application without compiling the source code, you can download the latest version from the [Releases](https://github.com/insa-4ir-chatsystem/chatsystem-rodriguez-rebillard/releases) section of this repository.
 
-## Identify yourself
+### Installation
+Clone the repository :
+```bash
+git clone https://github.com/insa-4ir-chatsystem/chatsystem-rodriguez-rebillard
+cd chatsystem-rodriguez-rebillard
+```
+Make sure Maven (>= 17) is installed 
+```bash
+mvn -version
+```
 
-Before anything, **complete the `metadata.yml` with your own information.** 
+### Compile and execute
+```bash
+mvn clean compile
+mvn exec:java -Dexec.mainClass="org.messanger.Main"
+```
 
-This is the file that we will use to identify the teacher responsible for the repository and assign the grades to the participating students.
+### Testing
+```bash
+mvn test
+```
 
-## Take ownership
-
-As long as you make sure to keep the `metadata.yml` file at the root of this repository, you are free to do anything. Our suggestion would be to have it organized into something like the following:
-
-    .gitignore
-    metadata.yml
-    pom.xml
-    README.md
-    src/
-      main/
-      test/
-    doc/
-      uml/
-      report.pdf
-
-In particular, you will soon have to replace this README with something that describes your own project.
+### Packaging
+```bash
+mvn clean package
+```
