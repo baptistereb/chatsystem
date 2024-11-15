@@ -37,7 +37,7 @@ public class CommandInterface {
     public void start() {
 
         String command;
-        clearScreen();
+        //clearScreen();
         System.out.println("Welcome to the command interface! Type ‘help’ to see the commands available.");
 
         while (true) {

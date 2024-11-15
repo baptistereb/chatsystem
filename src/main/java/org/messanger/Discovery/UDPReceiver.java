@@ -11,6 +11,8 @@ public class UDPReceiver extends Thread {
     private ContactManager contactList ;
     private UDPSender sender;
     private DiscoverNetwork discovernetwork;
+    private boolean messageReceived = false; // Indicateur pour vérifier si un message a été reçu
+
 
     public UDPReceiver(int port, int port_clavardage_reception, ContactManager CL, UDPSender Sender, DiscoverNetwork dn) {
         this.listeningPort = port;
@@ -42,6 +44,7 @@ public class UDPReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
+
             //System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
             parseMessage(received, inPacket.getAddress().toString());
         }
@@ -67,7 +70,7 @@ public class UDPReceiver extends Thread {
                         try {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
-                            System.err.println(e);
+                            //System.err.println("Oh no " + e);
                            try {
                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
                             } catch (Exception e1) {
@@ -86,6 +89,10 @@ public class UDPReceiver extends Thread {
                 System.out.println("Reject : Incorrect number of parameters in message.");
             }
         } else if(parts[0].equalsIgnoreCase("WAIT_A_MINUTE_WHO_ARE_YOU")) {
+
+            // Mettre à jour l'indicateur si un message est reçu
+            messageReceived = true;
+
             System.out.println("Reject : User already known.");
             try {
                 discovernetwork.askPseudo();
@@ -105,7 +112,7 @@ public class UDPReceiver extends Thread {
             try {
                 String recieverUid = parts[1];
                 if (contactList.getUserContact(recieverUid)==null) {
-                    sender.sendMessage("KNOCK_KNOCK", IP, this.listeningPort);
+                    sender.sendMessage("SCREAM_WHO_AM_I "+this.clavardageReception+" "+this.discovernetwork.getUUID()+" "+this.discovernetwork.getMyPseudo(), IP, this.listeningPort);
                 }else{
                     this.contactList.updateTTL(recieverUid);
                 }
@@ -121,5 +128,15 @@ public class UDPReceiver extends Thread {
 
     public ContactManager getContactList() {
         return contactList;
+    }
+
+    // Méthode pour savoir si un message a été reçu
+    public boolean isMessageReceived() {
+        return messageReceived;
+    }
+
+    // Réinitialiser l'indicateur après chaque vérification
+    public void resetMessageReceived() {
+        messageReceived = false;
     }
 }
