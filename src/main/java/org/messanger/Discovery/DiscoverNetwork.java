@@ -16,7 +16,7 @@ public class DiscoverNetwork extends Thread {
 
     public DiscoverNetwork() throws Exception {
         ContactManager contactList = new ContactManager();
-        Sender = new UDPSender(port_discovery_emission);
+        this.Sender = new UDPSender(port_discovery_emission);
 
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
         contactGarbageCollector.start();
@@ -30,7 +30,7 @@ public class DiscoverNetwork extends Thread {
     }
 
     public ContactManager getContactList() {
-        return Receiver.getContactList();
+        return this.Receiver.getContactList();
     }
 
     public void askPseudo() throws Exception {
@@ -61,6 +61,6 @@ public class DiscoverNetwork extends Thread {
     }
 
     public UDPSender getSender() {
-        return Sender;
+        return this.Sender;
     }
 }
