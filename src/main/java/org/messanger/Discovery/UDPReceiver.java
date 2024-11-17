@@ -1,4 +1,5 @@
 package org.messanger.Discovery;
+
 import org.messanger.data.ContactManager;
 import org.messanger.data.User;
 import java.io.IOException;

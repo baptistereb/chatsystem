@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-
 public class ContactManager {
     private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
 

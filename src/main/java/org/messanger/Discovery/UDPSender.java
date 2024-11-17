@@ -1,6 +1,5 @@
 package org.messanger.Discovery;
 
-
 import java.net.*;
 
 public class UDPSender {

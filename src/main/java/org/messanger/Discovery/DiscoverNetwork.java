@@ -34,33 +34,31 @@ public class DiscoverNetwork extends Thread {
         return this.Receiver.getContactList();
     }
 
+    public void askPseudo() throws Exception {
+        askPseudoLock.lock();
+        try {
+            Scanner scanner = new Scanner(System.in);
 
-        public void askPseudo() throws Exception {
-            askPseudoLock.lock();
-            try {
-                Scanner scanner = new Scanner(System.in);
+            while (true) {
+                System.out.print("Choose a pseudo: ");
+                String inputPseudo = scanner.nextLine();
 
-                while (true) {
-                    System.out.print("Choose a pseudo: ");
-                    String inputPseudo = scanner.nextLine();
-
-                    if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
-                        System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
-                        continue;
-                    }
-
-                    this.my_pseudo = inputPseudo;
-                    this.Sender.broadcastMessage(
-                            "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
-                            this.port_discovery_reception
-                    );
-                    break;
+                if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
+                    System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
+                    continue;
                 }
-            } finally {
-                askPseudoLock.unlock();
-            }
-        }
 
+                this.my_pseudo = inputPseudo;
+                this.Sender.broadcastMessage(
+                        "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
+                        this.port_discovery_reception
+                );
+                break;
+            }
+        } finally {
+            askPseudoLock.unlock();
+        }
+    }
 
     public String getMyPseudo() {
         return this.my_pseudo;
