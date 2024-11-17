@@ -1,0 +1,114 @@
+package org.messanger.data;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class ContactManager {
+    private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
+
+    public synchronized void addContact(User user) {
+        contactList.put(user.getID(), user);
+        showContacts();
+    }
+
+    public synchronized void removeContact(String uuid) {
+        contactList.remove(uuid);
+        showContacts();
+    }
+
+    public synchronized Map<String, User> getContactList() {
+        return new HashMap<>(contactList);
+    }
+
+    public synchronized User getUserContact(String uuid) {
+        return contactList.get(uuid);
+    }
+
+    public synchronized boolean isUserKnown(User user) throws AlreadyTakenUsernameException {
+        for (User contact : contactList.values()) {
+            if (contact.getUsername().equals(user.getUsername())) {
+                if (contact.equals(user)) {
+                    //meme personne , on update l'ip/port dans le doute
+                    updateIPPort(contact.getID(), user.getIP(), user.getPort());
+                    return true;
+                } else {
+                    //Quelqu'un d'autre essaye de prendre un pseudo déjà pris
+                    throw new AlreadyTakenUsernameException("Username already taken");
+                }
+            }
+        }
+        for (User contact : contactList.values()) {
+            //pas le meme pseudo
+            if (contact.equals(user)) {
+                //meme personne , on update l'ip/port+ username dans le doute
+                updateIPPort(contact.getID(), user.getIP(), user.getPort());
+                updateUsername(contact.getID(), user.getUsername());
+                return true;
+            } else if (contact.getIP().equals(user.getIP()) && contact.getPort() == user.getPort()) {
+                //Autre session sur meme IP meme Port
+                updateUuid(user.getIP(), user.getPort(), user.getID());
+                updateUsername(user.getID(), user.getUsername());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public synchronized  void updateUsername(String uuid, String username) {
+        User user = getUserContact(uuid);
+        user.setUsername(username);
+        showContacts();
+    }
+
+    public synchronized  void updateIPPort(String uuid, String ip, int port) {
+        User user = getUserContact(uuid);
+        user.setIp(ip);
+        user.setPort(port);
+        showContacts();
+    }
+
+    public synchronized  void updateUuid(String IP, int port, String newUuid) {
+        for (User user : contactList.values()) {
+            if (user.getIP().equals(IP) && user.getPort() == port) {
+                contactList.remove(user.getID());
+                contactList.put(newUuid, user);
+                user.setUuid(newUuid);
+                showContacts();
+            }
+        }
+    }
+
+    public synchronized void showContacts() {
+        String out = "--------------------------------- CONTACT LIST ---------------------------------\n";
+        out = out + "ID                                   | TTL | IP           | Port  | Username\n";
+        out = out + "--------------------------------------------------------------------------------\n";
+        for (Map.Entry<String, User> entry : contactList.entrySet()) {
+            out = out + entry.getValue().getID() + " |  " + entry.getValue().getTTL() + "  | " + entry.getValue().getIP() + " | " + entry.getValue().getPort() + " | " +entry.getValue().getUsername() + "\n";
+        }
+        out = out + "--------------------------------------------------------------------------------\n";
+        System.out.println(out);
+    }
+
+    public synchronized void addUniqueContact(User user) throws AlreadyTakenUsernameException {
+        if (! this.isUserKnown(user)){
+            this.addContact(user);
+        }
+    }
+
+    public synchronized void updateTTLcontactlist() {
+        for (User user : contactList.values()) {
+            user.minusTTL();
+            if (user.getTTL() <= 0) {
+                removeContact(user.getID());
+            }
+        }
+    }
+
+    public synchronized  void updateTTL(String uuid) {
+        User user = getUserContact(uuid);
+        if (user != null) {
+            user.updateTTL();
+        }
+    }
+}
