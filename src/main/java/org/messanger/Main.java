@@ -1,13 +1,12 @@
 package org.messanger;
 import org.messanger.Discovery.DiscoverNetwork;
-import org.messanger.Interface.CommandInterface;
 
 
 public class Main {
     public static void main(String[] args){
         try {
-            CommandInterface commandInterface = new CommandInterface();
-            commandInterface.start();
+            DiscoverNetwork discover = new DiscoverNetwork();
+            discover.getContactList().showContacts();
         }catch (Exception e){}
     }
 }
