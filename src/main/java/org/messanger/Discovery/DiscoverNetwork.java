@@ -56,8 +56,8 @@ public class DiscoverNetwork extends Thread {
                 );
                 break; // Quitte la boucle une fois un pseudo valide reçu (pas forcément validé par le rzo).
             }
+            this.running_ask_pseudo = false;
         }
-        this.running_ask_pseudo = false;
     }
 
     public String getMyPseudo() {
