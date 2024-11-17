@@ -5,7 +5,6 @@ import java.util.TimerTask;
 
 
 public class ContactGarbageCollector extends Thread {
-    private UDPSender Sender;
     private String my_uuid;
     private int ttl_period;
     private DiscoverNetwork dn;

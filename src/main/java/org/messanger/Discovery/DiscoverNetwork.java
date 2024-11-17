@@ -36,7 +36,6 @@ public class DiscoverNetwork extends Thread {
 
 
         public void askPseudo() throws Exception {
-            // Acquisition du verrou (bloquant si un autre thread est en cours)
             askPseudoLock.lock();
             try {
                 Scanner scanner = new Scanner(System.in);
@@ -47,19 +46,17 @@ public class DiscoverNetwork extends Thread {
 
                     if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
                         System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
-                        continue; // Redemande immédiatement un pseudo.
+                        continue;
                     }
 
-                    // Pseudo valide.
                     this.my_pseudo = inputPseudo;
                     this.Sender.broadcastMessage(
                             "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
                             this.port_discovery_reception
                     );
-                    break; // Quitte la boucle une fois un pseudo valide reçu (pas forcément validé par le rzo).
+                    break;
                 }
             } finally {
-                // Libération du verrou pour permettre à un autre thread de continuer
                 askPseudoLock.unlock();
             }
         }

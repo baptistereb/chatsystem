@@ -105,7 +105,6 @@ public class ContactManager {
         if (! this.isUserKnown(user)){
             this.addContact(user);
         }
-        //this.showContacts();
     }
 
     public synchronized void updateTTLcontactlist() {
