@@ -67,7 +67,7 @@ public class UDPReceiver extends Thread {
                         try {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
-                            System.err.println(e);
+                           //System.err.println(e);
                            try {
                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
                             } catch (Exception e1) {
