@@ -28,7 +28,6 @@ public class UDPSender {
         DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, port);
         socket.send(outPacket);
 
-
         socket.close();
     }
 

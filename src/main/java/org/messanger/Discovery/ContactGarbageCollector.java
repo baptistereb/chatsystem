@@ -3,7 +3,6 @@ package org.messanger.Discovery;
 import java.util.Timer;
 import java.util.TimerTask;
 
-
 public class ContactGarbageCollector extends Thread {
     private String my_uuid;
     private int ttl_period;

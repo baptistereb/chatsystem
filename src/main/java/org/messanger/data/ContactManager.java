@@ -1,18 +1,12 @@
 package org.messanger.data;
 
-import org.messanger.Discovery.DiscoverNetwork;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 
 public class ContactManager {
-    private DiscoverNetwork discoverNetwork;
-  private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
-
-    public void ContactManager() {
-    }
+    private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
 
     public synchronized void addContact(User user) {
         contactList.put(user.getID(), user);
@@ -95,10 +89,6 @@ public class ContactManager {
         }
         out = out + "--------------------------------------------------------------------------------\n";
         System.out.println(out);
-    }
-
-    public synchronized void clear() {
-        contactList.clear();
     }
 
     public synchronized void addUniqueContact(User user) throws AlreadyTakenUsernameException {
