@@ -1,24 +1,27 @@
 package org.messanger.data;
 
+import org.messanger.Discovery.DiscoverNetwork;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 
 public class ContactManager {
-
+    private DiscoverNetwork discoverNetwork;
   private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
 
     public void ContactManager() {
-
     }
 
     public synchronized void addContact(User user) {
         contactList.put(user.getID(), user);
+        showContacts();
     }
 
     public synchronized void removeContact(String uuid) {
         contactList.remove(uuid);
+        showContacts();
     }
 
     public synchronized Map<String, User> getContactList() {
@@ -62,12 +65,14 @@ public class ContactManager {
     public synchronized  void updateUsername(String uuid, String username) {
         User user = getUserContact(uuid);
         user.setUsername(username);
+        showContacts();
     }
 
     public synchronized  void updateIPPort(String uuid, String ip, int port) {
         User user = getUserContact(uuid);
         user.setIp(ip);
         user.setPort(port);
+        showContacts();
     }
 
     public synchronized  void updateUuid(String IP, int port, String newUuid) {
@@ -76,6 +81,7 @@ public class ContactManager {
                 contactList.remove(user.getID());
                 contactList.put(newUuid, user);
                 user.setUuid(newUuid);
+                showContacts();
             }
         }
     }
