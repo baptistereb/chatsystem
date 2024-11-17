@@ -1,5 +1,4 @@
 package org.messanger.Discovery;
-import org.messanger.Interface.CommandInterface;
 import org.messanger.data.ContactManager;
 
 import java.util.Scanner;
@@ -20,14 +19,14 @@ public class DiscoverNetwork extends Thread {
 
         this.Receiver = new UDPReceiver(this.port_discovery_reception, this.port_clavardage_reception, contactList, this.Sender, this);
 
+        askPseudo();
+
         this.Receiver.start();
 
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
 
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
         contactGarbageCollector.start();
-
-        askPseudo();
     }
 
     public ContactManager getContactList() {
