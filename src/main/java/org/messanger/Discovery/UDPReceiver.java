@@ -42,9 +42,9 @@ public class UDPReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
-            if(!received.split(" ")[0].equalsIgnoreCase("STILL_ALIVE")) {
+            /*if(!received.split(" ")[0].equalsIgnoreCase("STILL_ALIVE")) {
                 System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
-            }
+            }*/
             parseMessage(received, inPacket.getAddress().toString());
         }
         socket.close();
