@@ -31,7 +31,6 @@ public class UDPReceiver extends Thread {
         }
         boolean running = true;
         byte[] buf = new byte[256];
-        //System.out.println("Listening on port "+this.listeningPort+"...");
 
         while (running) {
             DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
@@ -48,7 +47,6 @@ public class UDPReceiver extends Thread {
             parseMessage(received, inPacket.getAddress().toString());
         }
         socket.close();
-        //System.out.println("end listening");
     }
 
     public void parseMessage(String message, String IP) {
@@ -69,10 +67,7 @@ public class UDPReceiver extends Thread {
                         try {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
-                            //System.err.println(e);
-                            System.out.println("j'envoie un who are you");
                            try {
-                               System.out.println("j'envoie un who are you");
                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
                             } catch (Exception e1) {
                                 System.out.println("Reject : User already known but impossible to send message.");
