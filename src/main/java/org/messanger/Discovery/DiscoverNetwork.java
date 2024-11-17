@@ -18,15 +18,16 @@ public class DiscoverNetwork extends Thread {
         ContactManager contactList = new ContactManager();
         this.Sender = new UDPSender(port_discovery_emission);
 
-        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
-        contactGarbageCollector.start();
-
         this.Receiver = new UDPReceiver(this.port_discovery_reception, this.port_clavardage_reception, contactList, this.Sender, this);
 
         this.Receiver.start();
 
-        askPseudo();
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
+
+        askPseudo();
+
+        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
+        contactGarbageCollector.start();
     }
 
     public ContactManager getContactList() {
