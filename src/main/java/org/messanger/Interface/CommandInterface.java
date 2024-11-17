@@ -18,7 +18,7 @@ public class CommandInterface {
 
 
     public CommandInterface() throws Exception {
-        clearScreen();
+        //clearScreen();
         System.out.println("Welcome to Messanger, the message system that calms your nerves! Start by telling us who you are.");
         discoverNetwork = new DiscoverNetwork();
 
@@ -37,7 +37,7 @@ public class CommandInterface {
     public void start() {
 
         String command;
-        clearScreen();
+        //clearScreen();
         System.out.println("Welcome to the command interface! Type ‘help’ to see the commands available.");
 
         while (true) {

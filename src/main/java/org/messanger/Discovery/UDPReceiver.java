@@ -69,6 +69,7 @@ public class UDPReceiver extends Thread {
                         } catch (Exception e) {
                            //System.err.println(e);
                            try {
+                               System.out.println("j'envoie un who are you");
                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
                             } catch (Exception e1) {
                                 System.out.println("Reject : User already known but impossible to send message.");
