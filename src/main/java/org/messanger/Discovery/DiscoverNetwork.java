@@ -12,6 +12,7 @@ public class DiscoverNetwork extends Thread {
     private String my_pseudo = my_uid;
     private UDPSender Sender;
     private UDPReceiver Receiver;
+    private boolean running_ask_pseudo = false;
 
     public DiscoverNetwork() throws Exception {
         ContactManager contactList = new ContactManager();
@@ -34,25 +35,29 @@ public class DiscoverNetwork extends Thread {
     }
 
     public void askPseudo() throws Exception {
-        Scanner scanner = new Scanner(System.in);
+        if (!this.running_ask_pseudo) {
+            this.running_ask_pseudo = true;
+            Scanner scanner = new Scanner(System.in);
 
-        while (true) {
-            System.out.print("Choose a pseudo: ");
-            String inputPseudo = scanner.nextLine();
+            while (true) {
+                System.out.print("Choose a pseudo: ");
+                String inputPseudo = scanner.nextLine();
 
-            if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
-                System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
-                continue; // Redemande immédiatement un pseudo.
+                if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
+                    System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
+                    continue; // Redemande immédiatement un pseudo.
+                }
+
+                // Pseudo valide.
+                this.my_pseudo = inputPseudo;
+                this.Sender.broadcastMessage(
+                        "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
+                        this.port_discovery_reception
+                );
+                break; // Quitte la boucle une fois un pseudo valide reçu (pas forcément validé par le rzo).
             }
-
-            // Pseudo valide.
-            this.my_pseudo = inputPseudo;
-            this.Sender.broadcastMessage(
-                    "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
-                    this.port_discovery_reception
-            );
-            break; // Quitte la boucle une fois un pseudo valide reçu (pas forcément validé par le rzo).
         }
+        this.running_ask_pseudo = false;
     }
 
     public String getMyPseudo() {
