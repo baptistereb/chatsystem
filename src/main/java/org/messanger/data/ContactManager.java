@@ -40,19 +40,20 @@ public class ContactManager {
                     //Quelqu'un d'autre essaye de prendre un pseudo déjà pris
                     throw new AlreadyTakenUsernameException("Username already taken");
                 }
-            } else {
-                //pas le meme pseudo
-                if (contact.equals(user)) {
-                    //meme personne , on update l'ip/port+ username dans le doute
-                    updateIPPort(contact.getID(), user.getIP(), user.getPort());
-                    updateUsername(contact.getID(), user.getUsername());
-                    return true;
-                } else if (contact.getIP().equals(user.getIP()) && contact.getPort() == user.getPort()) {
-                    //Autre session sur meme IP meme Port
-                    updateUuid(user.getIP(), user.getPort(), user.getID());
-                    updateUsername(user.getID(), user.getUsername());
-                    return true;
-                }
+            }
+        }
+        for (User contact : contactList.values()) {
+            //pas le meme pseudo
+            if (contact.equals(user)) {
+                //meme personne , on update l'ip/port+ username dans le doute
+                updateIPPort(contact.getID(), user.getIP(), user.getPort());
+                updateUsername(contact.getID(), user.getUsername());
+                return true;
+            } else if (contact.getIP().equals(user.getIP()) && contact.getPort() == user.getPort()) {
+                //Autre session sur meme IP meme Port
+                updateUuid(user.getIP(), user.getPort(), user.getID());
+                updateUsername(user.getID(), user.getUsername());
+                return true;
             }
         }
         return false;

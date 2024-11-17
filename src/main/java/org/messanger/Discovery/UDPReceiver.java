@@ -42,7 +42,9 @@ public class UDPReceiver extends Thread {
             }
             String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
-            //System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
+            if(!received.split(" ")[0].equalsIgnoreCase("STILL_ALIVE")) {
+                System.out.println("["+this.getName()+"] ["+inPacket.getAddress()+":"+inPacket.getPort()+"] -> [/127.0.0.1:"+this.listeningPort+"] : " + received);
+            }
             parseMessage(received, inPacket.getAddress().toString());
         }
         socket.close();
@@ -67,7 +69,8 @@ public class UDPReceiver extends Thread {
                         try {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
-                           //System.err.println(e);
+                            //System.err.println(e);
+                            System.out.println("j'envoie un who are you");
                            try {
                                System.out.println("j'envoie un who are you");
                                sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
