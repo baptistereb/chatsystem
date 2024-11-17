@@ -36,17 +36,24 @@ public class DiscoverNetwork extends Thread {
 
     public void askPseudo() throws Exception {
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Choose a pseudo : ");
-        String inputPseudo = scanner.nextLine();
 
-        if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
-            System.out.println("Invalid pseudo. Choose a shorter nickname (≤ 64 characters (<=1 stack)), containing only numbers and letters.");
-            askPseudo();
-            return;
+        while (true) {
+            System.out.print("Choose a pseudo: ");
+            String inputPseudo = scanner.nextLine();
+
+            if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
+                System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
+                continue; // Redemande immédiatement un pseudo.
+            }
+
+            // Pseudo valide.
+            this.my_pseudo = inputPseudo;
+            this.Sender.broadcastMessage(
+                    "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
+                    this.port_discovery_reception
+            );
+            break; // Quitte la boucle une fois un pseudo valide reçu (pas forcément validé par le rzo).
         }
-
-        this.my_pseudo = inputPseudo;
-        this.Sender.broadcastMessage("SCREAM_WHO_AM_I "+this.port_clavardage_reception+" "+this.my_uid+" "+this.my_pseudo, this.port_discovery_reception);
     }
 
     public String getMyPseudo() {
