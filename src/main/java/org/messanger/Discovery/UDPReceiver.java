@@ -66,7 +66,7 @@ public class UDPReceiver extends Thread {
                             contactList.addUniqueContact(user);
                         } catch (Exception e) {
                            try {
-                               sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU", IP, listeningPort);
+                               sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU " + pseudo, IP, listeningPort);
                             } catch (Exception e1) {
                                 System.out.println("Reject : User already known but impossible to send message.");
                             }
@@ -83,13 +83,15 @@ public class UDPReceiver extends Thread {
                 System.out.println("Reject : Incorrect number of parameters in message.");
             }
         } else if(parts[0].equalsIgnoreCase("WAIT_A_MINUTE_WHO_ARE_YOU")) {
-            System.out.println("Reject : User already known.");
-            try {
-                discovernetwork.askPseudo();
-            }
-            catch (Exception e) {
-                System.err.println(e);
-                System.exit(1);
+            if (parts[1].equalsIgnoreCase(this.discovernetwork.getMyPseudo())) {
+                System.out.println("Reject : User already known.");
+                try {
+                    discovernetwork.askPseudo();
+                }
+                catch (Exception e) {
+                    System.err.println(e);
+                    System.exit(1);
+                }
             }
         } else if(parts[0].equalsIgnoreCase("KNOCK_KNOCK")) {
             try {
