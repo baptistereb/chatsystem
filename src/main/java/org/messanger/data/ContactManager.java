@@ -112,7 +112,7 @@ public class ContactManager {
         for (User user : contactList.values()) {
             user.minusTTL();
             if (user.getTTL() <= 0) {
-                contactList.remove(user.getID());
+                contactList.removeContact(user.getID());
             }
         }
     }
