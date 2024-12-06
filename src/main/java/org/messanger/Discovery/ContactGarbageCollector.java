@@ -9,16 +9,16 @@ public class ContactGarbageCollector extends Thread {
     private String my_uuid;
     private int ttl_period;
     private DiscoverNetworkController dn;
+    private final int port;
 
-    public ContactGarbageCollector(DiscoverNetworkController dn, String uuid, int ttl_period) {
+    public ContactGarbageCollector(int port, String uuid, int ttl_period) {
         this.my_uuid = uuid;
         this.ttl_period = ttl_period;
-        this.dn = dn;
+        this.port = port;
     }
 
     @Override
     public void run() {
-        DiscoverNetworkController discovernetwork = this.dn;
         String my_uuid = this.my_uuid;
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
@@ -27,7 +27,8 @@ public class ContactGarbageCollector extends Thread {
                 ContactManager contactList = ContactManager.getInstance();
                 contactList.updateTTLcontactlist();
                 try {
-                    discovernetwork.getSender().broadcastMessage("STILL_ALIVE "+my_uuid, discovernetwork.getPort_discovery_reception());
+                    UDPSender Sender = new UDPSender(port);
+                    Sender.broadcastMessage("STILL_ALIVE "+my_uuid);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
