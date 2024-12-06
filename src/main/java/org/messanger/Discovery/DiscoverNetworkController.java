@@ -7,9 +7,8 @@ import java.util.Scanner;
 import java.util.UUID;
 
 public class DiscoverNetworkController extends Thread {
-    private final int port_discovery_emission = 31337;
-    private final int port_discovery_reception = 31338;
-    private final int port_clavardage_reception = 31415;
+    private final int port_discovery = 31338;
+    private final int port_clavardage = 31415;
     private final String my_uid = UUID.randomUUID().toString();
     private String my_pseudo = my_uid;
     private UDPSender Sender;
@@ -17,17 +16,17 @@ public class DiscoverNetworkController extends Thread {
     private final ReentrantLock askPseudoLock = new ReentrantLock();
 
     public DiscoverNetworkController() throws Exception {
-        this.Sender = new UDPSender(port_discovery_emission);
+        this.Sender = new UDPSender(this.port_discovery);
 
-        this.Receiver = new UDPReceiver(this.port_discovery_reception);
+        this.Receiver = new UDPReceiver(this.port_discovery);
 
         this.Receiver.start();
         Thread.sleep(1000);
-        this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
+        this.Sender.broadcastMessage("KNOCK_KNOCK");
 
         askPseudo();
 
-        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
+        ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this.port_discovery, this.my_uid, 2000);
         contactGarbageCollector.start();
 
         this.Receiver.addObserver((received, origin) -> parseMessage(received, origin.toString()));
@@ -52,10 +51,7 @@ public class DiscoverNetworkController extends Thread {
                 }
 
                 this.my_pseudo = inputPseudo;
-                this.Sender.broadcastMessage(
-                        "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
-                        this.port_discovery_reception
-                );
+                this.Sender.broadcastMessage("SCREAM_WHO_AM_I " + this.port_clavardage + " " + this.my_uid + " " + this.my_pseudo);
                 break;
             }
         } finally {
@@ -77,12 +73,12 @@ public class DiscoverNetworkController extends Thread {
                     UUID uuid = UUID.fromString(parts[2]);
                     String pseudo = parts[3];
                     if (!pseudo.isEmpty()) {
-                        User user = new User(pseudo, uuid.toString(),IP, this.port_discovery_reception);
+                        User user = new User(pseudo, uuid.toString(),IP, this.port_discovery);
                         try {
                             this.getContactList().addUniqueContact(user);
                         } catch (Exception e) {
                             try {
-                                this.Sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU " + pseudo, IP, this.port_discovery_reception);
+                                this.Sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU " + pseudo, IP);
                             } catch (Exception e1) {
                                 System.out.println("Reject : User already known but impossible to send message.");
                             }
@@ -99,7 +95,7 @@ public class DiscoverNetworkController extends Thread {
                 System.out.println("Reject : Incorrect number of parameters in message.");
             }
         } else if(parts[0].equalsIgnoreCase("WAIT_A_MINUTE_WHO_ARE_YOU")) {
-            if (parts[1].equalsIgnoreCase(this.getMyPseudo())) {
+            if (parts[1].equalsIgnoreCase(this.my_pseudo)) {
                 System.out.println("Reject : User already known.");
                 try {
                     this.askPseudo();
@@ -111,7 +107,7 @@ public class DiscoverNetworkController extends Thread {
             }
         } else if(parts[0].equalsIgnoreCase("KNOCK_KNOCK")) {
             try {
-                this.Sender.sendMessage("SCREAM_WHO_AM_I "+this.port_clavardage_reception+" "+this.getUUID()+" "+this.getMyPseudo(), IP, this.port_discovery_reception);
+                this.Sender.sendMessage("SCREAM_WHO_AM_I "+this.port_clavardage+" "+this.my_uid+" "+this.my_pseudo, IP);
             } catch (Exception e) {
                 System.err.println(e);
                 System.exit(1);
@@ -120,7 +116,7 @@ public class DiscoverNetworkController extends Thread {
             try {
                 String recieverUid = parts[1];
                 if (this.getContactList().getUserContact(recieverUid)==null) {
-                    this.Sender.sendMessage("KNOCK_KNOCK", IP, this.port_discovery_reception);
+                    this.Sender.sendMessage("KNOCK_KNOCK", IP);
                 }else{
                     this.getContactList().updateTTL(recieverUid);
                 }
@@ -132,21 +128,5 @@ public class DiscoverNetworkController extends Thread {
         } else{
             System.out.println("Reject : Message not recognized");
         }
-    }
-
-    public String getMyPseudo() {
-        return this.my_pseudo;
-    }
-
-    public String getUUID() {
-        return this.my_uid;
-    }
-
-    public int getPort_discovery_reception() {
-        return this.port_discovery_reception;
-    }
-
-    public UDPSender getSender() {
-        return this.Sender;
     }
 }
