@@ -73,7 +73,7 @@ public class DiscoverNetworkController extends Thread {
                     UUID uuid = UUID.fromString(parts[2]);
                     String pseudo = parts[3];
                     if (!pseudo.isEmpty()) {
-                        User user = new User(pseudo, uuid.toString(),IP, this.port_discovery);
+                        User user = new User(pseudo, uuid.toString(),IP, port);
                         try {
                             this.getContactList().addUniqueContact(user);
                         } catch (Exception e) {
