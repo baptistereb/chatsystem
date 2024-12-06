@@ -1,5 +1,7 @@
 package org.messanger.Discovery;
 import org.messanger.data.ContactManager;
+import org.messanger.data.User;
+
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.Scanner;
 import java.util.UUID;
@@ -15,10 +17,9 @@ public class DiscoverNetwork extends Thread {
     private final ReentrantLock askPseudoLock = new ReentrantLock();
 
     public DiscoverNetwork() throws Exception {
-        ContactManager contactList = new ContactManager();
         this.Sender = new UDPSender(port_discovery_emission);
 
-        this.Receiver = new UDPReceiver(this.port_discovery_reception, this.port_clavardage_reception, contactList, this.Sender, this);
+        this.Receiver = new UDPReceiver(this.port_discovery_reception);
 
         this.Receiver.start();
         Thread.sleep(1000);
@@ -28,10 +29,12 @@ public class DiscoverNetwork extends Thread {
 
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this, this.my_uid, 2000);
         contactGarbageCollector.start();
+
+        this.Receiver.addObserver((received, origin) -> parseMessage(received, origin.toString()));
     }
 
     public ContactManager getContactList() {
-        return this.Receiver.getContactList();
+        return new ContactManager().getInstance();
     }
 
     public void askPseudo() throws Exception {
@@ -57,6 +60,77 @@ public class DiscoverNetwork extends Thread {
             }
         } finally {
             askPseudoLock.unlock();
+        }
+    }
+
+    public void parseMessage(String message, String IP) {
+        String[] parts = message.split(" ");
+
+        if(IP.charAt(0)=='/') {
+            IP = IP.substring(1);
+        }
+
+        if (parts[0].equalsIgnoreCase("SCREAM_WHO_AM_I")) {
+            if (parts.length == 4) {
+                try {
+                    int port = Integer.parseInt(parts[1]);
+                    UUID uuid = UUID.fromString(parts[2]);
+                    String pseudo = parts[3];
+                    if (!pseudo.isEmpty()) {
+                        User user = new User(pseudo, uuid.toString(),IP, this.port_discovery_reception);
+                        try {
+                            this.getContactList().addUniqueContact(user);
+                        } catch (Exception e) {
+                            try {
+                                this.Sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU " + pseudo, IP, this.port_discovery_reception);
+                            } catch (Exception e1) {
+                                System.out.println("Reject : User already known but impossible to send message.");
+                            }
+                        }
+                    } else {
+                        System.out.println("Reject : Invalid pseudo.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Reject : Port is not a valid integer.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Reject : UUID is not valid.");
+                }
+            } else {
+                System.out.println("Reject : Incorrect number of parameters in message.");
+            }
+        } else if(parts[0].equalsIgnoreCase("WAIT_A_MINUTE_WHO_ARE_YOU")) {
+            if (parts[1].equalsIgnoreCase(this.getMyPseudo())) {
+                System.out.println("Reject : User already known.");
+                try {
+                    this.askPseudo();
+                }
+                catch (Exception e) {
+                    System.err.println(e);
+                    System.exit(1);
+                }
+            }
+        } else if(parts[0].equalsIgnoreCase("KNOCK_KNOCK")) {
+            try {
+                this.Sender.sendMessage("SCREAM_WHO_AM_I "+this.port_clavardage_reception+" "+this.getUUID()+" "+this.getMyPseudo(), IP, this.port_discovery_reception);
+            } catch (Exception e) {
+                System.err.println(e);
+                System.exit(1);
+            }
+        }  else if(parts[0].equalsIgnoreCase("STILL_ALIVE")) {
+            try {
+                String recieverUid = parts[1];
+                if (this.getContactList().getUserContact(recieverUid)==null) {
+                    this.Sender.sendMessage("KNOCK_KNOCK", IP, this.port_discovery_reception);
+                }else{
+                    this.getContactList().updateTTL(recieverUid);
+                }
+
+            } catch (Exception e) {
+                System.err.println(e);
+                System.exit(1);
+            }
+        } else{
+            System.out.println("Reject : Message not recognized");
         }
     }
 
