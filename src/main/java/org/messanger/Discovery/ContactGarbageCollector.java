@@ -1,5 +1,7 @@
 package org.messanger.Discovery;
 
+import org.messanger.data.ContactManager;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -22,7 +24,8 @@ public class ContactGarbageCollector extends Thread {
         timer.schedule(new TimerTask() {
             @Override
             public void run() {
-                discovernetwork.getContactList().updateTTLcontactlist();
+                ContactManager contactList = ContactManager.getInstance();
+                contactList.updateTTLcontactlist();
                 try {
                     discovernetwork.getSender().broadcastMessage("STILL_ALIVE "+my_uuid, discovernetwork.getPort_discovery_reception());
                 } catch (Exception e) {
