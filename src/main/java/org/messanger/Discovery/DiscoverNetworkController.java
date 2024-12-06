@@ -5,6 +5,8 @@ import org.messanger.data.User;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.Scanner;
 import java.util.UUID;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class DiscoverNetworkController extends Thread {
     private final int port_discovery_emission = 31337;
@@ -16,6 +18,9 @@ public class DiscoverNetworkController extends Thread {
     private UDPReceiver Receiver;
     private final ReentrantLock askPseudoLock = new ReentrantLock();
 
+    private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
+
+
     public DiscoverNetworkController() throws Exception {
         this.Sender = new UDPSender(port_discovery_emission);
 
@@ -24,6 +29,7 @@ public class DiscoverNetworkController extends Thread {
         this.Receiver.start();
         Thread.sleep(1000);
         this.Sender.broadcastMessage("KNOCK_KNOCK", this.port_discovery_reception);
+        LOGGER.info("Broadcasted KNOCK_KNOCK message to the network");
 
         askPseudo();
 
@@ -52,6 +58,7 @@ public class DiscoverNetworkController extends Thread {
                 }
 
                 this.my_pseudo = inputPseudo;
+                LOGGER.info("Pseudo set to " + this.my_pseudo + " and now broadcasting it to the network");
                 this.Sender.broadcastMessage(
                         "SCREAM_WHO_AM_I " + this.port_clavardage_reception + " " + this.my_uid + " " + this.my_pseudo,
                         this.port_discovery_reception
@@ -72,35 +79,36 @@ public class DiscoverNetworkController extends Thread {
 
         if (parts[0].equalsIgnoreCase("SCREAM_WHO_AM_I")) {
             if (parts.length == 4) {
+                int port = Integer.parseInt(parts[1]);
+                UUID uuid = UUID.fromString(parts[2]);
+                String pseudo = parts[3];
                 try {
-                    int port = Integer.parseInt(parts[1]);
-                    UUID uuid = UUID.fromString(parts[2]);
-                    String pseudo = parts[3];
                     if (!pseudo.isEmpty()) {
                         User user = new User(pseudo, uuid.toString(),IP, this.port_discovery_reception);
                         try {
                             this.getContactList().addUniqueContact(user);
+                            LOGGER.info("New Contact added to the list: " + pseudo);
                         } catch (Exception e) {
                             try {
                                 this.Sender.sendMessage("WAIT_A_MINUTE_WHO_ARE_YOU " + pseudo, IP, this.port_discovery_reception);
                             } catch (Exception e1) {
-                                System.out.println("Reject : User already known but impossible to send message.");
+                               LOGGER.error("Reject : User already known but impossible to send message with the pseudo " + pseudo );
                             }
                         }
                     } else {
-                        System.out.println("Reject : Invalid pseudo.");
+                        LOGGER.error("Reject : Invalid pseudo " + pseudo);
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("Reject : Port is not a valid integer.");
+                   LOGGER.error("Reject : Port" +port +" is not a valid integer.");
                 } catch (IllegalArgumentException e) {
-                    System.out.println("Reject : UUID is not valid.");
+                    LOGGER.error("Reject : UUID"+ uuid + " is not valid.");
                 }
             } else {
-                System.out.println("Reject : Incorrect number of parameters in message.");
+                LOGGER.error("Reject : Incorrect number of parameters in message. You provided " + parts.length + " parameters and we need 4");
             }
         } else if(parts[0].equalsIgnoreCase("WAIT_A_MINUTE_WHO_ARE_YOU")) {
             if (parts[1].equalsIgnoreCase(this.getMyPseudo())) {
-                System.out.println("Reject : User already known.");
+              LOGGER.error("Reject : User" +parts[1] + "already known.");
                 try {
                     this.askPseudo();
                 }
@@ -112,8 +120,9 @@ public class DiscoverNetworkController extends Thread {
         } else if(parts[0].equalsIgnoreCase("KNOCK_KNOCK")) {
             try {
                 this.Sender.sendMessage("SCREAM_WHO_AM_I "+this.port_clavardage_reception+" "+this.getUUID()+" "+this.getMyPseudo(), IP, this.port_discovery_reception);
+                LOGGER.info("Recieved a KNOCK_KNOCK message from " + IP + " and sent a SCREAM_WHO_AM_I message");
             } catch (Exception e) {
-                System.err.println(e);
+                LOGGER.error("Reject : Impossible to send SCREAM_WHO_AM_I message to " + IP+ "with the error " + e);
                 System.exit(1);
             }
         }  else if(parts[0].equalsIgnoreCase("STILL_ALIVE")) {
@@ -121,16 +130,18 @@ public class DiscoverNetworkController extends Thread {
                 String recieverUid = parts[1];
                 if (this.getContactList().getUserContact(recieverUid)==null) {
                     this.Sender.sendMessage("KNOCK_KNOCK", IP, this.port_discovery_reception);
+                    LOGGER.info("Recieved a STILL_ALIVE message from an unknown user " + recieverUid + " and sent a KNOCK_KNOCK message");
                 }else{
                     this.getContactList().updateTTL(recieverUid);
+                    LOGGER.info("Recieved a STILL_ALIVE message from a known user " + recieverUid + " and updated TTL");
                 }
 
             } catch (Exception e) {
-                System.err.println(e);
+                LOGGER.error("Reject : Impossible to send KNOCK_KNOCK message to " + IP+ "with the error " + e);
                 System.exit(1);
             }
         } else{
-            System.out.println("Reject : Message not recognized");
+            LOGGER.error("Reject : Message not recognized");
         }
     }
 
