@@ -80,7 +80,7 @@ public class DiscoverNetworkController extends Thread {
                 String pseudo = parts[3];
                 try {
                     if (!pseudo.isEmpty()) {
-                        User user = new User(pseudo, uuid.toString(),IP, this.port_discovery);
+                        User user = new User(pseudo, uuid.toString(),IP, port);
                         try {
                             this.getContactList().addUniqueContact(user);
                             LOGGER.info("New Contact added to the list: " + pseudo);
