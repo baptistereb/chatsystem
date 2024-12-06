@@ -6,7 +6,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.Scanner;
 import java.util.UUID;
 
-public class DiscoverNetwork extends Thread {
+public class DiscoverNetworkController extends Thread {
     private final int port_discovery_emission = 31337;
     private final int port_discovery_reception = 31338;
     private final int port_clavardage_reception = 31415;
@@ -16,7 +16,7 @@ public class DiscoverNetwork extends Thread {
     private UDPReceiver Receiver;
     private final ReentrantLock askPseudoLock = new ReentrantLock();
 
-    public DiscoverNetwork() throws Exception {
+    public DiscoverNetworkController() throws Exception {
         this.Sender = new UDPSender(port_discovery_emission);
 
         this.Receiver = new UDPReceiver(this.port_discovery_reception);

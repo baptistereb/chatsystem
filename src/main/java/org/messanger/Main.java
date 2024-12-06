@@ -1,10 +1,10 @@
 package org.messanger;
-import org.messanger.Discovery.DiscoverNetwork;
+import org.messanger.Discovery.DiscoverNetworkController;
 
 public class Main {
     public static void main(String[] args){
         try {
-            DiscoverNetwork discover = new DiscoverNetwork();
+            DiscoverNetworkController discover = new DiscoverNetworkController();
             discover.getContactList().showContacts();
         } catch (Exception e){}
     }

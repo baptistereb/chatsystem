@@ -8,9 +8,9 @@ import java.util.TimerTask;
 public class ContactGarbageCollector extends Thread {
     private String my_uuid;
     private int ttl_period;
-    private DiscoverNetwork dn;
+    private DiscoverNetworkController dn;
 
-    public ContactGarbageCollector(DiscoverNetwork dn, String uuid, int ttl_period) {
+    public ContactGarbageCollector(DiscoverNetworkController dn, String uuid, int ttl_period) {
         this.my_uuid = uuid;
         this.ttl_period = ttl_period;
         this.dn = dn;
@@ -18,7 +18,7 @@ public class ContactGarbageCollector extends Thread {
 
     @Override
     public void run() {
-        DiscoverNetwork discovernetwork = this.dn;
+        DiscoverNetworkController discovernetwork = this.dn;
         String my_uuid = this.my_uuid;
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
