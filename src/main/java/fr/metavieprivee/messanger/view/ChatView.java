@@ -12,7 +12,7 @@ public class ChatView {
         this.masterView = mv;
     }
 
-    public void createForm() {
+    public void createForm(String reason) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
@@ -23,7 +23,6 @@ public class ChatView {
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.insets = new Insets(5, 0, 5, 0);
-
 
         frame.add(titleLabel, BorderLayout.NORTH);
         frame.pack();

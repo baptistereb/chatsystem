@@ -1,5 +1,7 @@
 package fr.metavieprivee.messanger.view;
 
+import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -12,7 +14,7 @@ public class LoginView {
         this.masterView = mv;
     }
 
-    public void createForm() {
+    public void createForm(String reason) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
@@ -32,6 +34,10 @@ public class LoginView {
         JButton loginButton = new JButton("Login");
         loginButton.setPreferredSize(new Dimension(200, 30));
 
+
+        JLabel failedLabel = new JLabel(reason);
+        failedLabel.setForeground(Color.RED);
+
         constraints.gridx = 0;
         constraints.gridy = 0;
         panel.add(usernameLabel, constraints);
@@ -39,6 +45,9 @@ public class LoginView {
         panel.add(username, constraints);
         constraints.gridy = 2;
         panel.add(loginButton, constraints);
+        constraints.gridy = 3;
+        panel.add(failedLabel, constraints);
+
 
         frame.add(titleLabel, BorderLayout.NORTH);
         frame.add(panel, BorderLayout.CENTER);
@@ -46,7 +55,6 @@ public class LoginView {
         frame.setLocationRelativeTo(null); // Centre la fenêtre sur l'écran
         frame.setVisible(true);
 
-        loginButton.addActionListener(e -> masterView.loadWindow("chat"));
         loginButton.addActionListener(e -> {
             try {
                 DiscoverNetworkController.changePseudo(username.getText());

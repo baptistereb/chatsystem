@@ -11,6 +11,7 @@ public class MasterView {
     private JFrame frame = new JFrame("Default");
     private LoginView loginView;
     private ChatView chatView;
+    private String reason = "";
 
 
     public MasterView(int width, int height, String title){
@@ -25,11 +26,6 @@ public class MasterView {
         setTitle(title);
 
         loadWindow("login");
-
-        try {
-            DiscoverNetworkController discover = new DiscoverNetworkController();
-            discover.getContactList().showContacts();
-        } catch (Exception e){}
     }
 
     private void createWindow() {
@@ -48,9 +44,15 @@ public class MasterView {
         this.frame.revalidate();                 // Redessine la fenêtre pour appliquer les changements
         this.frame.repaint();                    // Rafraîchit l'affichage de la fenêtre
         if(window.equals("login")) {
-            this.loginView.createForm();
+            this.loginView.createForm(reason);
+            this.reason = "";
         } else if(window.equals("chat")) {
-            this.chatView.createForm();
+            this.chatView.createForm(reason);
+            this.reason = "";
         }
+    }
+
+    public void transmitError(String _reason) {
+        this.reason = _reason;
     }
 }
