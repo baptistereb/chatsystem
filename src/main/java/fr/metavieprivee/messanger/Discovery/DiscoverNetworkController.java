@@ -3,6 +3,9 @@ package fr.metavieprivee.messanger.Discovery;
 import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.User;
 
+import java.net.InetAddress;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.Scanner;
 import java.util.UUID;
@@ -10,15 +13,24 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class DiscoverNetworkController extends Thread {
-    private final int port_discovery = 31338;
-    private final int port_clavardage = 31415;
-    private final String my_uid = UUID.randomUUID().toString();
-    private String my_pseudo = my_uid;
-    private UDPSender Sender;
-    private UDPReceiver Receiver;
-    private final ReentrantLock askPseudoLock = new ReentrantLock();
-
+    private static final int port_discovery = 31338;
+    private static final int port_clavardage = 31415;
+    private static final String my_uid = UUID.randomUUID().toString();
+    private static String my_pseudo = my_uid;
+    private static UDPSender Sender;
+    private static UDPReceiver Receiver;
     private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
+
+    // observer
+    private static final List<DiscoverNetworkController.Observer> observers = new ArrayList<>();
+    public interface Observer {
+        void changingPseudo(String reason);
+    }
+    public void addObserver(DiscoverNetworkController.Observer obs) {
+        synchronized (this.observers) {
+            this.observers.add(obs);
+        }
+    }
 
     public DiscoverNetworkController() throws Exception {
         this.Sender = new UDPSender(this.port_discovery);
@@ -29,7 +41,6 @@ public class DiscoverNetworkController extends Thread {
         Thread.sleep(1000);
         this.Sender.broadcastMessage("KNOCK_KNOCK");
         LOGGER.info("Broadcasted KNOCK_KNOCK message to the network");
-        askPseudo();
 
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(this.port_discovery, this.my_uid, 2000);
         contactGarbageCollector.start();
@@ -41,27 +52,22 @@ public class DiscoverNetworkController extends Thread {
         return new ContactManager().getInstance();
     }
 
-    public void askPseudo() throws Exception {
-        askPseudoLock.lock();
-        try {
-            Scanner scanner = new Scanner(System.in);
-
-            while (true) {
-                System.out.print("Choose a pseudo: ");
-                String inputPseudo = scanner.nextLine();
-
-                if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
-                    System.out.println("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
-                    continue;
-                }
-
-                this.my_pseudo = inputPseudo;
-                LOGGER.info("Pseudo set to " + this.my_pseudo + " and now broadcasting it to the network");
-                this.Sender.broadcastMessage("SCREAM_WHO_AM_I " + this.port_clavardage + " " + this.my_uid + " " + this.my_pseudo);
-                break;
+    public static void askPseudo(String reason) {
+        synchronized (observers) {
+            for (DiscoverNetworkController.Observer obs : observers) {
+                obs.changingPseudo(reason);
             }
-        } finally {
-            askPseudoLock.unlock();
+        }
+    }
+
+    public static void changePseudo(String inputPseudo) throws Exception {
+        if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
+            LOGGER.info("Invalid pseudo. nickname > 64 characters or containing invalid chars.");
+            askPseudo("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
+        } else {
+            my_pseudo = inputPseudo;
+            LOGGER.info("Pseudo set to " + my_pseudo + " and now broadcasting it to the network");
+            Sender.broadcastMessage("SCREAM_WHO_AM_I " + port_clavardage + " " + my_uid + " " + my_pseudo);
         }
     }
 
@@ -103,7 +109,7 @@ public class DiscoverNetworkController extends Thread {
             if (parts[1].equalsIgnoreCase(this.my_pseudo)) {
                 LOGGER.error("Reject : User" +parts[1] + "already known.");
                 try {
-                    this.askPseudo();
+                    this.askPseudo("The pseudonyme is actually already use by another user on the network.");
                 }
                 catch (Exception e) {
                   LOGGER.error("Reject : Impossible to ask for a pseudo.  we have an error: " + e);

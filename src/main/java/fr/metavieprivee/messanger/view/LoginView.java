@@ -47,5 +47,13 @@ public class LoginView {
         frame.setVisible(true);
 
         loginButton.addActionListener(e -> masterView.loadWindow("chat"));
+        loginButton.addActionListener(e -> {
+            try {
+                DiscoverNetworkController.changePseudo(username.getText());
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            }
+            masterView.loadWindow("chat");
+        });
     }
 }

@@ -21,6 +21,11 @@ public class Main {
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController();
             discover.getContactList().showContacts();
+
+            discover.addObserver((reason) -> {
+                masterView.transmitError(reason);
+                masterView.loadWindow("login");
+            });
         } catch (Exception e){}
     }
 }
