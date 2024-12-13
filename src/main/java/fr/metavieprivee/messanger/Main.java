@@ -13,14 +13,13 @@ public class Main {
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
 
     public static void main(String[] args){
-        Configurator.setRootLevel(Level.INFO);
+        Configurator.setRootLevel(Level.ERROR);
         LOGGER.info("Starting ChatSystem application");
 
         MasterView masterView = new MasterView(1000, 1000, "Mess'Anger - MetaViePrivee");
 
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController();
-            discover.getContactList().showContacts();
 
             discover.addObserver((reason) -> {
                 masterView.transmitError(reason);
