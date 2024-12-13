@@ -1,6 +1,10 @@
 package fr.metavieprivee.messanger.model;
 
+import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -13,6 +17,18 @@ public class ContactManager {
     }
 
     ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
+
+    // observer
+    private static final List<ContactManager.Observer> observers = new ArrayList<>();
+    public interface Observer {
+        void updateContactListHandler();
+    }
+    public static void addObserver(ContactManager.Observer obs) {
+        synchronized (observers) {
+            observers.add(obs);
+        }
+    }
+
 
     public synchronized void addContact(User user) {
         contactList.put(user.getID(), user);

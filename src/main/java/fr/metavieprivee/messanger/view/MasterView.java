@@ -20,7 +20,7 @@ public class MasterView {
         this.height = height;
 
         loginView = new LoginView(this.frame, this);
-        chatView = new ChatView(this.frame, this);
+        chatView = new ChatView(this.frame);
 
         createWindow();
         setTitle(title);

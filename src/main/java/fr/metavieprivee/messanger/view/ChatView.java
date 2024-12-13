@@ -1,15 +1,17 @@
 package fr.metavieprivee.messanger.view;
 
+import fr.metavieprivee.messanger.model.ContactManager;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class ChatView {
     private JFrame frame;
-    private MasterView masterView;
 
-    public ChatView(JFrame frame, MasterView mv) {
+    public ChatView(JFrame frame) {
         this.frame = frame;
-        this.masterView = mv;
+
+        ContactManager.addObserver(() -> createForm(""));
     }
 
     public void createForm(String reason) {
