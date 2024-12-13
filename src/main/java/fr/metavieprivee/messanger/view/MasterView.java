@@ -1,6 +1,7 @@
 package fr.metavieprivee.messanger.view;
 
 import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+import fr.metavieprivee.messanger.model.ContactManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,6 +13,7 @@ public class MasterView {
     private LoginView loginView;
     private ChatView chatView;
     private String reason = "";
+    private String actualWindow = "";
 
 
     public MasterView(int width, int height, String title){
@@ -26,6 +28,12 @@ public class MasterView {
         setTitle(title);
 
         loadWindow("login");
+
+        ContactManager.addObserver(() -> {
+            if(actualWindow.equals("chat")){
+                this.chatView.createForm();
+            }
+        });
     }
 
     private void createWindow() {
@@ -44,11 +52,12 @@ public class MasterView {
         this.frame.revalidate();                 // Redessine la fenêtre pour appliquer les changements
         this.frame.repaint();                    // Rafraîchit l'affichage de la fenêtre
         if(window.equals("login")) {
+            actualWindow = "login";
             this.loginView.createForm(reason);
             this.reason = "";
         } else if(window.equals("chat")) {
-            this.chatView.createForm(reason);
-            this.reason = "";
+            actualWindow = "chat";
+            this.chatView.createForm();
         }
     }
 
