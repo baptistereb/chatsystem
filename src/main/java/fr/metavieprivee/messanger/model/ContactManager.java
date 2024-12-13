@@ -33,11 +33,21 @@ public class ContactManager {
     public synchronized void addContact(User user) {
         contactList.put(user.getID(), user);
         showContacts();
+        synchronized (observers) {
+            for (ContactManager.Observer obs : observers) {
+                obs.updateContactListHandler();
+            }
+        }
     }
 
     public synchronized void removeContact(String uuid) {
         contactList.remove(uuid);
         showContacts();
+        synchronized (observers) {
+            for (ContactManager.Observer obs : observers) {
+                obs.updateContactListHandler();
+            }
+        }
     }
 
     public synchronized Map<String, User> getContactList() {
@@ -82,6 +92,11 @@ public class ContactManager {
         User user = getUserContact(uuid);
         user.setUsername(username);
         showContacts();
+        synchronized (observers) {
+            for (ContactManager.Observer obs : observers) {
+                obs.updateContactListHandler();
+            }
+        }
     }
 
     public synchronized  void updateIPPort(String uuid, String ip, int port) {
@@ -89,6 +104,11 @@ public class ContactManager {
         user.setIp(ip);
         user.setPort(port);
         showContacts();
+        synchronized (observers) {
+            for (ContactManager.Observer obs : observers) {
+                obs.updateContactListHandler();
+            }
+        }
     }
 
     public synchronized  void updateUuid(String IP, int port, String newUuid) {
@@ -98,6 +118,11 @@ public class ContactManager {
                 contactList.put(newUuid, user);
                 user.setUuid(newUuid);
                 showContacts();
+            }
+        }
+        synchronized (observers) {
+            for (ContactManager.Observer obs : observers) {
+                obs.updateContactListHandler();
             }
         }
     }
