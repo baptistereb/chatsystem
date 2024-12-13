@@ -12,11 +12,9 @@ public class ChatView {
     private int i ;
     public ChatView(JFrame frame) {
         this.frame = frame;
-
-        ContactManager.addObserver(() -> createForm(""));
     }
 
-    public void createForm(String reason) {
+    public void createForm() {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
