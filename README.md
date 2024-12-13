@@ -23,7 +23,7 @@ mvn -version
 ### Compile and execute
 ```bash
 mvn clean compile
-mvn exec:java -Dexec.mainClass="org.messanger.Main"
+mvn exec:java -Dexec.mainClass="fr.metavieprivee.messanger.Main"
 ```
 
 ### Testing

@@ -18,7 +18,7 @@
                     </descriptorRefs>
                     <archive>
                         <manifest>
-                            <mainClass>org.messanger.Main</mainClass>
+                            <mainClass>fr.metavieprivee.messanger.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

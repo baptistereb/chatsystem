@@ -1,4 +1,4 @@
-package org.messanger.Discovery;
+package fr.metavieprivee.messanger.Discovery;
 
 import java.net.*;
 

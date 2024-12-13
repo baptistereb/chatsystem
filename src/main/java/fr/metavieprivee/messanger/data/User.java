@@ -1,4 +1,4 @@
-package org.messanger.data;
+package fr.metavieprivee.messanger.data;
 import java.util.Objects;
 
 public class User {

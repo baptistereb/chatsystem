@@ -1,5 +1,5 @@
-package org.messanger;
-import org.messanger.Discovery.DiscoverNetworkController;
+package fr.metavieprivee.messanger;
+import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

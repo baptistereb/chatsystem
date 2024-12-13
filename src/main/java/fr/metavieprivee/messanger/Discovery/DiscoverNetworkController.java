@@ -1,9 +1,8 @@
-package org.messanger.Discovery;
+package fr.metavieprivee.messanger.Discovery;
 
-import org.messanger.data.ContactManager;
-import org.messanger.data.User;
+import fr.metavieprivee.messanger.data.ContactManager;
+import fr.metavieprivee.messanger.data.User;
 
-import java.lang.invoke.MethodHandles;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.Scanner;
 import java.util.UUID;

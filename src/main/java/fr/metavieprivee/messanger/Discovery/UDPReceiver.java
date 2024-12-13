@@ -1,6 +1,5 @@
-package org.messanger.Discovery;
+package fr.metavieprivee.messanger.Discovery;
 
-import org.messanger.data.ContactManager;
 import java.io.IOException;
 import java.net.*;
 import java.util.ArrayList;

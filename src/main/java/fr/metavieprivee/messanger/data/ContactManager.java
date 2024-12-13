@@ -1,4 +1,4 @@
-package org.messanger.data;
+package fr.metavieprivee.messanger.data;
 
 import java.util.HashMap;
 import java.util.Map;

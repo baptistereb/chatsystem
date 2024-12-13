@@ -1,6 +1,6 @@
-package org.messanger.Discovery;
+package fr.metavieprivee.messanger.Discovery;
 
-import org.messanger.data.ContactManager;
+import fr.metavieprivee.messanger.data.ContactManager;
 
 import java.util.Timer;
 import java.util.TimerTask;
