@@ -1,4 +1,4 @@
-package fr.metavieprivee.messanger.data;
+package fr.metavieprivee.messanger.model;
 import java.util.Objects;
 
 public class User {

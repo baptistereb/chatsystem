@@ -1,7 +1,7 @@
 package fr.metavieprivee.messanger.Discovery;
 
-import fr.metavieprivee.messanger.data.ContactManager;
-import fr.metavieprivee.messanger.data.User;
+import fr.metavieprivee.messanger.model.ContactManager;
+import fr.metavieprivee.messanger.model.User;
 
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.Scanner;

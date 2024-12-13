@@ -13,8 +13,6 @@ public class Main {
         Configurator.setRootLevel(Level.INFO);
         LOGGER.info("Starting ChatSystem application");
 
-
-
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController();
             discover.getContactList().showContacts();
