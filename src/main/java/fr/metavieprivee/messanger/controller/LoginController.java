@@ -1,4 +1,4 @@
 package fr.metavieprivee.messanger.controller;
 
-public class Login {
+public class LoginController {
 }
