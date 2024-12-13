@@ -1,13 +1,15 @@
 package fr.metavieprivee.messanger.view;
 
 import fr.metavieprivee.messanger.model.ContactManager;
+import fr.metavieprivee.messanger.model.User;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Map;
 
 public class ChatView {
     private JFrame frame;
-
+    private int i ;
     public ChatView(JFrame frame) {
         this.frame = frame;
 
@@ -26,7 +28,21 @@ public class ChatView {
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.insets = new Insets(5, 0, 5, 0);
 
+
+
+        ContactManager contactManager =ContactManager.getInstance();
+        Map<String, User> contactlist = contactManager.getContactList();
+        i=0;
+        for (User user : contactlist.values()) {
+            JLabel contactLabel = new JLabel(user.getUsername());
+            constraints.gridx = 0;
+            constraints.gridy = i;
+            panel.add(contactLabel, constraints);
+            i++;
+        }
+
         frame.add(titleLabel, BorderLayout.NORTH);
+        frame.add(panel, BorderLayout.CENTER);
         frame.pack();
         frame.setLocationRelativeTo(null); // Centre la fenêtre sur l'écran
         frame.setVisible(true);
