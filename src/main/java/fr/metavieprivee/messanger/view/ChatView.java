@@ -10,8 +10,11 @@ import java.util.Map;
 public class ChatView {
     private JFrame frame;
     private int i ;
-    public ChatView(JFrame frame) {
+    private MasterView masterView;
+
+    public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
+        this.masterView = mv;
     }
 
     public void createForm() {
@@ -39,8 +42,15 @@ public class ChatView {
             i++;
         }
 
+        JPanel logoutPanel = new JPanel();
+        JButton pseudoChangeButton = new JButton("Change Pseudo");
+        pseudoChangeButton.setPreferredSize(new Dimension(200, 30));
+        pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
+        logoutPanel.add(pseudoChangeButton);
+
         frame.add(titleLabel, BorderLayout.NORTH);
         frame.add(panel, BorderLayout.CENTER);
+        frame.add(logoutPanel, BorderLayout.SOUTH);
         frame.pack();
         frame.setLocationRelativeTo(null); // Centre la fenêtre sur l'écran
         frame.setVisible(true);
