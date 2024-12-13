@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement>/home/rubiks/Documents/dev/chatsystem-rodriguez-rebillard/src/main/java</OriginalElement>
+  <nodes>
+    <node x="-391.58367041198517" y="1786.8445692883893">org.messanger.data.ContactManager</node>
+    <node x="-991.5462921348314" y="2048.7483895131086">org.messanger.Discovery.UDPReceiver</node>
+    <node x="-1508.7091385767792" y="2060.7483895131086">org.messanger.Discovery.ContactGarbageCollector</node>
+    <node x="-693.168764044944" y="1786.8445692883893">org.messanger.data.User</node>
+    <node x="-960.0462921348314" y="1770.5629213483144">org.messanger.Main</node>
+    <node x="-1201.8537827715359" y="1874.820524344569">org.messanger.Discovery.DiscoverNetworkController</node>
+    <node x="-1533.4078651685395" y="1762.8445692883893">org.messanger.Discovery.UDPSender</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.Discovery.UDPReceiver" relationship="CREATE">
+      <point x="123.5" y="55.5" />
+      <point x="-69.30749063670442" y="-43.5" />
+    </edge>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.Discovery.UDPSender" relationship="TO_ONE">
+      <point x="0.0" y="-55.5" />
+      <point x="-1070.8537827715359" y="1803.345" />
+      <point x="129.0" y="-14.999569288389239" />
+    </edge>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.Discovery.UDPReceiver" relationship="TO_ONE">
+      <point x="108.5" y="55.5" />
+      <point x="-84.30749063670442" y="-43.5" />
+    </edge>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.data.ContactManager" relationship="CREATE">
+      <point x="15.0" y="-55.5" />
+      <point x="-1055.8537827715359" y="1745.3445692883893" />
+      <point x="-252.58367041198517" y="1745.3445692883893" />
+      <point x="0.0" y="-175.5" />
+    </edge>
+    <edge source="org.messanger.data.ContactManager" target="org.messanger.data.User" relationship="TO_MANY">
+      <point x="-139.0" y="0.0" />
+      <point x="104.5" y="0.0" />
+    </edge>
+    <edge source="org.messanger.Discovery.ContactGarbageCollector" target="org.messanger.Discovery.UDPSender" relationship="CREATE">
+      <point x="124.50013857677914" y="-3.895131085300818E-4" />
+      <point x="-1230.0" y="2092.248" />
+      <point x="-1230.0" y="1818.345" />
+      <point x="128.9998651685396" y="4.307116107611364E-4" />
+    </edge>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.Discovery.ContactGarbageCollector" relationship="CREATE">
+      <point x="15.0" y="55.5" />
+      <point x="-1055.8537827715359" y="2155.3445692883893" />
+      <point x="-1384.2091385767792" y="2155.3445692883893" />
+      <point x="0.0" y="31.5" />
+    </edge>
+    <edge source="org.messanger.Main" target="org.messanger.Discovery.DiscoverNetworkController" relationship="CREATE">
+      <point x="-69.30749063670442" y="31.5" />
+      <point x="123.5" y="-55.5" />
+    </edge>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.data.User" relationship="CREATE">
+      <point x="131.0" y="32.02404494382017" />
+      <point x="-104.5" y="0.0" />
+    </edge>
+    <edge source="org.messanger.Discovery.DiscoverNetworkController" target="org.messanger.Discovery.UDPSender" relationship="CREATE">
+      <point x="-131.00021722846418" y="4.756554308187333E-4" />
+      <point x="-1230.0" y="1930.321" />
+      <point x="-1230.0" y="1818.345" />
+      <point x="128.9998651685396" y="4.307116107611364E-4" />
+    </edge>
+    <edge source="org.messanger.Discovery.ContactGarbageCollector" target="org.messanger.Discovery.DiscoverNetworkController" relationship="TO_ONE">
+      <point x="124.5" y="14.99961048689147" />
+      <point x="-1070.8537827715359" y="2107.248" />
+      <point x="0.0" y="55.5" />
+    </edge>
+  </edges>
+  <settings layout="Hierarchic Compact" zoom="0.6478066770186335" showDependencies="true" x="-954.2076404494378" y="2111.692284644195" />
+  <SelectedNodes>
+    <node>org.messanger.Discovery.DiscoverNetworkController</node>
+    <node>org.messanger.Discovery.ContactGarbageCollector</node>
+    <node>org.messanger.Discovery.UDPSender</node>
+    <node>org.messanger.Discovery.UDPReceiver</node>
+    <node>org.messanger.data.ContactManager</node>
+    <node>org.messanger.data.User</node>
+    <node>org.messanger.Main</node>
+  </SelectedNodes>
+  <Categories>
+    <Category>Methods</Category>
+  </Categories>
+  <SCOPE>Production</SCOPE>
+  <VISIBILITY>public</VISIBILITY>
+</Diagram>
+
