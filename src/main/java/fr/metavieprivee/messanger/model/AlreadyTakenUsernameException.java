@@ -1,4 +1,4 @@
-package org.messanger.data;
+package fr.metavieprivee.messanger.model;
 
 public class AlreadyTakenUsernameException extends Exception {
     public AlreadyTakenUsernameException(String message) {

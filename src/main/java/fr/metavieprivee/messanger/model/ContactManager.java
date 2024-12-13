@@ -1,11 +1,18 @@
-package org.messanger.data;
+package fr.metavieprivee.messanger.model;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ContactManager {
-    private final ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
+
+    private static final ContactManager INSTANCE = new ContactManager();
+
+    public static ContactManager getInstance() {
+        return INSTANCE;
+    }
+
+    ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
 
     public synchronized void addContact(User user) {
         contactList.put(user.getID(), user);

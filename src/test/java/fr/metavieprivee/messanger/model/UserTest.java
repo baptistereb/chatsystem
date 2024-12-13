@@ -1,4 +1,4 @@
-package org.messanger.data;
+package fr.metavieprivee.messanger.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
