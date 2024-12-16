@@ -2,6 +2,8 @@ package fr.metavieprivee.messanger.view;
 
 import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.User;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,6 +16,7 @@ public class ChatView {
     private JFrame frame;
     private MasterView masterView;
     private JPanel centerPanel;
+    private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
 
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
@@ -25,7 +28,7 @@ public class ChatView {
         frame.setLayout(new BorderLayout());
 
 
-        JLabel titleLabel = new JLabel("Chat", SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel("Mess-Anger by MetaViePrivée Inc.", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
 
@@ -129,6 +132,6 @@ public class ChatView {
         centerPanel.repaint();
 
         // Log user interaction
-        System.out.println("Chatting with: " + user.getUsername());
+        LOGGER.info("Chatting with: " + user.getUsername());
     }
 }
