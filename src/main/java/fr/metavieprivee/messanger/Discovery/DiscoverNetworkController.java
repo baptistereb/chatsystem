@@ -11,7 +11,7 @@ import org.apache.logging.log4j.Logger;
 
 public class DiscoverNetworkController extends Thread {
     private static final int port_discovery = 31338;
-    private static final int port_clavardage;
+    private static int port_clavardage;
     private static final String my_uid = UUID.randomUUID().toString();
     private static String my_pseudo = my_uid;
     private static UDPSender Sender;
