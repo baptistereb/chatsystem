@@ -63,5 +63,8 @@ public class LoginView {
             }
             masterView.loadWindow("chat");
         });
+        
+
+        frame.getRootPane().setDefaultButton(loginButton);
     }
 }
