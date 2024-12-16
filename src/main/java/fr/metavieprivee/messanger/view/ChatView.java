@@ -6,11 +6,14 @@ import fr.metavieprivee.messanger.model.User;
 import javax.swing.*;
 import java.awt.*;
 import java.util.Map;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 
 public class ChatView {
     private JFrame frame;
-    private int i ;
     private MasterView masterView;
+    private JPanel centerPanel;
 
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
@@ -21,27 +24,48 @@ public class ChatView {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
+
         JLabel titleLabel = new JLabel("Chat", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
 
-        JPanel panel = new JPanel(new GridBagLayout());
-        GridBagConstraints constraints = new GridBagConstraints();
-        constraints.insets = new Insets(5, 0, 5, 0);
+
+        JPanel contactPanel = new JPanel();
+        contactPanel.setLayout(new BoxLayout(contactPanel, BoxLayout.Y_AXIS));
+        contactPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        contactPanel.setBackground(new Color(240, 240, 240));
+
+        ContactManager contactManager = ContactManager.getInstance();
+        Map<String, User> contactList = contactManager.getContactList();
+
+        for (User user : contactList.values()) {
+            JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+            userPanel.setBackground(new Color(240, 240, 240));
 
 
+            JLabel statusLabel = new JLabel();
+            statusLabel.setOpaque(true);
+            statusLabel.setBackground(Color.GREEN);
+            statusLabel.setPreferredSize(new Dimension(10, 10));
 
-        ContactManager contactManager =ContactManager.getInstance();
-        Map<String, User> contactlist = contactManager.getContactList();
-        i=0;
-        for (User user : contactlist.values()) {
-            JButton contactLabel = new JButton(user.getUsername());
-            contactLabel.setPreferredSize(new Dimension(200, 30));
-            constraints.gridx = 0;
-            constraints.gridy = i;
-            panel.add(contactLabel, constraints);
-            i++;
+
+            JButton userButton = new JButton(user.getUsername());
+            userButton.setPreferredSize(new Dimension(150, 30));
+            userButton.addActionListener(e -> openConversation(user));
+
+            userPanel.add(statusLabel);
+            userPanel.add(userButton);
+            contactPanel.add(userPanel);
         }
+
+
+        centerPanel = new JPanel(new BorderLayout());
+        centerPanel.setBackground(Color.WHITE);
+
+        JLabel defaultLabel = new JLabel("Select a contact to start chatting", SwingConstants.CENTER);
+        defaultLabel.setFont(new Font("Arial", Font.ITALIC, 16));
+        centerPanel.add(defaultLabel, BorderLayout.CENTER);
+
 
         JPanel logoutPanel = new JPanel();
         JButton pseudoChangeButton = new JButton("Change Pseudo");
@@ -49,11 +73,62 @@ public class ChatView {
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
 
+
         frame.add(titleLabel, BorderLayout.NORTH);
-        frame.add(panel, BorderLayout.CENTER);
+        frame.add(new JScrollPane(contactPanel), BorderLayout.EAST); // Add scroll bar for contacts if needed
+        frame.add(centerPanel, BorderLayout.CENTER);
         frame.add(logoutPanel, BorderLayout.SOUTH);
-        frame.pack();
-        frame.setLocationRelativeTo(null); // Centre la fenêtre sur l'écran
+        frame.setSize(800, 600); // Larger preferred size
+        frame.setLocationRelativeTo(null); // Center the frame on the screen
         frame.setVisible(true);
+    }
+
+    private void openConversation(User user) {
+        // Clear the center panel and create a chat interface
+        centerPanel.removeAll();
+
+        JPanel chatPanel = new JPanel();
+        chatPanel.setLayout(new BorderLayout());
+
+        // Chat History
+        JTextArea chatHistory = new JTextArea();
+        chatHistory.setEditable(false);
+        chatHistory.setFont(new Font("Arial", Font.PLAIN, 14));
+        chatHistory.setLineWrap(true);
+        chatHistory.setWrapStyleWord(true);
+        JScrollPane chatScrollPane = new JScrollPane(chatHistory);
+        chatPanel.add(chatScrollPane, BorderLayout.CENTER);
+
+        // Message Input Panel
+        JPanel messagePanel = new JPanel(new BorderLayout());
+        JTextField messageField = new JTextField();
+        messageField.setFont(new Font("Arial", Font.PLAIN, 14));
+        JButton sendButton = new JButton("Send");
+
+        messagePanel.add(messageField, BorderLayout.CENTER);
+        messagePanel.add(sendButton, BorderLayout.EAST);
+        chatPanel.add(messagePanel, BorderLayout.SOUTH);
+
+        // Action Listener for Sending Messages
+        ActionListener sendMessage = new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String message = messageField.getText().trim();
+                if (!message.isEmpty()) {
+                    chatHistory.append("You: " + message + "\n");
+                    messageField.setText("");
+                }
+            }
+        };
+        messageField.addActionListener(sendMessage);
+        sendButton.addActionListener(sendMessage);
+
+        // Add chatPanel to the centerPanel
+        centerPanel.add(chatPanel, BorderLayout.CENTER);
+        centerPanel.revalidate();
+        centerPanel.repaint();
+
+        // Log user interaction
+        System.out.println("Chatting with: " + user.getUsername());
     }
 }
