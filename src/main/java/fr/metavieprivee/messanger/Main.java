@@ -8,6 +8,7 @@ import org.apache.logging.log4j.core.config.Configurator;
 
 public class Main {
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
+    private static final int port_clavardage = 31415;
 
     public static void main(String[] args){
         Configurator.setRootLevel(Level.ERROR);
@@ -16,7 +17,7 @@ public class Main {
         MasterView masterView = new MasterView(1000, 1000, "Mess'Anger - MetaViePrivee");
 
         try {
-            DiscoverNetworkController discover = new DiscoverNetworkController(31415);
+            DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
 
             discover.addObserver((reason) -> {
                 masterView.transmitError(reason);
