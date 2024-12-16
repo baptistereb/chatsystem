@@ -1,10 +1,14 @@
 package fr.metavieprivee.messanger;
 import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+import fr.metavieprivee.messanger.tcpConnections.TCPReceiver;
+import fr.metavieprivee.messanger.tcpConnections.TCPSender;
 import fr.metavieprivee.messanger.view.MasterView;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
+
+import java.io.IOException;
 
 public class Main {
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
@@ -18,6 +22,8 @@ public class Main {
 
         TCPReceiver tcpReceiver = new TCPReceiver(port_clavardage);
         tcpReceiver.start();
+
+        TCPSender.sendMessage("127.0.0.1", port_clavardage, "Je ne crois pas qu'il y ais de bonne ou de mauvaise situation...");
 
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
