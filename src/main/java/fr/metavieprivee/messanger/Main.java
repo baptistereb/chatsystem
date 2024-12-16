@@ -16,7 +16,7 @@ public class Main {
         MasterView masterView = new MasterView(1000, 1000, "Mess'Anger - MetaViePrivee");
 
         try {
-            DiscoverNetworkController discover = new DiscoverNetworkController();
+            DiscoverNetworkController discover = new DiscoverNetworkController(31415);
 
             discover.addObserver((reason) -> {
                 masterView.transmitError(reason);
