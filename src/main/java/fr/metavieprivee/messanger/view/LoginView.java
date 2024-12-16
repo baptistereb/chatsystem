@@ -1,14 +1,13 @@
 package fr.metavieprivee.messanger.view;
 
-import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
-
+import fr.metavieprivee.messanger.controller.LoginController;
 import javax.swing.*;
 import java.awt.*;
 
 public class LoginView {
     private JFrame frame;
     private MasterView masterView;
-
+    private LoginController loginController= new LoginController();
     public LoginView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
@@ -56,14 +55,10 @@ public class LoginView {
         frame.setVisible(true);
 
         loginButton.addActionListener(e -> {
-            try {
-                DiscoverNetworkController.changePseudo(username.getText());
-            } catch (Exception ex) {
-                throw new RuntimeException(ex);
-            }
+            loginController.login(username.getText());
             masterView.loadWindow("chat");
         });
-        
+
 
         frame.getRootPane().setDefaultButton(loginButton);
     }
