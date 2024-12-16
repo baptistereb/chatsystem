@@ -16,6 +16,9 @@ public class Main {
 
         MasterView masterView = new MasterView(1000, 1000, "Mess'Anger - MetaViePrivee");
 
+        TCPReceiver tcpReceiver = new TCPReceiver(port_clavardage);
+        tcpReceiver.start();
+
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
 
