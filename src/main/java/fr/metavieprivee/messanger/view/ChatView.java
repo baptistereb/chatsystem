@@ -35,7 +35,8 @@ public class ChatView {
         Map<String, User> contactlist = contactManager.getContactList();
         i=0;
         for (User user : contactlist.values()) {
-            JLabel contactLabel = new JLabel(user.getUsername());
+            JButton contactLabel = new JButton(user.getUsername());
+            contactLabel.setPreferredSize(new Dimension(200, 30));
             constraints.gridx = 0;
             constraints.gridy = i;
             panel.add(contactLabel, constraints);
