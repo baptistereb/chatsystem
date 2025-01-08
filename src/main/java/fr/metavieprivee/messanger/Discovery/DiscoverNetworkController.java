@@ -3,18 +3,15 @@ package fr.metavieprivee.messanger.Discovery;
 import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.User;
 
-import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.locks.ReentrantLock;
-import java.util.Scanner;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class DiscoverNetworkController extends Thread {
     private static final int port_discovery = 31338;
-    private static final int port_clavardage = 31415;
+    private static int port_clavardage;
     private static final String my_uid = UUID.randomUUID().toString();
     private static String my_pseudo = my_uid;
     private static UDPSender Sender;
@@ -32,9 +29,9 @@ public class DiscoverNetworkController extends Thread {
         }
     }
 
-    public DiscoverNetworkController() throws Exception {
+    public DiscoverNetworkController(int port_clavardage) throws Exception {
+        this.port_clavardage = port_clavardage;
         this.Sender = new UDPSender(this.port_discovery);
-
         this.Receiver = new UDPReceiver(this.port_discovery);
 
         this.Receiver.start();

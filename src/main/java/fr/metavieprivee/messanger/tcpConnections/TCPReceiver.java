@@ -1,0 +1,49 @@
+package fr.metavieprivee.messanger.tcpConnections;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.io.*;
+import java.net.*;
+
+public class TCPReceiver extends Thread {
+    private int port;
+    private ServerSocket serverSocket;
+    private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
+
+    public TCPReceiver(int port) {
+        this.port = port;
+    }
+
+    @Override
+    public void run() {
+        try {
+            serverSocket = new ServerSocket(port);
+            LOGGER.info("[TCP]  Receiver started on port: " + port);
+
+            while (true) {
+                Socket clientSocket = serverSocket.accept();
+                new Thread(() -> handleClient(clientSocket)).start();
+            }
+        } catch (IOException e) {
+            LOGGER.error("[TCP] Error in Receiver: " + e.getMessage());
+        }
+    }
+
+    private void handleClient(Socket clientSocket) {
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()))) {
+            String message;
+            while ((message = in.readLine()) != null) {
+                System.out.println("Received: " + message);
+            }
+        } catch (IOException e) {
+            LOGGER.error("[TCP] Error handling client: " + e.getMessage());
+        } finally {
+            try {
+                clientSocket.close();
+            } catch (IOException e) {
+                LOGGER.error("[TCP] Error closing client socket: " + e.getMessage());
+            }
+        }
+    }
+}
