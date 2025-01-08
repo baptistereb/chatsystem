@@ -125,7 +125,7 @@ public class ChatView {
                 if (!message.isEmpty()) {
                     chatHistory.append("You: " + message + "\n");
                     messageField.setText("");
-                    ChatController.sendMessage(user, message);
+                    ChatController.sendMessage(message, user);
                 }
             }
         };
