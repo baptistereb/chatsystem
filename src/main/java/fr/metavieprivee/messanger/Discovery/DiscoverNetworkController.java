@@ -29,6 +29,10 @@ public class DiscoverNetworkController extends Thread {
         }
     }
 
+    public static String getMy_UUID() {
+        return my_uid;
+    }
+
     public DiscoverNetworkController(int port_clavardage) throws Exception {
         this.port_clavardage = port_clavardage;
         this.Sender = new UDPSender(this.port_discovery);

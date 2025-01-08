@@ -1,5 +1,6 @@
 package fr.metavieprivee.messanger.tcpConnections;
 
+import fr.metavieprivee.messanger.model.MessageManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -34,7 +35,8 @@ public class TCPReceiver extends Thread {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()))) {
             String message;
             while ((message = in.readLine()) != null) {
-                System.out.println("Received: " + message);
+                LOGGER.info("Received: " + message);
+                MessageManager.addMessageFromTCP(message);
             }
         } catch (IOException e) {
             LOGGER.error("[TCP] Error handling client: " + e.getMessage());

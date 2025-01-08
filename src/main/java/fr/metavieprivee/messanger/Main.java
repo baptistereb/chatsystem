@@ -22,7 +22,7 @@ public class Main {
 
         TCPReceiver tcpReceiver = new TCPReceiver(port_clavardage);
         tcpReceiver.start();
-        
+
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
 
