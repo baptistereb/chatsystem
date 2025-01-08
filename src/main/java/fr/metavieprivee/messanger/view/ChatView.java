@@ -1,5 +1,6 @@
 package fr.metavieprivee.messanger.view;
 
+import fr.metavieprivee.messanger.controller.ChatController;
 import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.User;
 import org.apache.logging.log4j.LogManager;
@@ -124,6 +125,7 @@ public class ChatView {
                 if (!message.isEmpty()) {
                     chatHistory.append("You: " + message + "\n");
                     messageField.setText("");
+                    ChatController.sendMessage(user, message);
                 }
             }
         };
