@@ -2,6 +2,8 @@ package fr.metavieprivee.messanger.view;
 
 import fr.metavieprivee.messanger.controller.ChatController;
 import fr.metavieprivee.messanger.model.ContactManager;
+import fr.metavieprivee.messanger.model.Message;
+import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.model.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -116,6 +118,16 @@ public class ChatView {
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
+
+
+        //Diplaying message history of message manager and refreshing it
+        for (Message message : MessageManager.getInstance().getMessages()) {
+            if (message.getSender().equals(user)) {
+                chatHistory.append(user.getUsername() + ": " + message.getContent() + "\n");
+            } else {
+                chatHistory.append("You: " + message.getContent() + "\n");
+            }
+        }
 
         // Action Listener for Sending Messages
         ActionListener sendMessage = new ActionListener() {
