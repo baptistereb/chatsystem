@@ -22,9 +22,7 @@ public class Main {
 
         TCPReceiver tcpReceiver = new TCPReceiver(port_clavardage);
         tcpReceiver.start();
-
-        TCPSender.sendMessage("127.0.0.1", port_clavardage, "Je ne crois pas qu'il y ais de bonne ou de mauvaise situation...");
-
+        
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
 
