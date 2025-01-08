@@ -24,6 +24,9 @@ public class ChatView {
     }
 
     public void createForm() {
+        this.frame.getContentPane().removeAll(); // Supprime tout le contenu de la fenêtre
+        this.frame.revalidate();                 // Redessine la fenêtre pour appliquer les changements
+        this.frame.repaint();                    // Rafraîchit l'affichage de la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
@@ -42,6 +45,7 @@ public class ChatView {
         Map<String, User> contactList = contactManager.getContactList();
 
         for (User user : contactList.values()) {
+
             JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
             userPanel.setBackground(new Color(240, 240, 240));
 
