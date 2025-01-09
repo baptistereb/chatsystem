@@ -159,4 +159,8 @@ public class ContactManager {
             user.updateTTL();
         }
     }
+
+    public User getMyUser(){
+        return this.getUserContact(DiscoverNetworkController.getMy_UUID());
+    }
 }
