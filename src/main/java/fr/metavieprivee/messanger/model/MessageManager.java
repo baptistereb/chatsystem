@@ -1,18 +1,20 @@
 package fr.metavieprivee.messanger.model;
 
+import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+
 import java.util.ArrayList;
 
 public class MessageManager {
 
     private static final MessageManager INSTANCE = new MessageManager();
 
-    private ArrayList<Message> messages = new ArrayList<>();
+    private static ArrayList<Message> messages = new ArrayList<>();
 
     public static MessageManager getInstance() {
         return INSTANCE;
     }
 
-    public void addMessage(String message, User sender, User recipient) {
+    public static void addMessage(String message, User sender, User recipient) {
         messages.add(new Message(sender,recipient,message));
     }
 
@@ -22,7 +24,10 @@ public class MessageManager {
 
     public static void addMessageFromTCP(String message) {
         //TODO : logger ça :  System.out.println(splitString(message).getUuid() + " yy " + splitString(message).getMessage());
-        // TODO faire l'utilisateur a partir du parsing : addMessage()
+        ContactManager contactManager = new ContactManager();
+        User sender = contactManager.getUserContact(splitString(message).getUuid());            // user : la personne qui me parle
+        User recipient = contactManager.getUserContact(DiscoverNetworkController.getMy_UUID()); // user : moi
+        addMessage(splitString(message).getMessage(), sender, recipient);
     }
 
     public static SplitResult splitString(String input) {
