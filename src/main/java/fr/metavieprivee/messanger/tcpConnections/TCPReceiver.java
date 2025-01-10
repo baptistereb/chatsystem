@@ -18,7 +18,7 @@ public class TCPReceiver extends Thread {
     private final List<TCPReceiver.Observer> observers = new ArrayList<>();
 
     public interface Observer {
-        void handle(String message);
+        void handle(String message, String UUID);
     }
 
     public void addObserver(TCPReceiver.Observer obs) {
@@ -53,7 +53,7 @@ public class TCPReceiver extends Thread {
                 LOGGER.info("Received: " + message);
                 synchronized (this.observers) {
                     for (TCPReceiver.Observer obs : this.observers) {
-                        obs.handle(message);
+                        obs.handle(splitString(message).getMessage(), splitString(message).getUuid());
                     }
                 }
             }
@@ -65,6 +65,34 @@ public class TCPReceiver extends Thread {
             } catch (IOException e) {
                 LOGGER.error("[TCP] Error closing client socket: " + e.getMessage());
             }
+        }
+    }
+
+    private static SplitResult splitString(String input) {
+        if (input == null || !input.contains("::")) {
+            LOGGER.error("Invalid input format for splitString: " + input);
+            return new SplitResult("", "");
+        }
+        String uuid = input.substring(0, 36);
+        String message = input.substring(38);
+        return new SplitResult(uuid, message);
+    }
+
+    private static class SplitResult {
+        private final String uuid;
+        private final String message;
+
+        public SplitResult(String uuid, String message) {
+            this.uuid = uuid;
+            this.message = message;
+        }
+
+        public String getUuid() {
+            return uuid;
+        }
+
+        public String getMessage() {
+            return message;
         }
     }
 }

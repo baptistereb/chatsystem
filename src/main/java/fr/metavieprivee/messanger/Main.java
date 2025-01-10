@@ -24,7 +24,7 @@ public class Main {
         TCPReceiver tcpReceiver = new TCPReceiver(port_clavardage);
         tcpReceiver.start();
 
-        tcpReceiver.addObserver((received) -> MessageManager.addMessageFromTCP(received));
+        tcpReceiver.addObserver(MessageManager::addMessageFromTCP);
 
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);

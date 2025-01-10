@@ -41,44 +41,8 @@ public class MessageManager {
         return messages;
     }
 
-    public static void addMessageFromTCP(String message) {
-        SplitResult splitResult = splitString(message);
-        User sender = ContactManager.getInstance().getUserContact(splitResult.getUuid());
-        User recipient = ContactManager.getInstance().getUserContact(DiscoverNetworkController.getMy_UUID());
-
-        if (sender == null || recipient == null) {
-            LOGGER.error("Sender or recipient is null. Cannot add message.");
-            return;
-        }
-
-        addMessage(splitResult.getMessage(), sender, recipient);
-    }
-
-    public static SplitResult splitString(String input) {
-        if (input == null || !input.contains("::")) {
-            LOGGER.error("Invalid input format for splitString: " + input);
-            return new SplitResult("", "");
-        }
-        String uuid = input.substring(0, 36);
-        String message = input.substring(38);
-        return new SplitResult(uuid, message);
-    }
-
-    public static class SplitResult {
-        private final String uuid;
-        private final String message;
-
-        public SplitResult(String uuid, String message) {
-            this.uuid = uuid;
-            this.message = message;
-        }
-
-        public String getUuid() {
-            return uuid;
-        }
-
-        public String getMessage() {
-            return message;
-        }
+    public static void addMessageFromTCP(String message, String sender_UUID) {
+        addMessage(message, ContactManager.getInstance().getUserContact(sender_UUID) , ContactManager.getInstance().getMyUser());
+        System.out.println(sender_UUID);
     }
 }
