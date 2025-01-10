@@ -1,5 +1,6 @@
 package fr.metavieprivee.messanger.tcpConnections;
 
+import fr.metavieprivee.messanger.model.MessageManager;
 import org.junit.jupiter.api.BeforeAll;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -12,6 +13,8 @@ public class TCPTest {
     static void setupTCPReceiver() {
         receiver = new TCPReceiver(4242);
         receiver.start();
+
+        receiver.addObserver((received) -> /* ajouter un message */);
     }
 
     @org.junit.jupiter.api.Test
