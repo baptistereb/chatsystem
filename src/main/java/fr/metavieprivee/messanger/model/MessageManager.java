@@ -5,6 +5,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class MessageManager {
@@ -17,6 +18,18 @@ public class MessageManager {
 
     public static MessageManager getInstance() {
         return INSTANCE;
+    }
+
+    private static final List<MessageManager.Observer> observers = new ArrayList<>();
+
+    public interface Observer {
+        void updateMessage();
+    }
+
+    public static void addObserver(MessageManager.Observer obs) {
+        synchronized (observers) {
+            observers.add(obs);
+        }
     }
 
     public static Conversation getConversation(User remoteUser) {
@@ -45,6 +58,12 @@ public class MessageManager {
         }
 
         Objects.requireNonNull(getConversation(remote_user)).addMessage(new Message(sender, recipient, message));
+
+        synchronized (observers) {
+            for (MessageManager.Observer obs : observers) {
+                obs.updateMessage();
+            }
+        }
 
         LOGGER.debug("Message added to the list");
     }
