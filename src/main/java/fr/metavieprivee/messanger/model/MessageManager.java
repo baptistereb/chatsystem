@@ -1,6 +1,5 @@
 package fr.metavieprivee.messanger.model;
 
-import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -14,7 +13,7 @@ public class MessageManager {
 
     private static final MessageManager INSTANCE = new MessageManager();
 
-    private static ArrayList<Conversation> conversations = new ArrayList<>();
+    private static final ArrayList<Conversation> conversations = new ArrayList<>();
 
     public static MessageManager getInstance() {
         return INSTANCE;
@@ -69,7 +68,7 @@ public class MessageManager {
     }
 
     public ArrayList<Message> getMessages(User remoteUser) {
-        return getConversation(remoteUser).getMessages();
+        return Objects.requireNonNull(getConversation(remoteUser)).getMessages();
     }
 
     public static void addMessageFromTCP(String message, String sender_UUID) {

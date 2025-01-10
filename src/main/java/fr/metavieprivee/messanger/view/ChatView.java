@@ -1,6 +1,5 @@
 package fr.metavieprivee.messanger.view;
 
-import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
 import fr.metavieprivee.messanger.controller.ChatController;
 import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.Message;
@@ -8,23 +7,33 @@ import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.model.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import javax.swing.*;
 import java.awt.*;
 import java.util.Map;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 
 public class ChatView {
-    private JFrame frame;
-    private MasterView masterView;
+    private final JFrame frame;
+    private final MasterView masterView;
     private JPanel centerPanel;
-    private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
-
+    private static final Logger LOGGER = LogManager.getLogger(ChatView.class);
+    private static JTextArea chatHistory;
+    private static User user;
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
+        chatHistory =  new JTextArea();
+        MessageManager.addObserver(ChatView::reloadWindow);
+    }
+
+    private static void reloadWindow() {
+        //Clean Jtextfield
+        chatHistory.setText("");
+        for (Message message : MessageManager.getInstance().getMessages(user)) {
+            LOGGER.debug("Message from: {} : {}", user.getUsername(), message.getContent());
+            chatHistory.append(user.getUsername() + ": " + message.getContent() + "\n");
+        }
     }
 
     public void createForm() {
@@ -88,13 +97,12 @@ public class ChatView {
 
     private void openConversation(User user) {
         // Clear the center panel and create a chat interface
+        ChatView.user =user;
         centerPanel.removeAll();
-
         JPanel chatPanel = new JPanel();
         chatPanel.setLayout(new BorderLayout());
 
         // Chat History
-        JTextArea chatHistory = new JTextArea();
         chatHistory.setEditable(false);
         chatHistory.setFont(new Font("Arial", Font.PLAIN, 14));
         chatHistory.setLineWrap(true);
@@ -111,50 +119,30 @@ public class ChatView {
 
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
-        messagePanel.add(reloadButton, BorderLayout.WEST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
 
-        //Diplaying message history of message manager and refreshing it
-        ActionListener reloadMessage = new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                //Clean Jtextfield
-                chatHistory.setText("");
-                for (Message message : MessageManager.getInstance().getMessages(user)) {
-                    LOGGER.debug("Message from: " + user.getUsername() + " : " + message.getContent());
-                    if (message.getSender().equals(user)) {
-                        chatHistory.append(user.getUsername() + ": " + message.getContent() + "\n");
-                    } else {
-                        chatHistory.append("You: " + message.getContent() + "\n");
-                    }
-                }
-            }
-        };
 
         // Action Listener for Sending Messages
-        ActionListener sendMessage = new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String message = messageField.getText().trim();
-                if (!message.isEmpty()) {
-                    chatHistory.append("You: " + message + "\n");
-                    messageField.setText("");
-                    MessageManager.addMessage(message,ContactManager.getInstance().getMyUser(), user);
-                    LOGGER.info("Message to: " + user.getUsername() + " : " + message + " from:" + ContactManager.getInstance().getMyUser().getUsername());
-                    ChatController.sendMessage(message, user);
-                }
+        ActionListener sendMessage = e -> {
+            String message = messageField.getText().trim();
+            if (!message.isEmpty()) {
+                chatHistory.append(user.getUsername() + ": " + message + "\n");
+                messageField.setText("");
+                MessageManager.addMessage(message,ContactManager.getInstance().getMyUser(), user);
+                LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
+                LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
+                ChatController.sendMessage(message, user);
             }
         };
         messageField.addActionListener(sendMessage);
         sendButton.addActionListener(sendMessage);
-        reloadButton.addActionListener(reloadMessage);
         // Add chatPanel to the centerPanel
         centerPanel.add(chatPanel, BorderLayout.CENTER);
         centerPanel.revalidate();
         centerPanel.repaint();
 
         // Log user interaction
-        LOGGER.info("Chatting with: " + user.getUsername());
+        LOGGER.info("Chatting with: {}", user.getUsername());
     }
 }

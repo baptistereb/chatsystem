@@ -7,10 +7,9 @@ public class LoginController
     public LoginController() {
     }
 
-    public boolean login(String username) {
+    public void login(String username) {
         try {
             DiscoverNetworkController.changePseudo(username);
-            return true;
         } catch (Exception ex) {
             throw new RuntimeException(ex);
         }

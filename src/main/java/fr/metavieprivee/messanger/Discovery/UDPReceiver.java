@@ -8,7 +8,7 @@ import java.util.List;
 public class UDPReceiver extends Thread {
     private final List<Observer> observers = new ArrayList<>();
 
-    private int listeningPort;
+    private final int listeningPort;
 
     public UDPReceiver(int port) {
         this.listeningPort = port;
@@ -27,7 +27,7 @@ public class UDPReceiver extends Thread {
 
     @Override
     public void run() {
-        DatagramSocket socket = null;
+        DatagramSocket socket;
         try {
             socket = new DatagramSocket(this.listeningPort);
         } catch (SocketException e) {

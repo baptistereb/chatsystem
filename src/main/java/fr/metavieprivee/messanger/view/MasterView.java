@@ -1,17 +1,15 @@
 package fr.metavieprivee.messanger.view;
 
-import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
 import fr.metavieprivee.messanger.model.ContactManager;
-
 import javax.swing.*;
 import java.awt.*;
 
 public class MasterView {
-    private int width;
-    private int height;
-    private JFrame frame = new JFrame("Default");
-    private LoginView loginView;
-    private ChatView chatView;
+    private final int width;
+    private final int height;
+    private final JFrame frame = new JFrame("Default");
+    private final LoginView loginView;
+    private final ChatView chatView;
     private String reason = "";
     private String actualWindow = "";
 

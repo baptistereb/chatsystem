@@ -128,13 +128,13 @@ public class ContactManager {
     }
 
     public synchronized void showContacts() {
-        String out = "--------------------------------- CONTACT LIST ---------------------------------\n";
-        out = out + "ID                                   | TTL | IP           | Port  | Username\n";
-        out = out + "--------------------------------------------------------------------------------\n";
+        StringBuilder out = new StringBuilder("--------------------------------- CONTACT LIST ---------------------------------\n");
+        out.append("ID                                   | TTL | IP           | Port  | Username\n");
+        out.append("--------------------------------------------------------------------------------\n");
         for (Map.Entry<String, User> entry : contactList.entrySet()) {
-            out = out + entry.getValue().getID() + " |  " + entry.getValue().getTTL() + "  | " + entry.getValue().getIP() + " | " + entry.getValue().getPort() + " | " +entry.getValue().getUsername() + "\n";
+            out.append(entry.getValue().getID()).append(" |  ").append(entry.getValue().getTTL()).append("  | ").append(entry.getValue().getIP()).append(" | ").append(entry.getValue().getPort()).append(" | ").append(entry.getValue().getUsername()).append("\n");
         }
-        out = out + "--------------------------------------------------------------------------------\n";
+        out.append("--------------------------------------------------------------------------------\n");
         System.out.println(out);
     }
 
