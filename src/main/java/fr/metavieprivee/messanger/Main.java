@@ -1,5 +1,6 @@
 package fr.metavieprivee.messanger;
 import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.tcpConnections.TCPReceiver;
 import fr.metavieprivee.messanger.tcpConnections.TCPSender;
 import fr.metavieprivee.messanger.view.MasterView;
@@ -22,6 +23,8 @@ public class Main {
 
         TCPReceiver tcpReceiver = new TCPReceiver(port_clavardage);
         tcpReceiver.start();
+
+        tcpReceiver.addObserver((received) -> MessageManager.addMessageFromTCP(received));
 
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);

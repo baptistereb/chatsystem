@@ -1,16 +1,31 @@
 package fr.metavieprivee.messanger.tcpConnections;
 
+import fr.metavieprivee.messanger.Discovery.UDPReceiver;
 import fr.metavieprivee.messanger.model.MessageManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.*;
 import java.net.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TCPReceiver extends Thread {
     private int port;
     private ServerSocket serverSocket;
     private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
+
+    private final List<TCPReceiver.Observer> observers = new ArrayList<>();
+
+    public interface Observer {
+        void handle(String message);
+    }
+
+    public void addObserver(TCPReceiver.Observer obs) {
+        synchronized (this.observers) {
+            this.observers.add(obs);
+        }
+    }
 
     public TCPReceiver(int port) {
         this.port = port;
@@ -36,7 +51,11 @@ public class TCPReceiver extends Thread {
             String message;
             while ((message = in.readLine()) != null) {
                 LOGGER.info("Received: " + message);
-                MessageManager.addMessageFromTCP(message);
+                synchronized (this.observers) {
+                    for (TCPReceiver.Observer obs : this.observers) {
+                        obs.handle(message);
+                    }
+                }
             }
         } catch (IOException e) {
             LOGGER.error("[TCP] Error handling client: " + e.getMessage());
