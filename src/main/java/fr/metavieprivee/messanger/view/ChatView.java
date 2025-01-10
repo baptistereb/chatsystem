@@ -119,6 +119,8 @@ public class ChatView {
         ActionListener reloadMessage = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //Clean Jtextfield
+                chatHistory.setText("");
                 for (Message message : MessageManager.getInstance().getMessages()) {
                     LOGGER.debug("Message from: " + user.getUsername() + " : " + message.getContent());
                     if (message.getSender().equals(user)) {
@@ -138,7 +140,7 @@ public class ChatView {
                 if (!message.isEmpty()) {
                     chatHistory.append("You: " + message + "\n");
                     messageField.setText("");
-                    //MessageManager.addMessage(message,ContactManager.getInstance().getMyUser(), user);
+                    MessageManager.addMessage(message,ContactManager.getInstance().getMyUser(), user);
                     LOGGER.info("Message to: " + user.getUsername() + " : " + message + " from:" + ContactManager.getInstance().getMyUser().getUsername());
                     ChatController.sendMessage(message, user);
                 }
