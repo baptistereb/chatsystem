@@ -1,0 +1,30 @@
+package fr.metavieprivee.messanger.model;
+
+import java.util.ArrayList;
+
+public class Conversation {
+    private User my_user;
+    private User remote_user;
+    private static ArrayList<Message> messages = new ArrayList<>();
+
+    public Conversation(User _me, User _remote_user) {
+        this.my_user = _me;
+        this.remote_user = _remote_user;
+    }
+
+    public User getRemoteUser() {
+        return remote_user;
+    }
+
+    public User getMe() {
+        return my_user;
+    }
+
+    public ArrayList<Message> getMessages() {
+        return messages;
+    }
+
+    public void addMessage(Message message) {
+        messages.add(message);
+    }
+}
