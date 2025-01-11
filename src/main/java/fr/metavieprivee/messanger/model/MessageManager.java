@@ -34,7 +34,7 @@ public class MessageManager {
     public synchronized static Conversation getConversation(User remoteUser) {
         for (Conversation conversation : conversations) {
             if (conversation.getRemoteUser().equals(remoteUser)) {
-                return conversation;
+                return conversation; // la conv existe on la renvoie
             }
         }
         // la conv existe pas faut la créer
@@ -53,10 +53,6 @@ public class MessageManager {
             remote_user = sender;                                                           // c'est moi le destinataire
         } else {                                                                            // dans ce cas je suis le sender du msg
             remote_user = recipient;
-        }
-        Conversation conversation = getConversation(remote_user);
-        if(conversation == null) { // si la conv existe pas, la créer
-            conversations.add(new Conversation(ContactManager.getInstance().getMyUser(), remote_user));
         }
 
         Objects.requireNonNull(getConversation(remote_user)).addMessage(new Message(sender, recipient, message));

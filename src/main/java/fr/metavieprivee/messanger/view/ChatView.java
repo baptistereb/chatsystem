@@ -117,19 +117,16 @@ public class ChatView {
         JTextField messageField = new JTextField();
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
         JButton sendButton = new JButton("Send");
-        JButton reloadButton = new JButton("Reload");
 
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
-        reloadWindow(); // on actualise la section message
-
         // Action Listener for Sending Messages
         ActionListener sendMessage = e -> {
             String message = messageField.getText().trim();
             if (!message.isEmpty()) {
-                chatHistory.append(user.getUsername() + ": " + message + "\n");
+                reloadWindow();
                 messageField.setText("");
                 LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
                 LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
@@ -142,6 +139,8 @@ public class ChatView {
         centerPanel.add(chatPanel, BorderLayout.CENTER);
         centerPanel.revalidate();
         centerPanel.repaint();
+
+        reloadWindow(); // on actualise la section message
 
         // Log user interaction
         LOGGER.info("Chatting with: {}", user.getUsername());
