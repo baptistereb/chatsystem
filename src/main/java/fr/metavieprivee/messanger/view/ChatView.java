@@ -31,8 +31,8 @@ public class ChatView {
         //Clean Jtextfield
         chatHistory.setText("");
         for (Message message : MessageManager.getInstance().getMessages(user)) {
-            LOGGER.debug("Message from: {} : {}", user.getUsername(), message.getContent());
-            chatHistory.append(user.getUsername() + ": " + message.getContent() + "\n");
+            LOGGER.debug("Message from: {} : {}", message.getSender().getUsername(), message.getContent());
+            chatHistory.append(message.getSender().getUsername() + ": " + message.getContent() + "\n");
         }
     }
 
