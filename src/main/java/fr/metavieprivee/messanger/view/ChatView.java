@@ -28,6 +28,7 @@ public class ChatView {
     }
 
     private static void reloadWindow() {
+        System.out.println(MessageManager.getInstance());
         if(user != null) {
             //Clean Jtextfield
             chatHistory.setText("");

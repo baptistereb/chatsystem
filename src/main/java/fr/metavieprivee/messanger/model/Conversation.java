@@ -27,4 +27,19 @@ public class Conversation {
     public void addMessage(Message message) {
         messages.add(message);
     }
+
+    @Override
+    public String toString() {
+        String out = "-----------------------------------------------------------\n";
+        out += "Conversation between " + my_user.getUsername() + " and " + remote_user.getUsername() + "\n";
+        out += "-----------------------------------------------------------\n";
+        out += "Sender  |   Recipient   |   Content\n";
+        out += "-----------------------------------------------------------\n";
+        for (Message message : messages) {
+            out += message.getSender().getUsername() + " | " + message.getRecipient().getUsername() + " | " + message.getContent() + "\n";
+        }
+        out += "-----------------------------------------------------------\n";
+
+        return out;
+    }
 }

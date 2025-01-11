@@ -73,4 +73,13 @@ public class MessageManager {
     public synchronized static void addMessageFromTCP(String message, String sender_UUID) {
         addMessage(message, ContactManager.getInstance().getUserContact(sender_UUID) , ContactManager.getInstance().getMyUser());
     }
+
+    @Override
+    public String toString() {
+        String out = "";
+        for (Conversation conversation : conversations) {
+            out += conversation.toString() + "\n\n";
+        }
+        return out;
+    }
 }
