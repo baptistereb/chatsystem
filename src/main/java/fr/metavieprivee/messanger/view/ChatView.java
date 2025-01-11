@@ -129,7 +129,6 @@ public class ChatView {
             if (!message.isEmpty()) {
                 chatHistory.append(user.getUsername() + ": " + message + "\n");
                 messageField.setText("");
-                MessageManager.addMessage(message,ContactManager.getInstance().getMyUser(), user);
                 LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
                 LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
                 ChatController.sendMessage(message, user);
