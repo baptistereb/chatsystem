@@ -28,11 +28,13 @@ public class ChatView {
     }
 
     private static void reloadWindow() {
-        //Clean Jtextfield
-        chatHistory.setText("");
-        for (Message message : MessageManager.getInstance().getMessages(user)) {
-            LOGGER.debug("Message from: {} : {}", message.getSender().getUsername(), message.getContent());
-            chatHistory.append(message.getSender().getUsername() + ": " + message.getContent() + "\n");
+        if(user != null) {
+            //Clean Jtextfield
+            chatHistory.setText("");
+            for (Message message : MessageManager.getInstance().getMessages(user)) {
+                LOGGER.debug("Message from: {} : {}", message.getSender().getUsername(), message.getContent());
+                chatHistory.append(message.getSender().getUsername() + ": " + message.getContent() + "\n");
+            }
         }
     }
 
@@ -121,7 +123,7 @@ public class ChatView {
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
-
+        reloadWindow(); // on actualise la section message
 
         // Action Listener for Sending Messages
         ActionListener sendMessage = e -> {
