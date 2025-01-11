@@ -2,14 +2,26 @@ package fr.metavieprivee.messanger.tcpConnections;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import java.io.*;
 import java.net.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TCPReceiver extends Thread {
-    private int port;
-    private ServerSocket serverSocket;
-    private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
+    private final int port;
+    private static final Logger LOGGER = LogManager.getLogger(TCPReceiver.class);
+
+    private final List<TCPReceiver.Observer> observers = new ArrayList<>();
+
+    public interface Observer {
+        void handle(String message, String UUID);
+    }
+
+    public void addObserver(TCPReceiver.Observer obs) {
+        synchronized (this.observers) {
+            this.observers.add(obs);
+        }
+    }
 
     public TCPReceiver(int port) {
         this.port = port;
@@ -18,15 +30,15 @@ public class TCPReceiver extends Thread {
     @Override
     public void run() {
         try {
-            serverSocket = new ServerSocket(port);
-            LOGGER.info("[TCP]  Receiver started on port: " + port);
+            ServerSocket serverSocket = new ServerSocket(port);
+            LOGGER.info("[TCP]  Receiver started on port: {}", port);
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 new Thread(() -> handleClient(clientSocket)).start();
             }
         } catch (IOException e) {
-            LOGGER.error("[TCP] Error in Receiver: " + e.getMessage());
+            LOGGER.error("[TCP] Error in Receiver: {}", e.getMessage());
         }
     }
 
@@ -34,16 +46,34 @@ public class TCPReceiver extends Thread {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()))) {
             String message;
             while ((message = in.readLine()) != null) {
-                System.out.println("Received: " + message);
+                LOGGER.debug("Received: {}", message);
+                synchronized (this.observers) {
+                    for (TCPReceiver.Observer obs : this.observers) {
+                        obs.handle(splitString(message).message(), splitString(message).uuid());
+                    }
+                }
             }
         } catch (IOException e) {
-            LOGGER.error("[TCP] Error handling client: " + e.getMessage());
+            LOGGER.error("[TCP] Error handling client: {}", e.getMessage());
         } finally {
             try {
                 clientSocket.close();
             } catch (IOException e) {
-                LOGGER.error("[TCP] Error closing client socket: " + e.getMessage());
+                LOGGER.error("[TCP] Error closing client socket: {}", e.getMessage());
             }
         }
+    }
+
+    private static SplitResult splitString(String input) {
+        if (input == null || !input.contains("::")) {
+            LOGGER.error("Invalid input format for splitString: {}", input);
+            return new SplitResult("", "");
+        }
+        String uuid = input.substring(0, 36);
+        String message = input.substring(38);
+        return new SplitResult(uuid, message);
+    }
+
+    private record SplitResult(String uuid, String message) {
     }
 }

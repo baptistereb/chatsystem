@@ -1,40 +1,51 @@
 package fr.metavieprivee.messanger.view;
 
+import fr.metavieprivee.messanger.controller.ChatController;
 import fr.metavieprivee.messanger.model.ContactManager;
+import fr.metavieprivee.messanger.model.Message;
+import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.model.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import javax.swing.*;
 import java.awt.*;
 import java.util.Map;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 
 public class ChatView {
-    private JFrame frame;
-    private MasterView masterView;
+    private final JFrame frame;
+    private final MasterView masterView;
     private JPanel centerPanel;
-    private static final Logger LOGGER = LogManager.getLogger(ModuleLayer.Controller.class);
-
+    private static final Logger LOGGER = LogManager.getLogger(ChatView.class);
+    private static JTextArea chatHistory;
+    private static User user;
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
+        chatHistory =  new JTextArea();
+        MessageManager.addObserver(ChatView::reloadWindow);
+    }
+
+    private static void reloadWindow() {
+        //Clean Jtextfield
+        chatHistory.setText("");
+        for (Message message : MessageManager.getInstance().getMessages(user)) {
+            LOGGER.debug("Message from: {} : {}", user.getUsername(), message.getContent());
+            chatHistory.append(user.getUsername() + ": " + message.getContent() + "\n");
+        }
     }
 
     public void createForm() {
-        this.frame.getContentPane().removeAll(); // Supprime tout le contenu de la fenêtre
-        this.frame.revalidate();                 // Redessine la fenêtre pour appliquer les changements
-        this.frame.repaint();                    // Rafraîchit l'affichage de la fenêtre
+        frame.getContentPane().removeAll();
+        frame.revalidate();
+        frame.repaint();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
-
 
         JLabel titleLabel = new JLabel("Mess-Anger by MetaViePrivée Inc.", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
-
 
         JPanel contactPanel = new JPanel();
         contactPanel.setLayout(new BoxLayout(contactPanel, BoxLayout.Y_AXIS));
@@ -45,16 +56,13 @@ public class ChatView {
         Map<String, User> contactList = contactManager.getContactList();
 
         for (User user : contactList.values()) {
-
             JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
             userPanel.setBackground(new Color(240, 240, 240));
-
 
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
             statusLabel.setBackground(Color.GREEN);
             statusLabel.setPreferredSize(new Dimension(10, 10));
-
 
             JButton userButton = new JButton(user.getUsername());
             userButton.setPreferredSize(new Dimension(150, 30));
@@ -65,7 +73,6 @@ public class ChatView {
             contactPanel.add(userPanel);
         }
 
-
         centerPanel = new JPanel(new BorderLayout());
         centerPanel.setBackground(Color.WHITE);
 
@@ -73,32 +80,29 @@ public class ChatView {
         defaultLabel.setFont(new Font("Arial", Font.ITALIC, 16));
         centerPanel.add(defaultLabel, BorderLayout.CENTER);
 
-
         JPanel logoutPanel = new JPanel();
         JButton pseudoChangeButton = new JButton("Change Pseudo");
-        pseudoChangeButton.setPreferredSize(new Dimension(200, 30));
+        pseudoChangeButton.setMinimumSize(new Dimension(150, 30));
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
 
-
         frame.add(titleLabel, BorderLayout.NORTH);
-        frame.add(new JScrollPane(contactPanel), BorderLayout.EAST); // Add scroll bar for contacts if needed
+        frame.add(new JScrollPane(contactPanel), BorderLayout.EAST);
         frame.add(centerPanel, BorderLayout.CENTER);
         frame.add(logoutPanel, BorderLayout.SOUTH);
-        frame.setSize(800, 600); // Larger preferred size
-        frame.setLocationRelativeTo(null); // Center the frame on the screen
+        frame.setSize(800, 600);
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 
     private void openConversation(User user) {
         // Clear the center panel and create a chat interface
+        ChatView.user =user;
         centerPanel.removeAll();
-
         JPanel chatPanel = new JPanel();
         chatPanel.setLayout(new BorderLayout());
 
         // Chat History
-        JTextArea chatHistory = new JTextArea();
         chatHistory.setEditable(false);
         chatHistory.setFont(new Font("Arial", Font.PLAIN, 14));
         chatHistory.setLineWrap(true);
@@ -111,31 +115,34 @@ public class ChatView {
         JTextField messageField = new JTextField();
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
         JButton sendButton = new JButton("Send");
+        JButton reloadButton = new JButton("Reload");
 
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
+
+
         // Action Listener for Sending Messages
-        ActionListener sendMessage = new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String message = messageField.getText().trim();
-                if (!message.isEmpty()) {
-                    chatHistory.append("You: " + message + "\n");
-                    messageField.setText("");
-                }
+        ActionListener sendMessage = e -> {
+            String message = messageField.getText().trim();
+            if (!message.isEmpty()) {
+                chatHistory.append(user.getUsername() + ": " + message + "\n");
+                messageField.setText("");
+                MessageManager.addMessage(message,ContactManager.getInstance().getMyUser(), user);
+                LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
+                LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
+                ChatController.sendMessage(message, user);
             }
         };
         messageField.addActionListener(sendMessage);
         sendButton.addActionListener(sendMessage);
-
         // Add chatPanel to the centerPanel
         centerPanel.add(chatPanel, BorderLayout.CENTER);
         centerPanel.revalidate();
         centerPanel.repaint();
 
         // Log user interaction
-        LOGGER.info("Chatting with: " + user.getUsername());
+        LOGGER.info("Chatting with: {}", user.getUsername());
     }
 }

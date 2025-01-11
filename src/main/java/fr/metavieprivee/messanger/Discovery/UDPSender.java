@@ -7,7 +7,7 @@ public class UDPSender {
     private static int port;
 
     public UDPSender(int port) {
-        this.port = port;
+        UDPSender.port = port;
     }
 
     private static void setMsg(String msg) {
@@ -24,7 +24,7 @@ public class UDPSender {
         }
 
         InetAddress senderAddress = InetAddress.getByName(IPaddress);
-        DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, this.port);
+        DatagramPacket outPacket = new DatagramPacket(buf, buf.length, senderAddress, port);
         socket.send(outPacket);
 
         socket.close();

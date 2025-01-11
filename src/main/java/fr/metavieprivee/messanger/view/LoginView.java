@@ -5,9 +5,9 @@ import javax.swing.*;
 import java.awt.*;
 
 public class LoginView {
-    private JFrame frame;
-    private MasterView masterView;
-    private LoginController loginController= new LoginController();
+    private final JFrame frame;
+    private final MasterView masterView;
+    private final LoginController loginController= new LoginController();
     public LoginView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;

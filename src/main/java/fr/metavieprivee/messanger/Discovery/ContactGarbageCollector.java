@@ -6,9 +6,8 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class ContactGarbageCollector extends Thread {
-    private String my_uuid;
-    private int ttl_period;
-    private DiscoverNetworkController dn;
+    private final String my_uuid;
+    private final int ttl_period;
     private final int port;
 
     public ContactGarbageCollector(int port, String uuid, int ttl_period) {
