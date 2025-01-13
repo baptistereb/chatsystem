@@ -60,7 +60,10 @@ public class ChatView {
 
         JPanel contactPanel = new JPanel();
         contactPanel.setLayout(new BoxLayout(contactPanel, BoxLayout.Y_AXIS));
-        contactPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        contactPanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ThemeManager.getAccentColor(), 0), // Bordure colorée rouge de 2px
+                BorderFactory.createEmptyBorder(10, 10, 10, 10) // Espace interne
+        ));
         contactPanel.setBackground(new Color(240, 240, 240));
         contactPanel.setBackground(ThemeManager.getBackgroundColor());
 
@@ -71,10 +74,9 @@ public class ChatView {
             JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
             userPanel.setBackground(ThemeManager.getBackgroundColor());
 
-
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
-            statusLabel.setBackground(Color.GREEN);
+            statusLabel.setBackground(ThemeManager.getAccentColor());
             statusLabel.setPreferredSize(new Dimension(10, 10));
 
             JButton userButton = new JButton(user.getUsername());
@@ -101,16 +103,16 @@ public class ChatView {
         logoutPanel.setBackground(ThemeManager.getBackgroundColor());
 
         JButton pseudoChangeButton = new JButton("Change Pseudo");
-        pseudoChangeButton.setForeground(ThemeManager.getBackgroundColor());
-        pseudoChangeButton.setBackground(ThemeManager.getTextColor());
+        pseudoChangeButton.setForeground(ThemeManager.getTextColor());
+        pseudoChangeButton.setBackground(ThemeManager.getBorderColor());
         pseudoChangeButton.setBorderPainted(false);
         pseudoChangeButton.setPreferredSize(new Dimension(200, 30));
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
 
         JButton themeButton = new JButton("Changer de thème");
-        themeButton.setForeground(ThemeManager.getBackgroundColor());
-        themeButton.setBackground(ThemeManager.getTextColor());
+        themeButton.setForeground(ThemeManager.getTextColor());
+        themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);
         themeButton.setPreferredSize(new Dimension(200, 30));
         logoutPanel.add(themeButton);
@@ -140,14 +142,29 @@ public class ChatView {
         chatHistory.setFont(new Font("Arial", Font.PLAIN, 14));
         chatHistory.setLineWrap(true);
         chatHistory.setWrapStyleWord(true);
+        chatHistory.setBackground(ThemeManager.getBorderColor());
+        chatHistory.setForeground(ThemeManager.getTextColor());
+        chatHistory.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Color.RED, 0),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
         JScrollPane chatScrollPane = new JScrollPane(chatHistory);
         chatPanel.add(chatScrollPane, BorderLayout.CENTER);
 
         // Message Input Panel
         JPanel messagePanel = new JPanel(new BorderLayout());
         JTextField messageField = new JTextField();
+        messageField.setBackground(ThemeManager.getBorderColor());
+        messageField.setForeground(ThemeManager.getTextColor());
+        messageField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ThemeManager.getAccentColor(), 2), // Bordure colorée rouge de 2px
+                BorderFactory.createEmptyBorder(10, 10, 10, 10) // Espace interne
+        ));
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
         JButton sendButton = new JButton("Send");
+        sendButton.setForeground(ThemeManager.getTextColor());
+        sendButton.setBackground(ThemeManager.getBorderColor());
+        sendButton.setBorderPainted(false);
 
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
