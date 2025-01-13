@@ -9,6 +9,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.Map;
 import java.awt.event.ActionListener;
 
@@ -122,6 +124,13 @@ public class ChatView {
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
+
+        messageField.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) {
+                if (messageField.getText().length() >= 5000 ) // limit textfield to 5000 characters
+                    e.consume();
+            }
+        });
 
         // Action Listener for Sending Messages
         ActionListener sendMessage = e -> {
