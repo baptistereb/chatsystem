@@ -12,6 +12,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.text.SimpleDateFormat;
 import java.util.Map;
 import java.awt.event.ActionListener;
 
@@ -32,12 +33,15 @@ public class ChatView {
 
     private static void reloadWindow() {
         System.out.println(MessageManager.getInstance());
-        if(user != null) {
-            //Clean Jtextfield
+        if (user != null) {
+            // Clean JTextField
             chatHistory.setText("");
+            SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss"); // Format de l'horodatage
+
             for (Message message : MessageManager.getInstance().getMessages(user)) {
-                LOGGER.debug("Message from: {} : {}", message.getSender().getUsername(), message.getContent());
-                chatHistory.append(message.getSender().getUsername() + ": " + message.getContent() + "\n");
+                String timestamp = formatter.format(message.getTime());
+                LOGGER.debug("Message from: {} at {}: {}", message.getSender().getUsername(), timestamp, message.getContent());
+                chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
             }
         }
     }
