@@ -60,12 +60,9 @@ public class ChatView {
 
         JPanel contactPanel = new JPanel();
         contactPanel.setLayout(new BoxLayout(contactPanel, BoxLayout.Y_AXIS));
-        contactPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(ThemeManager.getAccentColor(), 0), // Bordure colorée rouge de 2px
-                BorderFactory.createEmptyBorder(10, 10, 10, 10) // Espace interne
-        ));
-        contactPanel.setBackground(new Color(240, 240, 240));
+        contactPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         contactPanel.setBackground(ThemeManager.getBackgroundColor());
+        contactPanel.setOpaque(true);
 
         ContactManager contactManager = ContactManager.getInstance();
         Map<String, User> contactList = contactManager.getContactList();
@@ -85,6 +82,7 @@ public class ChatView {
             userButton.setForeground(ThemeManager.getTextColor());
             userButton.setFocusPainted(false);
             userButton.addActionListener(e -> openConversation(user));
+            userPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 
             userPanel.add(statusLabel);
             userPanel.add(userButton);
@@ -93,6 +91,7 @@ public class ChatView {
 
         centerPanel = new JPanel(new BorderLayout());
         centerPanel.setBackground(ThemeManager.getBorderColor());
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 
         JLabel defaultLabel = new JLabel("Select a contact to start chatting", SwingConstants.CENTER);
         defaultLabel.setForeground(ThemeManager.getTextColor());
@@ -122,7 +121,9 @@ public class ChatView {
         });
 
         frame.add(titleLabel, BorderLayout.NORTH);
-        frame.add(new JScrollPane(contactPanel), BorderLayout.EAST);
+        JScrollPane contactScrollPane = new JScrollPane(contactPanel);
+        contactScrollPane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        frame.add(contactScrollPane, BorderLayout.EAST);
         frame.add(centerPanel, BorderLayout.CENTER);
         frame.add(logoutPanel, BorderLayout.SOUTH);
         frame.setSize(800, 600);
@@ -140,15 +141,11 @@ public class ChatView {
         // Chat History
         chatHistory.setEditable(false);
         chatHistory.setFont(new Font("Arial", Font.PLAIN, 14));
-        chatHistory.setLineWrap(true);
-        chatHistory.setWrapStyleWord(true);
         chatHistory.setBackground(ThemeManager.getBorderColor());
         chatHistory.setForeground(ThemeManager.getTextColor());
-        chatHistory.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.RED, 0),
-                BorderFactory.createEmptyBorder(10, 10, 10, 10)
-        ));
+        chatHistory.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         JScrollPane chatScrollPane = new JScrollPane(chatHistory);
+        chatScrollPane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         chatPanel.add(chatScrollPane, BorderLayout.CENTER);
 
         // Message Input Panel
@@ -163,7 +160,7 @@ public class ChatView {
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
         JButton sendButton = new JButton("Send");
         sendButton.setForeground(ThemeManager.getTextColor());
-        sendButton.setBackground(ThemeManager.getBorderColor());
+        sendButton.setBackground(ThemeManager.getAccentColor());
         sendButton.setBorderPainted(false);
 
         messagePanel.add(messageField, BorderLayout.CENTER);

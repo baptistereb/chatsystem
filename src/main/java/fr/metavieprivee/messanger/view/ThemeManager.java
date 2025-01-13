@@ -10,10 +10,10 @@ public class ThemeManager {
     private static ThemeMode currentTheme = ThemeMode.DARK;
 
     // Couleurs pour le light mode
-    private static final Color LIGHT_BACKGROUND = Color.WHITE;
+    private static final Color LIGHT_BACKGROUND = new Color(0xD8D8D8);
     private static final Color LIGHT_BORDER = new Color(200, 200, 200);
     private static final Color LIGHT_TEXT = new Color(0x212121);
-    private static final Color LIGHT_ACCENT = new Color(0xFDA333);
+    private static final Color LIGHT_ACCENT = new Color(0x3C66DD);
 
     // Couleurs pour le dark mode
     private static final Color DARK_BACKGROUND = new Color(0x535353);
