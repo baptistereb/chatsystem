@@ -9,6 +9,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 
 public class Main {
@@ -32,9 +33,10 @@ public class Main {
             discover.addObserver((reason) -> {
                 CompletableFuture.runAsync(() -> {
                     try {
+                        TimeUnit.MILLISECONDS.sleep(300);
                         masterView.transmitError(reason);
                         masterView.loadWindow("login");
-                    } catch (Exception e) {
+                    } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
                 });

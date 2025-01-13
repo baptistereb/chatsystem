@@ -50,6 +50,7 @@ public class ChatView {
 
         JLabel titleLabel = new JLabel("Mess-Anger by MetaViePrivée Inc.", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setForeground(ThemeManager.getTextColor());
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
 
         JPanel contactPanel = new JPanel();
@@ -62,7 +63,7 @@ public class ChatView {
 
         for (User user : contactList.values()) {
             JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-            userPanel.setBackground(new Color(240, 240, 240));
+            userPanel.setBackground(ThemeManager.getBorderColor());
 
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);

@@ -49,6 +49,7 @@ public class MasterView {
         this.frame.getContentPane().removeAll(); // Supprime tout le contenu de la fenêtre
         this.frame.revalidate();                 // Redessine la fenêtre pour appliquer les changements
         this.frame.repaint();                    // Rafraîchit l'affichage de la fenêtre
+        frame.getContentPane().setBackground(ThemeManager.getBackgroundColor());
         if(window.equals("login")) {
             actualWindow = "login";
             this.loginView.createForm(reason);
@@ -62,4 +63,6 @@ public class MasterView {
     public void transmitError(String _reason) {
         this.reason = _reason;
     }
+
+
 }
