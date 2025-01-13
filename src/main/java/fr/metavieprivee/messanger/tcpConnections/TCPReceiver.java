@@ -67,13 +67,16 @@ public class TCPReceiver extends Thread {
     private static SplitResult splitString(String input) {
         if (input == null || !input.contains("::")) {
             LOGGER.error("Invalid input format for splitString: {}", input);
-            return new SplitResult("", "");
+            return new SplitResult("", "","");
         }
         String uuid = input.substring(0, 36);
-        String message = input.substring(38);
-        return new SplitResult(uuid, message);
+        String timestamp = input.substring(38, 59);
+        String message = input.substring(62);
+        LOGGER.debug("Split: UUID: {}, Timestamp: {}, Message: {}", uuid, timestamp, message);
+
+        return new SplitResult(uuid,timestamp,message);
     }
 
-    private record SplitResult(String uuid, String message) {
+    private record SplitResult(String uuid,String time, String message) {
     }
 }
