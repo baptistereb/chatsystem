@@ -17,7 +17,7 @@ public class TCPSender {
             String my_uuid = DiscoverNetworkController.getMy_UUID();
             out.println(my_uuid + "::" + message);
         } catch (Exception e) {
-            LOGGER.error("[TCP] Erreur lors de l'envoi du message", e);
+            LOGGER.error("[TCP] Erreur lors de l'envoi du message");
             throw new TCPErrorException("Error Sending [" + message + "] to " + serverHost + ":" + serverPort);
         }
     }

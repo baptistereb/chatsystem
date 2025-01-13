@@ -5,6 +5,7 @@ import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.Message;
 import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.model.User;
+import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javax.swing.*;
@@ -140,7 +141,12 @@ public class ChatView {
                 messageField.setText("");
                 LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
                 LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
-                ChatController.sendMessage(message, user);
+                try {
+                    ChatController.sendMessage(message, user);
+                }catch (TCPErrorException ex){
+                    //create a popup error
+                    JOptionPane.showMessageDialog(frame, "Error sending message", "Error", JOptionPane.ERROR_MESSAGE);
+                }
             }
         };
         messageField.addActionListener(sendMessage);
