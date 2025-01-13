@@ -15,7 +15,7 @@ public class MessageManager {
 
     private static final ArrayList<Conversation> conversations = new ArrayList<>();
 
-    public static MessageManager getInstance() {
+    public synchronized static MessageManager getInstance() {
         return INSTANCE;
     }
 
@@ -25,22 +25,25 @@ public class MessageManager {
         void updateMessage();
     }
 
-    public static void addObserver(MessageManager.Observer obs) {
+    public synchronized static void addObserver(MessageManager.Observer obs) {
         synchronized (observers) {
             observers.add(obs);
         }
     }
 
-    public static Conversation getConversation(User remoteUser) {
+    public synchronized static Conversation getConversation(User remoteUser) {
         for (Conversation conversation : conversations) {
             if (conversation.getRemoteUser().equals(remoteUser)) {
-                return conversation;
+                return conversation; // la conv existe on la renvoie
             }
         }
-        return null;
+        // la conv existe pas faut la créer
+        Conversation conversation = new Conversation(ContactManager.getInstance().getMyUser(), remoteUser);
+        conversations.add(conversation);
+        return conversation;
     }
 
-    public static void addMessage(String message, User sender, User recipient) {
+    public synchronized static void addMessage(String message, User sender, User recipient) {
         if (sender == null || recipient == null) {
             LOGGER.error("Cannot add message with null sender or recipient");
             return;
@@ -50,10 +53,6 @@ public class MessageManager {
             remote_user = sender;                                                           // c'est moi le destinataire
         } else {                                                                            // dans ce cas je suis le sender du msg
             remote_user = recipient;
-        }
-        Conversation conversation = getConversation(remote_user);
-        if(conversation == null) { // si la conv existe pas, la créer
-            conversations.add(new Conversation(ContactManager.getInstance().getMyUser(), remote_user));
         }
 
         Objects.requireNonNull(getConversation(remote_user)).addMessage(new Message(sender, recipient, message));
@@ -67,11 +66,20 @@ public class MessageManager {
         LOGGER.debug("Message added to the list");
     }
 
-    public ArrayList<Message> getMessages(User remoteUser) {
+    public synchronized ArrayList<Message> getMessages(User remoteUser) {
         return Objects.requireNonNull(getConversation(remoteUser)).getMessages();
     }
 
-    public static void addMessageFromTCP(String message, String sender_UUID) {
+    public synchronized static void addMessageFromTCP(String message, String sender_UUID) {
         addMessage(message, ContactManager.getInstance().getUserContact(sender_UUID) , ContactManager.getInstance().getMyUser());
+    }
+
+    @Override
+    public String toString() {
+        String out = "";
+        for (Conversation conversation : conversations) {
+            out += conversation.toString() + "\n\n";
+        }
+        return out;
     }
 }

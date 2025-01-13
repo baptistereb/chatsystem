@@ -40,7 +40,7 @@ public class DiscoverNetworkController extends Thread {
         receiver.start();
         Thread.sleep(1000);
         Sender.broadcastMessage("KNOCK_KNOCK");
-        LOGGER.info("Broadcast KNOCK_KNOCK message to the network");
+        LOGGER.trace("Broadcast KNOCK_KNOCK message to the network");
 
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(port_discovery, my_uid, 2000);
         contactGarbageCollector.start();
@@ -63,11 +63,11 @@ public class DiscoverNetworkController extends Thread {
 
     public static void changePseudo(String inputPseudo) throws Exception {
         if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
-            LOGGER.info("Invalid pseudo. nickname > 64 characters or containing invalid chars.");
+            LOGGER.error("Invalid pseudo. nickname > 64 characters or containing invalid chars.");
             askPseudo("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
         } else {
             my_pseudo = inputPseudo;
-            LOGGER.info("Pseudo set to {} and now broadcasting it to the network", my_pseudo);
+            LOGGER.trace("Pseudo set to {} and now broadcasting it to the network", my_pseudo);
             Sender.broadcastMessage("SCREAM_WHO_AM_I " + port_clavardage + " " + my_uid + " " + my_pseudo);
         }
     }
@@ -120,7 +120,7 @@ public class DiscoverNetworkController extends Thread {
         } else if(parts[0].equalsIgnoreCase("KNOCK_KNOCK")) {
             try {
                 Sender.sendMessage("SCREAM_WHO_AM_I "+ port_clavardage+" "+ my_uid+" "+ my_pseudo, IP);
-                LOGGER.info("Received a KNOCK_KNOCK message from {} and sent a SCREAM_WHO_AM_I message", IP);
+                LOGGER.trace("Received a KNOCK_KNOCK message from {} and sent a SCREAM_WHO_AM_I message", IP);
             } catch (Exception e) {
                 LOGGER.error("Reject : Impossible to send SCREAM_WHO_AM_I message to {}with the error {}", IP, e);
                 System.exit(1);
@@ -130,10 +130,10 @@ public class DiscoverNetworkController extends Thread {
                 String receiverUid = parts[1];
                 if (this.getContactList().getUserContact(receiverUid)==null) {
                     Sender.sendMessage("KNOCK_KNOCK", IP);
-                    LOGGER.info("Received a STILL_ALIVE message from an unknown user {} and sent a KNOCK_KNOCK message", receiverUid);
+                    LOGGER.trace("Received a STILL_ALIVE message from an unknown user {} and sent a KNOCK_KNOCK message", receiverUid);
                 }else{
                     this.getContactList().updateTTL(receiverUid);
-                    LOGGER.info("Received a STILL_ALIVE message from a known user {} and updated TTL", receiverUid);
+                    LOGGER.trace("Received a STILL_ALIVE message from a known user {} and updated TTL", receiverUid);
                 }
 
             } catch (Exception e) {

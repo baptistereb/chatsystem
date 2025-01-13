@@ -33,10 +33,9 @@ public class UDPReceiver extends Thread {
         } catch (SocketException e) {
             throw new RuntimeException(e);
         }
-        boolean running = true;
         byte[] buf = new byte[256];
 
-        while (running) {
+        while (true) {
             DatagramPacket inPacket  = new DatagramPacket(buf, buf.length);
             try {
                 socket.receive(inPacket);
@@ -50,6 +49,5 @@ public class UDPReceiver extends Thread {
                 }
             }
         }
-        socket.close();
     }
 }

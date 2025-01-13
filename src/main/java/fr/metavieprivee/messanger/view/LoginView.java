@@ -19,23 +19,32 @@ public class LoginView {
 
         JLabel titleLabel = new JLabel("CONNECTION", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setForeground(ThemeManager.getTextColor());
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
 
         JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBackground(ThemeManager.getBorderColor());
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.insets = new Insets(5, 0, 5, 0);
 
         JLabel usernameLabel = new JLabel("Username:");
+        usernameLabel.setForeground(ThemeManager.getTextColor());
         JTextField username = new JTextField();
+        username.setForeground(ThemeManager.getTextColor());
+        username.setBackground(ThemeManager.getBackgroundColor());
+        username.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
         username.setPreferredSize(new Dimension(200, 30));
 
 
         JButton loginButton = new JButton("Login");
+        loginButton.setForeground(ThemeManager.getTextColor());
+        loginButton.setBackground(ThemeManager.getBackgroundColor());
+        loginButton.setBorderPainted(false);
         loginButton.setPreferredSize(new Dimension(200, 30));
 
 
         JLabel failedLabel = new JLabel(reason);
-        failedLabel.setForeground(Color.RED);
+        failedLabel.setForeground(ThemeManager.getAccentColor());
 
         constraints.gridx = 0;
         constraints.gridy = 0;

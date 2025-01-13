@@ -9,6 +9,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.Map;
 import java.awt.event.ActionListener;
 
@@ -28,11 +30,14 @@ public class ChatView {
     }
 
     private static void reloadWindow() {
-        //Clean Jtextfield
-        chatHistory.setText("");
-        for (Message message : MessageManager.getInstance().getMessages(user)) {
-            LOGGER.debug("Message from: {} : {}", user.getUsername(), message.getContent());
-            chatHistory.append(user.getUsername() + ": " + message.getContent() + "\n");
+        System.out.println(MessageManager.getInstance());
+        if(user != null) {
+            //Clean Jtextfield
+            chatHistory.setText("");
+            for (Message message : MessageManager.getInstance().getMessages(user)) {
+                LOGGER.debug("Message from: {} : {}", message.getSender().getUsername(), message.getContent());
+                chatHistory.append(message.getSender().getUsername() + ": " + message.getContent() + "\n");
+            }
         }
     }
 
@@ -45,6 +50,7 @@ public class ChatView {
 
         JLabel titleLabel = new JLabel("Mess-Anger by MetaViePrivée Inc.", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setForeground(ThemeManager.getTextColor());
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
 
         JPanel contactPanel = new JPanel();
@@ -57,7 +63,7 @@ public class ChatView {
 
         for (User user : contactList.values()) {
             JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-            userPanel.setBackground(new Color(240, 240, 240));
+            userPanel.setBackground(ThemeManager.getBorderColor());
 
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
@@ -115,19 +121,23 @@ public class ChatView {
         JTextField messageField = new JTextField();
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
         JButton sendButton = new JButton("Send");
-        JButton reloadButton = new JButton("Reload");
 
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
-
+        messageField.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) {
+                if (messageField.getText().length() >= 5000 ) // limit textfield to 5000 characters
+                    e.consume();
+            }
+        });
 
         // Action Listener for Sending Messages
         ActionListener sendMessage = e -> {
             String message = messageField.getText().trim();
             if (!message.isEmpty()) {
-                chatHistory.append(user.getUsername() + ": " + message + "\n");
+                reloadWindow();
                 messageField.setText("");
                 LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
                 LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
@@ -140,6 +150,8 @@ public class ChatView {
         centerPanel.add(chatPanel, BorderLayout.CENTER);
         centerPanel.revalidate();
         centerPanel.repaint();
+
+        reloadWindow(); // on actualise la section message
 
         // Log user interaction
         LOGGER.info("Chatting with: {}", user.getUsername());

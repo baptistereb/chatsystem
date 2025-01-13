@@ -8,6 +8,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+
 
 public class Main {
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
@@ -28,8 +31,15 @@ public class Main {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
 
             discover.addObserver((reason) -> {
-                masterView.transmitError(reason);
-                masterView.loadWindow("login");
+                CompletableFuture.runAsync(() -> {
+                    try {
+                        TimeUnit.MILLISECONDS.sleep(300);
+                        masterView.transmitError(reason);
+                        masterView.loadWindow("login");
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                });
             });
         } catch (Exception e){
             LOGGER.error(e);
