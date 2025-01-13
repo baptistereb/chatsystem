@@ -7,7 +7,7 @@ public class ThemeManager {
         DARK
     }
 
-    private static ThemeMode currentTheme = ThemeMode.LIGHT;
+    private static ThemeMode currentTheme = ThemeMode.DARK;
 
     // Couleurs pour le light mode
     private static final Color LIGHT_BACKGROUND = Color.WHITE;
@@ -34,18 +34,53 @@ public class ThemeManager {
     }
 
     public static Color getTextColor() {
-        return (currentTheme == ThemeMode.LIGHT) ? LIGHT_TEXT : DARK_TEXT;
+        switch (currentTheme) {
+            case LIGHT:
+                return LIGHT_TEXT;
+            case DARK:
+                return DARK_TEXT;
+            default:
+                throw new IllegalArgumentException("Unknown theme: " + currentTheme);
+        }
     }
 
     public static Color getAccentColor() {
-        return (currentTheme == ThemeMode.LIGHT) ? LIGHT_ACCENT : DARK_ACCENT;
+        switch (currentTheme) {
+            case LIGHT:
+                return LIGHT_ACCENT;
+            case DARK:
+                return DARK_ACCENT;
+            default:
+                throw new IllegalArgumentException("Unknown theme: " + currentTheme);
+        }
     }
 
     public static Color getBorderColor() {
-        return (currentTheme == ThemeMode.LIGHT) ? LIGHT_BORDER : DARK_BORDER;
+        switch (currentTheme) {
+            case LIGHT:
+                return LIGHT_BORDER;
+            case DARK:
+                return DARK_BORDER;
+            default:
+                throw new IllegalArgumentException("Unknown theme: " + currentTheme);
+        }
     }
 
     public static ThemeMode getCurrentTheme() {
         return currentTheme;
+    }
+
+    public static void toggleTheme() {
+        switch (currentTheme) {
+            case LIGHT:
+                currentTheme = ThemeMode.DARK;
+                break;
+            case DARK:
+                currentTheme = ThemeMode.LIGHT;
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown theme: " + currentTheme);
+
+        }
     }
 }

@@ -62,13 +62,15 @@ public class ChatView {
         contactPanel.setLayout(new BoxLayout(contactPanel, BoxLayout.Y_AXIS));
         contactPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         contactPanel.setBackground(new Color(240, 240, 240));
+        contactPanel.setBackground(ThemeManager.getBackgroundColor());
 
         ContactManager contactManager = ContactManager.getInstance();
         Map<String, User> contactList = contactManager.getContactList();
 
         for (User user : contactList.values()) {
             JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-            userPanel.setBackground(ThemeManager.getBorderColor());
+            userPanel.setBackground(ThemeManager.getBackgroundColor());
+
 
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
@@ -77,6 +79,9 @@ public class ChatView {
 
             JButton userButton = new JButton(user.getUsername());
             userButton.setPreferredSize(new Dimension(150, 30));
+            userButton.setBackground(ThemeManager.getBorderColor());
+            userButton.setForeground(ThemeManager.getTextColor());
+            userButton.setFocusPainted(false);
             userButton.addActionListener(e -> openConversation(user));
 
             userPanel.add(statusLabel);
@@ -85,17 +90,34 @@ public class ChatView {
         }
 
         centerPanel = new JPanel(new BorderLayout());
-        centerPanel.setBackground(Color.WHITE);
+        centerPanel.setBackground(ThemeManager.getBorderColor());
 
         JLabel defaultLabel = new JLabel("Select a contact to start chatting", SwingConstants.CENTER);
+        defaultLabel.setForeground(ThemeManager.getTextColor());
         defaultLabel.setFont(new Font("Arial", Font.ITALIC, 16));
         centerPanel.add(defaultLabel, BorderLayout.CENTER);
 
         JPanel logoutPanel = new JPanel();
+        logoutPanel.setBackground(ThemeManager.getBackgroundColor());
+
         JButton pseudoChangeButton = new JButton("Change Pseudo");
-        pseudoChangeButton.setMinimumSize(new Dimension(150, 30));
+        pseudoChangeButton.setForeground(ThemeManager.getBackgroundColor());
+        pseudoChangeButton.setBackground(ThemeManager.getTextColor());
+        pseudoChangeButton.setBorderPainted(false);
+        pseudoChangeButton.setPreferredSize(new Dimension(200, 30));
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
+
+        JButton themeButton = new JButton("Changer de thème");
+        themeButton.setForeground(ThemeManager.getBackgroundColor());
+        themeButton.setBackground(ThemeManager.getTextColor());
+        themeButton.setBorderPainted(false);
+        themeButton.setPreferredSize(new Dimension(200, 30));
+        logoutPanel.add(themeButton);
+        themeButton.addActionListener(e -> {
+            ThemeManager.toggleTheme();
+            masterView.loadWindow("chat");
+        });
 
         frame.add(titleLabel, BorderLayout.NORTH);
         frame.add(new JScrollPane(contactPanel), BorderLayout.EAST);
