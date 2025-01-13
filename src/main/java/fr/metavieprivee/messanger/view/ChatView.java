@@ -5,12 +5,14 @@ import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.Message;
 import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.model.User;
+import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.text.SimpleDateFormat;
 import java.util.Map;
 import java.awt.event.ActionListener;
 
@@ -31,12 +33,15 @@ public class ChatView {
 
     private static void reloadWindow() {
         System.out.println(MessageManager.getInstance());
-        if(user != null) {
-            //Clean Jtextfield
+        if (user != null) {
+            // Clean JTextField
             chatHistory.setText("");
+            SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss"); // Format de l'horodatage
+
             for (Message message : MessageManager.getInstance().getMessages(user)) {
-                LOGGER.debug("Message from: {} : {}", message.getSender().getUsername(), message.getContent());
-                chatHistory.append(message.getSender().getUsername() + ": " + message.getContent() + "\n");
+                String timestamp = formatter.format(message.getTime());
+                LOGGER.debug("Message from: {} at {}: {}", message.getSender().getUsername(), timestamp, message.getContent());
+                chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
             }
         }
     }
@@ -141,7 +146,12 @@ public class ChatView {
                 messageField.setText("");
                 LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
                 LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
-                ChatController.sendMessage(message, user);
+                try {
+                    ChatController.sendMessage(message, user);
+                }catch (TCPErrorException ex){
+                    //create a popup error
+                    JOptionPane.showMessageDialog(frame, "Error sending message", "Error", JOptionPane.ERROR_MESSAGE);
+                }
             }
         };
         messageField.addActionListener(sendMessage);

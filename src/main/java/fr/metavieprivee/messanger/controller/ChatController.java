@@ -5,14 +5,20 @@ import fr.metavieprivee.messanger.model.MessageManager;
 import fr.metavieprivee.messanger.model.User;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import fr.metavieprivee.messanger.tcpConnections.TCPSender;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ChatController {
-    public static void sendMessage(String message, User user) {
+
+    private static final Logger LOGGER = LogManager.getLogger(ChatController.class);
+
+    public static void sendMessage(String message, User user) throws TCPErrorException {
         try {
             TCPSender.sendMessage(user.getIP(), user.getPort(), message);
             MessageManager.addMessage(message, ContactManager.getInstance().getMyUser(), user);
         } catch (TCPErrorException e) {
-            throw new RuntimeException(e);
+            LOGGER.error("[TCP] Erreur lors de l'envoi du message");
+            throw new TCPErrorException("Erreur durant l'envoi du message");
         }
     }
 
