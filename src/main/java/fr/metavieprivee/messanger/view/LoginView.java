@@ -45,7 +45,7 @@ public class LoginView {
         JTextField username = new JTextField();
         username.setForeground(ThemeManager.getTextColor());
         username.setBackground(ThemeManager.getBackgroundColor());
-        username.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+        username.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         username.setPreferredSize(new Dimension(200, 30));
 
         JButton loginButton = new JButton("Login");

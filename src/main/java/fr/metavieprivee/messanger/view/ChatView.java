@@ -81,6 +81,7 @@ public class ChatView {
             userButton.setBackground(ThemeManager.getBorderColor());
             userButton.setForeground(ThemeManager.getTextColor());
             userButton.setFocusPainted(false);
+            userButton.setBorderPainted(false);
             userButton.addActionListener(e -> openConversation(user));
             userPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 
