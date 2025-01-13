@@ -3,6 +3,7 @@ package fr.metavieprivee.messanger.view;
 import fr.metavieprivee.messanger.controller.LoginController;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 
 public class LoginView {
     private final JFrame frame;
@@ -27,14 +28,25 @@ public class LoginView {
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.insets = new Insets(5, 0, 5, 0);
 
+        JButton themeButton = new JButton("Changer de thème");
+        themeButton.setForeground(ThemeManager.getTextColor());
+        themeButton.setBackground(ThemeManager.getBackgroundColor());
+        themeButton.setBorderPainted(false);
+        themeButton.setPreferredSize(new Dimension(150, 30));
+
+        themeButton.addActionListener(e -> {
+            ThemeManager.toggleTheme();
+            masterView.loadWindow("login");
+        });
+
+
         JLabel usernameLabel = new JLabel("Username:");
         usernameLabel.setForeground(ThemeManager.getTextColor());
         JTextField username = new JTextField();
         username.setForeground(ThemeManager.getTextColor());
         username.setBackground(ThemeManager.getBackgroundColor());
-        username.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+        username.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         username.setPreferredSize(new Dimension(200, 30));
-
 
         JButton loginButton = new JButton("Login");
         loginButton.setForeground(ThemeManager.getTextColor());
@@ -58,6 +70,7 @@ public class LoginView {
 
 
         frame.add(titleLabel, BorderLayout.NORTH);
+        frame.add(themeButton, BorderLayout.SOUTH);
         frame.add(panel, BorderLayout.CENTER);
         frame.pack();
         frame.setLocationRelativeTo(null); // Centre la fenêtre sur l'écran
