@@ -207,6 +207,9 @@ public class ChatView {
             if (!message.isEmpty()) {
                 reloadWindow();
                 messageField.setText("");
+
+                SwingUtilities.invokeLater(() -> messageField.requestFocusInWindow()); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
+
                 LOGGER.debug("We got :{}", ContactManager.getInstance().getMyUser().getUsername());
                 LOGGER.info("Message to: {} : {} from:{}", user.getUsername(), message, ContactManager.getInstance().getMyUser().getUsername());
                 try {
