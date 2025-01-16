@@ -18,7 +18,7 @@ public class LoginView {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
-        JLabel titleLabel = new JLabel("CONNECTION", SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel(TranslationManager.getTranslation("connection"), SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setForeground(ThemeManager.getTextColor());
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
@@ -28,19 +28,35 @@ public class LoginView {
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.insets = new Insets(5, 0, 5, 0);
 
-        JButton themeButton = new JButton("Thème " + ThemeManager.getCurrentTheme());
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setBackground(ThemeManager.getBackgroundColor());
+
+        JButton themeButton = new JButton(ThemeManager.getCurrentTheme());
         themeButton.setForeground(ThemeManager.getTextColor());
-        themeButton.setBackground(ThemeManager.getBackgroundColor());
+        themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);
-        themeButton.setPreferredSize(new Dimension(200, 30));
+        themeButton.setPreferredSize(new Dimension(250, 30));
+        buttonPanel.add(themeButton);
 
         themeButton.addActionListener(e -> {
             ThemeManager.toggleTheme();
             masterView.loadWindow("login");
         });
 
+        JButton languageButton = new JButton(TranslationManager.getTranslation("change_language"));
+        languageButton.setForeground(ThemeManager.getTextColor());
+        languageButton.setBackground(ThemeManager.getBorderColor());
+        languageButton.setBorderPainted(false);
+        languageButton.setPreferredSize(new Dimension(250, 30));
+        buttonPanel.add(languageButton);
 
-        JLabel usernameLabel = new JLabel("Username:");
+        languageButton.addActionListener(e -> {
+            TranslationManager.toggleLanguage();
+            masterView.loadWindow("login");
+        });
+
+
+        JLabel usernameLabel = new JLabel(TranslationManager.getTranslation("username"));
         usernameLabel.setForeground(ThemeManager.getTextColor());
         JTextField username = new JTextField();
         username.setForeground(ThemeManager.getTextColor());
@@ -48,7 +64,7 @@ public class LoginView {
         username.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         username.setPreferredSize(new Dimension(200, 30));
 
-        JButton loginButton = new JButton("Login");
+        JButton loginButton = new JButton(TranslationManager.getTranslation("connection_minuscule"));
         loginButton.setForeground(ThemeManager.getTextColor());
         loginButton.setBackground(ThemeManager.getBackgroundColor());
         loginButton.setBorderPainted(false);
@@ -70,7 +86,7 @@ public class LoginView {
 
 
         frame.add(titleLabel, BorderLayout.NORTH);
-        frame.add(themeButton, BorderLayout.SOUTH);
+        frame.add(buttonPanel, BorderLayout.SOUTH);
         frame.add(panel, BorderLayout.CENTER);
         frame.pack();
         frame.setLocationRelativeTo(null); // Centre la fenêtre sur l'écran

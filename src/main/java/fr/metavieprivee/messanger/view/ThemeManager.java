@@ -102,13 +102,13 @@ public class ThemeManager {
     public static String getCurrentTheme() {
         switch (currentTheme) {
             case LIGHT:
-                return "clair";
+                return TranslationManager.getTranslation("theme_clair");
             case DARK:
-                return "sombre";
+                return TranslationManager.getTranslation("dark_theme");
             case MATRIX:
-                return "matrix";
+                return TranslationManager.getTranslation("matrix_theme");
             case COLORBLIND:
-                return "daltonien";
+                return TranslationManager.getTranslation("daltonien_theme");
             default:
                 return "undefined";
 
