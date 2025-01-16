@@ -31,7 +31,7 @@ public class LoginView {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setBackground(ThemeManager.getBackgroundColor());
 
-        JButton themeButton = new JButton("Changer de thème");
+        JButton themeButton = new JButton(ThemeManager.getCurrentTheme());
         themeButton.setForeground(ThemeManager.getTextColor());
         themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);

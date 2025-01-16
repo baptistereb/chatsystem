@@ -110,7 +110,7 @@ public class ChatView {
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
 
-        JButton themeButton = new JButton("Thème " + ThemeManager.getCurrentTheme()); //   switch (ThemeManager.getCurrentTheme())
+        JButton themeButton = new JButton(ThemeManager.getCurrentTheme());
         themeButton.setForeground(ThemeManager.getTextColor());
         themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);
