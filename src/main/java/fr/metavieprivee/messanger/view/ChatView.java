@@ -1,5 +1,6 @@
 package fr.metavieprivee.messanger.view;
 
+import fr.metavieprivee.messanger.Main;
 import fr.metavieprivee.messanger.controller.ChatController;
 import fr.metavieprivee.messanger.model.*;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
@@ -16,9 +17,11 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
 import java.util.Map;
 import java.awt.event.ActionListener;
+import java.util.Objects;
 
 
 public class ChatView {
@@ -33,12 +36,14 @@ public class ChatView {
 
     private void playNotificationSound() {
         try {
-            File soundFile = new File("resources/sounds/notification.wav"); // Chemin vers le fichier audio
+            File soundFile = new File(Objects.requireNonNull(getClass().getClassLoader().getResource("sounds/notification.wav")).toURI()); // Chemin vers le fichier audio
             Clip clip = AudioSystem.getClip();
             clip.open(AudioSystem.getAudioInputStream(soundFile));
             clip.start();
         } catch (IOException | UnsupportedAudioFileException | LineUnavailableException e) {
             LOGGER.error("Failed to play notification sound: {}", e.getMessage());
+        } catch (URISyntaxException e) {
+            LOGGER.error("Failed to load sound file: {}", e.getMessage());
         }
     }
     public ChatView(JFrame frame, MasterView mv) {
