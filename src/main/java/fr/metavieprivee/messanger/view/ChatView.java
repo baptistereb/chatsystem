@@ -106,15 +106,15 @@ public class ChatView {
         pseudoChangeButton.setForeground(ThemeManager.getTextColor());
         pseudoChangeButton.setBackground(ThemeManager.getBorderColor());
         pseudoChangeButton.setBorderPainted(false);
-        pseudoChangeButton.setPreferredSize(new Dimension(200, 30));
+        pseudoChangeButton.setPreferredSize(new Dimension(250, 30));
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
 
-        JButton themeButton = new JButton("Changer de thème");
+        JButton themeButton = new JButton("Thème " + ThemeManager.getCurrentTheme());
         themeButton.setForeground(ThemeManager.getTextColor());
         themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);
-        themeButton.setPreferredSize(new Dimension(200, 30));
+        themeButton.setPreferredSize(new Dimension(250, 30));
         logoutPanel.add(themeButton);
         themeButton.addActionListener(e -> {
             ThemeManager.toggleTheme();
