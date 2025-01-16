@@ -1,10 +1,7 @@
 package fr.metavieprivee.messanger.view;
 
 import fr.metavieprivee.messanger.controller.ChatController;
-import fr.metavieprivee.messanger.model.ContactManager;
-import fr.metavieprivee.messanger.model.Message;
-import fr.metavieprivee.messanger.model.MessageManager;
-import fr.metavieprivee.messanger.model.User;
+import fr.metavieprivee.messanger.model.*;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,19 +21,53 @@ public class ChatView {
     private static final Logger LOGGER = LogManager.getLogger(ChatView.class);
     private static JTextArea chatHistory;
     private static User user;
+    private JPanel userPanel;
+
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
         chatHistory =  new JTextArea();
-        MessageManager.addObserver(ChatView::reloadWindow);
+        MessageManager.addObserver(this::reloadWindow);
     }
 
-    private static void reloadWindow() {
+    private void showContact() {
+        userPanel.removeAll();
+        userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        userPanel.setPreferredSize(new Dimension(180, 0));
+        Map<String, User> contactList = ContactManager.getInstance().getContactList();
+        for (User user : contactList.values()) {
+            JLabel statusLabel = new JLabel();
+            statusLabel.setOpaque(true);
+            if(MessageManager.isConversationRead(user)) {
+                statusLabel.setBackground(ThemeManager.getBorderColor());
+            } else {
+                statusLabel.setBackground(ThemeManager.getAccentColor());
+            }
+            statusLabel.setPreferredSize(new Dimension(10, 10));
+
+            JButton userButton = new JButton(user.getUsername());
+            userButton.setPreferredSize(new Dimension(150, 30));
+            userButton.setBackground(ThemeManager.getBorderColor());
+            userButton.setForeground(ThemeManager.getTextColor());
+            userButton.setFocusPainted(false);
+            userButton.setBorderPainted(false);
+            userButton.addActionListener(e -> openConversation(user));
+
+            userPanel.add(statusLabel);
+            userPanel.add(userButton);
+        }
+        userPanel.revalidate();
+        userPanel.repaint();// Redessiner le panel
+    }
+
+    private void reloadWindow() {
         System.out.println(MessageManager.getInstance());
         if (user != null) {
             // Clean JTextField
             chatHistory.setText("");
             SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss"); // Format de l'horodatage
+
+            MessageManager.getConversation(user).setConversationRead(true);
 
             for (Message message : MessageManager.getInstance().getMessages(user)) {
                 String timestamp = formatter.format(message.getTime());
@@ -44,6 +75,7 @@ public class ChatView {
                 chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
             }
         }
+        showContact();
     }
 
     public void createForm() {
@@ -64,31 +96,12 @@ public class ChatView {
         contactPanel.setBackground(ThemeManager.getBackgroundColor());
         contactPanel.setOpaque(true);
 
-        ContactManager contactManager = ContactManager.getInstance();
-        Map<String, User> contactList = contactManager.getContactList();
+        userPanel = new JPanel();
+        userPanel.setBackground(ThemeManager.getBackgroundColor());
+        userPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        //contactPanel.add(userPanel);
 
-        for (User user : contactList.values()) {
-            JPanel userPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-            userPanel.setBackground(ThemeManager.getBackgroundColor());
-
-            JLabel statusLabel = new JLabel();
-            statusLabel.setOpaque(true);
-            statusLabel.setBackground(ThemeManager.getAccentColor());
-            statusLabel.setPreferredSize(new Dimension(10, 10));
-
-            JButton userButton = new JButton(user.getUsername());
-            userButton.setPreferredSize(new Dimension(150, 30));
-            userButton.setBackground(ThemeManager.getBorderColor());
-            userButton.setForeground(ThemeManager.getTextColor());
-            userButton.setFocusPainted(false);
-            userButton.setBorderPainted(false);
-            userButton.addActionListener(e -> openConversation(user));
-            userPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-
-            userPanel.add(statusLabel);
-            userPanel.add(userButton);
-            contactPanel.add(userPanel);
-        }
+        showContact();
 
         centerPanel = new JPanel(new BorderLayout());
         centerPanel.setBackground(ThemeManager.getBorderColor());
@@ -133,7 +146,7 @@ public class ChatView {
         });
 
         frame.add(titleLabel, BorderLayout.NORTH);
-        JScrollPane contactScrollPane = new JScrollPane(contactPanel);
+        JScrollPane contactScrollPane = new JScrollPane(userPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         contactScrollPane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         frame.add(contactScrollPane, BorderLayout.EAST);
         frame.add(centerPanel, BorderLayout.CENTER);
@@ -178,6 +191,8 @@ public class ChatView {
         messagePanel.add(messageField, BorderLayout.CENTER);
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
+
+        SwingUtilities.invokeLater(() -> messageField.requestFocusInWindow()); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
 
         messageField.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
