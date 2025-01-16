@@ -25,6 +25,11 @@ public class MessageManager {
         void updateMessage();
     }
 
+    public synchronized static boolean isConversationRead(User remote) {
+        Conversation conv = getConversation(remote);
+        return conv.isConversationRead();
+    }
+
     public synchronized static void addObserver(MessageManager.Observer obs) {
         synchronized (observers) {
             observers.add(obs);
@@ -40,6 +45,7 @@ public class MessageManager {
         // la conv existe pas faut la créer
         Conversation conversation = new Conversation(ContactManager.getInstance().getMyUser(), remoteUser);
         conversations.add(conversation);
+
         return conversation;
     }
 
@@ -56,6 +62,10 @@ public class MessageManager {
         }
 
         Objects.requireNonNull(getConversation(remote_user)).addMessage(new Message(sender, recipient, message));
+
+        if(recipient == ContactManager.getInstance().getMyUser()) {
+            Objects.requireNonNull(getConversation(remote_user)).setConversationRead(false); // la conversation passe en non lu
+        }
 
         synchronized (observers) {
             for (MessageManager.Observer obs : observers) {

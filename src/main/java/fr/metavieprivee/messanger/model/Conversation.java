@@ -24,6 +24,16 @@ public class Conversation {
         return messages;
     }
 
+    private boolean conversationRead = true;
+
+    public synchronized boolean isConversationRead() {
+        return conversationRead;
+    }
+
+    public synchronized void setConversationRead(boolean _conversationRead) {
+        conversationRead = _conversationRead;
+    }
+
     public void addMessage(Message message) {
         messages.add(message);
     }
