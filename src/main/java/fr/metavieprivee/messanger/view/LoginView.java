@@ -84,6 +84,7 @@ public class LoginView {
         constraints.gridy = 3;
         panel.add(failedLabel, constraints);
 
+        SwingUtilities.invokeLater(() -> username.requestFocusInWindow()); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
 
         frame.add(titleLabel, BorderLayout.NORTH);
         frame.add(buttonPanel, BorderLayout.SOUTH);
