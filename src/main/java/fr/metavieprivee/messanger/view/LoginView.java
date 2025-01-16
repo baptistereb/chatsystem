@@ -35,7 +35,7 @@ public class LoginView {
         themeButton.setForeground(ThemeManager.getTextColor());
         themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);
-        themeButton.setPreferredSize(new Dimension(150, 30));
+        themeButton.setPreferredSize(new Dimension(250, 30));
         buttonPanel.add(themeButton);
 
         themeButton.addActionListener(e -> {
@@ -47,7 +47,7 @@ public class LoginView {
         languageButton.setForeground(ThemeManager.getTextColor());
         languageButton.setBackground(ThemeManager.getBorderColor());
         languageButton.setBorderPainted(false);
-        languageButton.setPreferredSize(new Dimension(150, 30));
+        languageButton.setPreferredSize(new Dimension(250, 30));
         buttonPanel.add(languageButton);
 
         languageButton.addActionListener(e -> {

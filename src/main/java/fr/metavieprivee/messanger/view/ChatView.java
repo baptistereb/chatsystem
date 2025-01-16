@@ -125,7 +125,7 @@ public class ChatView {
         languageButton.setForeground(ThemeManager.getTextColor());
         languageButton.setBackground(ThemeManager.getBorderColor());
         languageButton.setBorderPainted(false);
-        languageButton.setPreferredSize(new Dimension(150, 30));
+        languageButton.setPreferredSize(new Dimension(250, 30));
         logoutPanel.add(languageButton);
         languageButton.addActionListener(e -> {
             TranslationManager.toggleLanguage();
