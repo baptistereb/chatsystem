@@ -94,7 +94,7 @@ public class ChatView {
         centerPanel.setBackground(ThemeManager.getBorderColor());
         centerPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 
-        JLabel defaultLabel = new JLabel("Select a contact to start chatting", SwingConstants.CENTER);
+        JLabel defaultLabel = new JLabel(TranslationManager.getTranslation("select_contact"), SwingConstants.CENTER);
         defaultLabel.setForeground(ThemeManager.getTextColor());
         defaultLabel.setFont(new Font("Arial", Font.ITALIC, 16));
         centerPanel.add(defaultLabel, BorderLayout.CENTER);
@@ -102,7 +102,7 @@ public class ChatView {
         JPanel logoutPanel = new JPanel();
         logoutPanel.setBackground(ThemeManager.getBackgroundColor());
 
-        JButton pseudoChangeButton = new JButton("Change Pseudo");
+        JButton pseudoChangeButton = new JButton(TranslationManager.getTranslation("change_pseudo"));
         pseudoChangeButton.setForeground(ThemeManager.getTextColor());
         pseudoChangeButton.setBackground(ThemeManager.getBorderColor());
         pseudoChangeButton.setBorderPainted(false);
@@ -110,7 +110,7 @@ public class ChatView {
         pseudoChangeButton.addActionListener(e -> masterView.loadWindow("login"));
         logoutPanel.add(pseudoChangeButton);
 
-        JButton themeButton = new JButton("Thème " + ThemeManager.getCurrentTheme());
+        JButton themeButton = new JButton("Thème " + ThemeManager.getCurrentTheme()); //   switch (ThemeManager.getCurrentTheme())
         themeButton.setForeground(ThemeManager.getTextColor());
         themeButton.setBackground(ThemeManager.getBorderColor());
         themeButton.setBorderPainted(false);
@@ -118,6 +118,17 @@ public class ChatView {
         logoutPanel.add(themeButton);
         themeButton.addActionListener(e -> {
             ThemeManager.toggleTheme();
+            masterView.loadWindow("chat");
+        });
+
+        JButton languageButton = new JButton(TranslationManager.getTranslation("change_language"));
+        languageButton.setForeground(ThemeManager.getTextColor());
+        languageButton.setBackground(ThemeManager.getBorderColor());
+        languageButton.setBorderPainted(false);
+        languageButton.setPreferredSize(new Dimension(150, 30));
+        logoutPanel.add(languageButton);
+        languageButton.addActionListener(e -> {
+            TranslationManager.toggleLanguage();
             masterView.loadWindow("chat");
         });
 
@@ -159,7 +170,7 @@ public class ChatView {
                 BorderFactory.createEmptyBorder(10, 10, 10, 10) // Espace interne
         ));
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
-        JButton sendButton = new JButton("Send");
+        JButton sendButton = new JButton(TranslationManager.getTranslation("send"));
         sendButton.setForeground(ThemeManager.getTextColor());
         sendButton.setBackground(ThemeManager.getAccentColor());
         sendButton.setBorderPainted(false);
@@ -187,7 +198,7 @@ public class ChatView {
                     ChatController.sendMessage(message, user);
                 }catch (TCPErrorException ex){
                     //create a popup error
-                    JOptionPane.showMessageDialog(frame, "Error sending message", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(frame, TranslationManager.getTranslation("tcp_error_sending_message"), "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         };

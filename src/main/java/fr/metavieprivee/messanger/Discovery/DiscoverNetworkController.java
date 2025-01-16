@@ -6,6 +6,8 @@ import fr.metavieprivee.messanger.model.User;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import fr.metavieprivee.messanger.view.TranslationManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -64,7 +66,7 @@ public class DiscoverNetworkController extends Thread {
     public static void changePseudo(String inputPseudo) throws Exception {
         if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
             LOGGER.error("Invalid pseudo. nickname > 64 characters or containing invalid chars.");
-            askPseudo("Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters.");
+            askPseudo(TranslationManager.getTranslation("pseudo_error"));
         } else {
             my_pseudo = inputPseudo;
             LOGGER.trace("Pseudo set to {} and now broadcasting it to the network", my_pseudo);
@@ -110,7 +112,7 @@ public class DiscoverNetworkController extends Thread {
             if (parts[1].equalsIgnoreCase(my_pseudo)) {
                 LOGGER.error("Reject : User{}already known.", parts[1]);
                 try {
-                    askPseudo("The pseudonym is actually already use by another user on the network.");
+                    askPseudo(TranslationManager.getTranslation("pseudo_already_taken"));
                 }
                 catch (Exception e) {
                     LOGGER.error("Reject : Impossible to ask for a pseudo.  we have an error: {}", String.valueOf(e));
