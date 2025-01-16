@@ -5,10 +5,17 @@ import fr.metavieprivee.messanger.model.*;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.File;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Map;
 import java.awt.event.ActionListener;
@@ -23,6 +30,17 @@ public class ChatView {
     private static User user;
     private JPanel userPanel;
 
+
+    private void playNotificationSound() {
+        try {
+            File soundFile = new File("resources/sounds/notification.wav"); // Chemin vers le fichier audio
+            Clip clip = AudioSystem.getClip();
+            clip.open(AudioSystem.getAudioInputStream(soundFile));
+            clip.start();
+        } catch (IOException | UnsupportedAudioFileException | LineUnavailableException e) {
+            LOGGER.error("Failed to play notification sound: {}", e.getMessage());
+        }
+    }
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
@@ -63,9 +81,8 @@ public class ChatView {
     private void reloadWindow() {
         System.out.println(MessageManager.getInstance());
         if (user != null) {
-            // Clean JTextField
             chatHistory.setText("");
-            SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss"); // Format de l'horodatage
+            SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss");
 
             MessageManager.getConversation(user).setConversationRead(true);
 
@@ -75,6 +92,16 @@ public class ChatView {
                 chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
             }
         }
+
+        // Joue un son si une nouvelle notification arrive
+        Map<String, User> contactList = ContactManager.getInstance().getContactList();
+        for (User user : contactList.values()) {
+            if (!MessageManager.isConversationRead(user)) {
+                playNotificationSound(); // Jouer le son
+                break; // Jouer le son une seule fois même s'il y a plusieurs notifications
+            }
+        }
+
         showContact();
     }
 
