@@ -28,11 +28,11 @@ public class LoginView {
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.insets = new Insets(5, 0, 5, 0);
 
-        JButton themeButton = new JButton("Changer de thème");
+        JButton themeButton = new JButton("Thème " + ThemeManager.getCurrentTheme());
         themeButton.setForeground(ThemeManager.getTextColor());
         themeButton.setBackground(ThemeManager.getBackgroundColor());
         themeButton.setBorderPainted(false);
-        themeButton.setPreferredSize(new Dimension(150, 30));
+        themeButton.setPreferredSize(new Dimension(200, 30));
 
         themeButton.addActionListener(e -> {
             ThemeManager.toggleTheme();

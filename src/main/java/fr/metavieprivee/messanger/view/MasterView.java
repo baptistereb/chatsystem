@@ -1,8 +1,10 @@
 package fr.metavieprivee.messanger.view;
 
+import fr.metavieprivee.messanger.Main;
 import fr.metavieprivee.messanger.model.ContactManager;
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
 
 public class MasterView {
     private final int width;
@@ -13,11 +15,11 @@ public class MasterView {
     private String reason = "";
     private String actualWindow = "";
 
-
     public MasterView(int width, int height, String title){
 
         this.width = width;
         this.height = height;
+
 
         loginView = new LoginView(this.frame, this);
         chatView = new ChatView(this.frame, this);
@@ -35,6 +37,8 @@ public class MasterView {
     }
 
     private void createWindow() {
+        ImageIcon icon = new ImageIcon(Objects.requireNonNull(Main.class.getClassLoader().getResource("images/png-clipart-emoji-faces-angry.png")));
+        frame.setIconImage(icon.getImage());
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setPreferredSize(new Dimension(this.width, this.height));
         this.frame.pack();
