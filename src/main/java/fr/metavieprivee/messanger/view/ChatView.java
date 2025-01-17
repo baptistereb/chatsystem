@@ -34,7 +34,7 @@ public class ChatView {
         });
     }
 
-    private void showContact() {
+    public void showContact() {
         userPanel.removeAll();
         userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         userPanel.setPreferredSize(new Dimension(190, 0));
