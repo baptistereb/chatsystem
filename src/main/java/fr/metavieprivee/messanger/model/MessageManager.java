@@ -22,7 +22,7 @@ public class MessageManager {
     private static final List<MessageManager.Observer> observers = new ArrayList<>();
 
     public interface Observer {
-        void updateMessage();
+        void updateMessage(Message msg);
     }
 
     public synchronized static boolean isConversationRead(User remote) {
@@ -60,8 +60,9 @@ public class MessageManager {
         } else {                                                                            // dans ce cas je suis le sender du msg
             remote_user = recipient;
         }
+        Message newMessage = new Message(sender, recipient, message);
 
-        Objects.requireNonNull(getConversation(remote_user)).addMessage(new Message(sender, recipient, message));
+        Objects.requireNonNull(getConversation(remote_user)).addMessage(newMessage);
 
         if(recipient == ContactManager.getInstance().getMyUser()) {
             Objects.requireNonNull(getConversation(remote_user)).setConversationRead(false); // la conversation passe en non lu
@@ -69,7 +70,7 @@ public class MessageManager {
 
         synchronized (observers) {
             for (MessageManager.Observer obs : observers) {
-                obs.updateMessage();
+                obs.updateMessage(newMessage);
             }
         }
 
