@@ -10,7 +10,7 @@ import java.io.File;
 import java.util.Objects;
 
 public class PlaySound {
-    private static final Logger LOGGER = LogManager.getLogger(ChatView.class);
+    private static final Logger LOGGER = LogManager.getLogger(PlaySound.class);
 
     public PlaySound() {
         // constructeur vide pour l'instant
