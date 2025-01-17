@@ -32,22 +32,6 @@ public class ChatView {
     private final Map<User, Boolean> muteNotifications = new HashMap<>(); // État de "mute" par utilisateur
     private static final Color MUTE_COLOR = Color.RED; // Couleur pour un utilisateur en mode "mute"
 
-    private void playNotificationSound(User user) {
-        if (Boolean.TRUE.equals(muteNotifications.get(user))) {
-            LOGGER.info("Notifications for user {} are muted. No sound played.", user.getUsername());
-            return; // Ne rien faire si l'utilisateur est en mode "mute"
-        }
-
-        try {
-            File soundFile = new File(Objects.requireNonNull(getClass().getClassLoader().getResource("sounds/notification.wav")).toURI());
-            Clip clip = AudioSystem.getClip();
-            clip.open(AudioSystem.getAudioInputStream(soundFile));
-            clip.start();
-        } catch (Exception e) {
-            LOGGER.error("Failed to play notification sound: {}", e.getMessage());
-        }
-    }
-
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
@@ -119,11 +103,11 @@ public class ChatView {
                 chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
             }
         }
-
+        PlaySound.playNotificationSound();
         Map<String, User> contactList = ContactManager.getInstance().getContactList();
         for (User user : contactList.values()) {
-            if (!MessageManager.isConversationRead(user)) {
-                playNotificationSound(user); // Jouer un son sauf si l'utilisateur est "muté"
+            if (!MessageManager.isConversationRead(user) && Boolean.TRUE.equals(muteNotifications.get(user))) {
+                PlaySound.playNotificationSound(); // Jouer un son sauf si l'utilisateur est "muté"
             }
         }
 
