@@ -37,6 +37,10 @@ public class ChatView {
         this.masterView = mv;
         chatHistory =  new JTextArea();
         MessageManager.addObserver(this::reloadWindow);
+        MessageManager.addObserver(e -> reloadWindow());
+        MessageManager.addObserver(e -> {
+            ChatController.playNotificationSound(e.getSender());
+        });
     }
 
     private void showContact() {
