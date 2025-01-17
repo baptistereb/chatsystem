@@ -31,7 +31,7 @@ public class MasterView {
 
         ContactManager.addObserver(() -> {
             if(actualWindow.equals("chat")){
-                this.chatView.createForm();
+                this.chatView.showContact();
             }
         });
     }

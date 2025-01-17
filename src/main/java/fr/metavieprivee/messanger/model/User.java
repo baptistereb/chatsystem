@@ -8,6 +8,7 @@ public class User {
     private int port;
     private int TTL;
     private final int max_ttl = 5;
+    private boolean isMute = false;
 
     public User(String username, String uuid, String ip, int port) {
         this.username = username;
@@ -16,6 +17,10 @@ public class User {
         this.ip = ip;
         this.TTL = max_ttl;
     }
+
+    public void mute() { isMute = true; }
+    public void unMute() { isMute = false; }
+    public boolean isMute() { return isMute; }
 
     public String getUsername() {
         return username;

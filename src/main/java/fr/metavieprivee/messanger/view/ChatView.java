@@ -5,6 +5,7 @@ import fr.metavieprivee.messanger.model.*;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
@@ -27,23 +28,65 @@ public class ChatView {
         this.frame = frame;
         this.masterView = mv;
         chatHistory =  new JTextArea();
-        MessageManager.addObserver(this::reloadWindow);
+        MessageManager.addObserver(e -> reloadWindow());
+        MessageManager.addObserver(e -> {
+            ChatController.playNotificationSound(e.getSender());
+        });
     }
 
-    private void showContact() {
+    public void showContact() {
         userPanel.removeAll();
         userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        userPanel.setPreferredSize(new Dimension(180, 0));
+        userPanel.setPreferredSize(new Dimension(190, 0));
         Map<String, User> contactList = ContactManager.getInstance().getContactList();
+
         for (User user : contactList.values()) {
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
-            if(MessageManager.isConversationRead(user)) {
+
+            // conversation lue ou non lue ?
+            if (MessageManager.isConversationRead(user)) {
                 statusLabel.setBackground(ThemeManager.getBorderColor());
             } else {
                 statusLabel.setBackground(ThemeManager.getAccentColor());
             }
+
             statusLabel.setPreferredSize(new Dimension(10, 10));
+
+            Image scaledMuteSymbole = ThemeManager.getMuteImage().getImage().getScaledInstance(15, 15, Image.SCALE_SMOOTH);
+            Image scaledNoMuteSymbole = ThemeManager.getNoMuteImage().getImage().getScaledInstance(15, 15, Image.SCALE_SMOOTH);
+            JLabel muteSymbol;
+            if(user.isMute()) {
+                muteSymbol = new JLabel(new ImageIcon(scaledMuteSymbole));
+            } else {
+                muteSymbol = new JLabel(new ImageIcon(scaledNoMuteSymbole));
+            }
+
+            // Ajouter un listener pour toggle le mute des notifs
+            muteSymbol.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    // Basculer l'état de mute pour cet utilisateur
+                    boolean isMuted = user.isMute();
+                    if(isMuted) {
+                        user.unMute();
+                    } else {
+                        user.mute();
+                    }
+
+                    // changer le logo sinon ça ressemble à r
+                    if(isMuted) {
+                        muteSymbol.setIcon(new ImageIcon(scaledNoMuteSymbole));
+                    } else {
+                        muteSymbol.setIcon(new ImageIcon(scaledMuteSymbole));
+                    }
+
+                    muteSymbol.repaint();
+                    muteSymbol.revalidate();
+
+                    LOGGER.info("User {} is now {}", user.getUsername(), (!isMuted ? "muted" : "unmuted"));
+                }
+            });
 
             JButton userButton = new JButton(user.getUsername());
             userButton.setPreferredSize(new Dimension(150, 30));
@@ -54,18 +97,19 @@ public class ChatView {
             userButton.addActionListener(e -> openConversation(user));
 
             userPanel.add(statusLabel);
+            userPanel.add(muteSymbol);
             userPanel.add(userButton);
         }
         userPanel.revalidate();
-        userPanel.repaint();// Redessiner le panel
+        userPanel.repaint();
     }
+
 
     private void reloadWindow() {
         System.out.println(MessageManager.getInstance());
         if (user != null) {
-            // Clean JTextField
             chatHistory.setText("");
-            SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss"); // Format de l'horodatage
+            SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss");
 
             MessageManager.getConversation(user).setConversationRead(true);
 
@@ -75,8 +119,10 @@ public class ChatView {
                 chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
             }
         }
+
         showContact();
     }
+
 
     public void createForm() {
         frame.getContentPane().removeAll();
@@ -192,7 +238,7 @@ public class ChatView {
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
-        SwingUtilities.invokeLater(() -> messageField.requestFocusInWindow()); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
+        SwingUtilities.invokeLater(messageField::requestFocusInWindow); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
 
         messageField.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
