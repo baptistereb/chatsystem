@@ -23,6 +23,7 @@ public class ChatView {
     private static JTextArea chatHistory;
     private static User user;
     private JPanel userPanel;
+    private JLabel titleLabel;
 
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
@@ -131,7 +132,7 @@ public class ChatView {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
-        JLabel titleLabel = new JLabel("Mess-Anger by MetaViePrivée Inc.", SwingConstants.CENTER);
+        titleLabel = new JLabel("Mess-Anger by MetaViePrivée Inc.", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setForeground(ThemeManager.getTextColor());
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
@@ -208,6 +209,7 @@ public class ChatView {
         centerPanel.removeAll();
         JPanel chatPanel = new JPanel();
         chatPanel.setLayout(new BorderLayout());
+        titleLabel.setText(TranslationManager.getTranslation("conv_with") + " " + user.getUsername());
 
         // Chat History
         chatHistory.setEditable(false);

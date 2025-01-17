@@ -31,6 +31,7 @@ public class TranslationManager {
         addTranslation("change_pseudo", "Change your username", "Changer son pseudo", "Endre brukernavn", "Cambiar tu nombre de usuario");
         addTranslation("pseudo_already_taken", "Username already taken by another user", "Pseudo déjà pris par un autre utilisateur", "Brukernavn er allerede tatt av en annen bruker", "Nombre de usuario ya está en uso por otro usuario");
         addTranslation("pseudo_error", "Invalid pseudo. Choose a nickname ≤ 64 characters, containing only numbers and letters", "Pseudo invalide. Choisissez un pseudonyme de 64 caractères maximum, contenant uniquement des chiffres et des lettres", "Ugyldig brukernavn. Velg et kallenavn på ≤ 64 tegn, som bare inneholder tall og bokstaver", "Nombre de usuario no válido. Elige un apodo de ≤ 64 caracteres que contenga solo números y letras");
+        addTranslation("conv_with", "Conversation with", "Conversation avec", "Samtale med", "Conversación con");
         addTranslation("tcp_error_sending_message", "Error sending message", "Erreur lors de l'envoi du message", "Feil ved sending av melding", "Error al enviar el mensaje");
         addTranslation("change_language", "English", "Français", "Norsk", "Español");
     }
