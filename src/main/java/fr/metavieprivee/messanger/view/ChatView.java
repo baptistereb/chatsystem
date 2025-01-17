@@ -29,14 +29,11 @@ public class ChatView {
     private static JTextArea chatHistory;
     private static User user;
     private JPanel userPanel;
-    private final Map<User, Boolean> muteNotifications = new HashMap<>(); // État de "mute" par utilisateur
-    private static final Color MUTE_COLOR = Color.RED; // Couleur pour un utilisateur en mode "mute"
 
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
         chatHistory =  new JTextArea();
-        MessageManager.addObserver(this::reloadWindow);
         MessageManager.addObserver(e -> reloadWindow());
         MessageManager.addObserver(e -> {
             ChatController.playNotificationSound(e.getSender());
@@ -46,17 +43,15 @@ public class ChatView {
     private void showContact() {
         userPanel.removeAll();
         userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        userPanel.setPreferredSize(new Dimension(180, 0));
+        userPanel.setPreferredSize(new Dimension(190, 0));
         Map<String, User> contactList = ContactManager.getInstance().getContactList();
 
         for (User user : contactList.values()) {
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
 
-            // Définir la couleur en fonction de l'état de lecture et de "mute"
-            if (Boolean.TRUE.equals(muteNotifications.get(user))) {
-                statusLabel.setBackground(MUTE_COLOR); // Rouge si mute
-            } else if (MessageManager.isConversationRead(user)) {
+            // conversation lue ou non lue ?
+            if (MessageManager.isConversationRead(user)) {
                 statusLabel.setBackground(ThemeManager.getBorderColor());
             } else {
                 statusLabel.setBackground(ThemeManager.getAccentColor());
@@ -64,14 +59,36 @@ public class ChatView {
 
             statusLabel.setPreferredSize(new Dimension(10, 10));
 
-            // Ajouter un listener pour gérer le clic sur le carré de notification
-            statusLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            Image scaledMuteSymbole = ThemeManager.getMuteImage().getImage().getScaledInstance(10, 10, Image.SCALE_SMOOTH);
+            Image scaledNoMuteSymbole = ThemeManager.getNoMuteImage().getImage().getScaledInstance(10, 10, Image.SCALE_SMOOTH);
+            JLabel muteSymbol;
+            if(user.isMute()) {
+                muteSymbol = new JLabel(new ImageIcon(scaledMuteSymbole));
+            } else {
+                muteSymbol = new JLabel(new ImageIcon(scaledNoMuteSymbole));
+            }
+
+            // Ajouter un listener pour toggle le mute des notifs
+            muteSymbol.addMouseListener(new java.awt.event.MouseAdapter() {
                 @Override
                 public void mouseClicked(java.awt.event.MouseEvent e) {
                     // Basculer l'état de mute pour cet utilisateur
-                    boolean isMuted = Boolean.TRUE.equals(muteNotifications.get(user));
-                    muteNotifications.put(user, !isMuted); // Inverse l'état
-                    statusLabel.setBackground(!isMuted ? MUTE_COLOR : ThemeManager.getAccentColor()); // Rouge ou normal
+                    boolean isMuted = user.isMute();
+                    if(isMuted) {
+                        user.unMute();
+                    } else {
+                        user.mute();
+                    }
+
+                    // changer le logo sinon ça ressemble à r
+                    if(isMuted) {
+                        muteSymbol.setIcon(new ImageIcon(scaledNoMuteSymbole));
+                    } else {
+                        muteSymbol.setIcon(new ImageIcon(scaledMuteSymbole));
+                    }
+
+                    muteSymbol.repaint();
+                    muteSymbol.revalidate();
 
                     LOGGER.info("User {} is now {}", user.getUsername(), (!isMuted ? "muted" : "unmuted"));
                 }
@@ -86,6 +103,7 @@ public class ChatView {
             userButton.addActionListener(e -> openConversation(user));
 
             userPanel.add(statusLabel);
+            userPanel.add(muteSymbol);
             userPanel.add(userButton);
         }
         userPanel.revalidate();
@@ -105,13 +123,6 @@ public class ChatView {
                 String timestamp = formatter.format(message.getTime());
                 LOGGER.debug("Message from: {} at {}: {}", message.getSender().getUsername(), timestamp, message.getContent());
                 chatHistory.append("[" + timestamp + "] " + message.getSender().getUsername() + ": " + message.getContent() + "\n");
-            }
-        }
-        PlaySound.playNotificationSound();
-        Map<String, User> contactList = ContactManager.getInstance().getContactList();
-        for (User user : contactList.values()) {
-            if (!MessageManager.isConversationRead(user) && Boolean.TRUE.equals(muteNotifications.get(user))) {
-                PlaySound.playNotificationSound(); // Jouer un son sauf si l'utilisateur est "muté"
             }
         }
 
