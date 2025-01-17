@@ -53,8 +53,8 @@ public class ChatView {
 
             statusLabel.setPreferredSize(new Dimension(10, 10));
 
-            Image scaledMuteSymbole = ThemeManager.getMuteImage().getImage().getScaledInstance(10, 10, Image.SCALE_SMOOTH);
-            Image scaledNoMuteSymbole = ThemeManager.getNoMuteImage().getImage().getScaledInstance(10, 10, Image.SCALE_SMOOTH);
+            Image scaledMuteSymbole = ThemeManager.getMuteImage().getImage().getScaledInstance(15, 15, Image.SCALE_SMOOTH);
+            Image scaledNoMuteSymbole = ThemeManager.getNoMuteImage().getImage().getScaledInstance(15, 15, Image.SCALE_SMOOTH);
             JLabel muteSymbol;
             if(user.isMute()) {
                 muteSymbol = new JLabel(new ImageIcon(scaledMuteSymbole));
