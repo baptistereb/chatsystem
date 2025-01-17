@@ -9,16 +9,13 @@ import org.apache.logging.log4j.Logger;
 
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
+import java.util.HashMap;
 import java.util.Map;
 import java.awt.event.ActionListener;
 import java.util.Objects;
@@ -32,20 +29,25 @@ public class ChatView {
     private static JTextArea chatHistory;
     private static User user;
     private JPanel userPanel;
+    private final Map<User, Boolean> muteNotifications = new HashMap<>(); // État de "mute" par utilisateur
+    private static final Color MUTE_COLOR = Color.RED; // Couleur pour un utilisateur en mode "mute"
 
+    private void playNotificationSound(User user) {
+        if (Boolean.TRUE.equals(muteNotifications.get(user))) {
+            LOGGER.info("Notifications for user {} are muted. No sound played.", user.getUsername());
+            return; // Ne rien faire si l'utilisateur est en mode "mute"
+        }
 
-    private void playNotificationSound() {
         try {
-            File soundFile = new File(Objects.requireNonNull(getClass().getClassLoader().getResource("sounds/notification.wav")).toURI()); // Chemin vers le fichier audio
+            File soundFile = new File(Objects.requireNonNull(getClass().getClassLoader().getResource("sounds/notification.wav")).toURI());
             Clip clip = AudioSystem.getClip();
             clip.open(AudioSystem.getAudioInputStream(soundFile));
             clip.start();
-        } catch (IOException | UnsupportedAudioFileException | LineUnavailableException e) {
+        } catch (Exception e) {
             LOGGER.error("Failed to play notification sound: {}", e.getMessage());
-        } catch (URISyntaxException e) {
-            LOGGER.error("Failed to load sound file: {}", e.getMessage());
         }
     }
+
     public ChatView(JFrame frame, MasterView mv) {
         this.frame = frame;
         this.masterView = mv;
@@ -58,15 +60,34 @@ public class ChatView {
         userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         userPanel.setPreferredSize(new Dimension(180, 0));
         Map<String, User> contactList = ContactManager.getInstance().getContactList();
+
         for (User user : contactList.values()) {
             JLabel statusLabel = new JLabel();
             statusLabel.setOpaque(true);
-            if(MessageManager.isConversationRead(user)) {
+
+            // Définir la couleur en fonction de l'état de lecture et de "mute"
+            if (Boolean.TRUE.equals(muteNotifications.get(user))) {
+                statusLabel.setBackground(MUTE_COLOR); // Rouge si mute
+            } else if (MessageManager.isConversationRead(user)) {
                 statusLabel.setBackground(ThemeManager.getBorderColor());
             } else {
                 statusLabel.setBackground(ThemeManager.getAccentColor());
             }
+
             statusLabel.setPreferredSize(new Dimension(10, 10));
+
+            // Ajouter un listener pour gérer le clic sur le carré de notification
+            statusLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    // Basculer l'état de mute pour cet utilisateur
+                    boolean isMuted = Boolean.TRUE.equals(muteNotifications.get(user));
+                    muteNotifications.put(user, !isMuted); // Inverse l'état
+                    statusLabel.setBackground(!isMuted ? MUTE_COLOR : ThemeManager.getAccentColor()); // Rouge ou normal
+
+                    LOGGER.info("User {} is now {}", user.getUsername(), (!isMuted ? "muted" : "unmuted"));
+                }
+            });
 
             JButton userButton = new JButton(user.getUsername());
             userButton.setPreferredSize(new Dimension(150, 30));
@@ -80,8 +101,9 @@ public class ChatView {
             userPanel.add(userButton);
         }
         userPanel.revalidate();
-        userPanel.repaint();// Redessiner le panel
+        userPanel.repaint();
     }
+
 
     private void reloadWindow() {
         System.out.println(MessageManager.getInstance());
@@ -98,17 +120,16 @@ public class ChatView {
             }
         }
 
-        // Joue un son si une nouvelle notification arrive
         Map<String, User> contactList = ContactManager.getInstance().getContactList();
         for (User user : contactList.values()) {
             if (!MessageManager.isConversationRead(user)) {
-                playNotificationSound(); // Jouer le son
-                break; // Jouer le son une seule fois même s'il y a plusieurs notifications
+                playNotificationSound(user); // Jouer un son sauf si l'utilisateur est "muté"
             }
         }
 
         showContact();
     }
+
 
     public void createForm() {
         frame.getContentPane().removeAll();
@@ -224,7 +245,7 @@ public class ChatView {
         messagePanel.add(sendButton, BorderLayout.EAST);
         chatPanel.add(messagePanel, BorderLayout.SOUTH);
 
-        SwingUtilities.invokeLater(() -> messageField.requestFocusInWindow()); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
+        SwingUtilities.invokeLater(messageField::requestFocusInWindow); // pour que si on écrive, on écrive par défaut dans la barre d'écriture
 
         messageField.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
