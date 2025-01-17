@@ -38,7 +38,7 @@ public class ChatView {
     public void showContact() {
         userPanel.removeAll();
         userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        userPanel.setPreferredSize(new Dimension(190, 0));
+        userPanel.setPreferredSize(new Dimension(200, 0));
         Map<String, User> contactList = ContactManager.getInstance().getContactList();
 
         for (User user : contactList.values()) {
@@ -232,7 +232,7 @@ public class ChatView {
         ));
         messageField.setFont(new Font("Arial", Font.PLAIN, 14));
         JButton sendButton = new JButton(TranslationManager.getTranslation("send"));
-        sendButton.setForeground(ThemeManager.getTextColor());
+        sendButton.setForeground(ThemeManager.getAccentTextColor());
         sendButton.setBackground(ThemeManager.getAccentColor());
         sendButton.setBorderPainted(false);
 
