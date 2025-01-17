@@ -2,6 +2,7 @@ package fr.metavieprivee.messanger.controller;
 
 import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.MessageManager;
+import fr.metavieprivee.messanger.model.PlaySound;
 import fr.metavieprivee.messanger.model.User;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import fr.metavieprivee.messanger.tcpConnections.TCPSender;
@@ -22,4 +23,12 @@ public class ChatController {
         }
     }
 
+    public static void playNotificationSound(User user) {
+        if (!user.isMute()) {
+            LOGGER.debug("Playing notification sound");
+            PlaySound.playNotificationSound(); // Jouer un son sauf si l'utilisateur est "muté"
+        } else {
+            LOGGER.debug("Don't play notification sound -> user mute");
+        }
+    }
 }
