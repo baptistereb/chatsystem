@@ -1,6 +1,5 @@
 package fr.metavieprivee.messanger.model;
 
-import fr.metavieprivee.messanger.view.ChatView;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

@@ -1,24 +1,18 @@
 package fr.metavieprivee.messanger.view;
 
-import fr.metavieprivee.messanger.Main;
 import fr.metavieprivee.messanger.controller.ChatController;
 import fr.metavieprivee.messanger.model.*;
 import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.HashMap;
 import java.util.Map;
 import java.awt.event.ActionListener;
-import java.util.Objects;
 
 
 public class ChatView {
