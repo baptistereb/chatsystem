@@ -26,7 +26,8 @@ public class ChatController {
     public static void playNotificationSound(User user) {
         if (!user.isMute()) {
             LOGGER.debug("Playing notification sound");
-            PlaySound.playNotificationSound(); // Jouer un son sauf si l'utilisateur est "muté"
+            PlaySound playSound = new PlaySound();
+            playSound.playNotificationSound(); // Jouer un son sauf si l'utilisateur est "muté"
         } else {
             LOGGER.debug("Don't play notification sound -> user mute");
         }

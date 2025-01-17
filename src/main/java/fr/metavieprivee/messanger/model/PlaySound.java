@@ -16,7 +16,7 @@ public class PlaySound {
         // constructeur vide pour l'instant
     }
 
-    private static void playSound(String fileName) {
+    private void playSound(String fileName) {
         try {
             File soundFile = new File(Objects.requireNonNull(PlaySound.class.getClassLoader().getResource(fileName)).toURI());
             Clip clip = AudioSystem.getClip();
@@ -27,11 +27,11 @@ public class PlaySound {
         }
     }
 
-    public static void playNotificationSound() {
+    public void playNotificationSound() {
         playSound("sounds/notification.wav");
     }
 
-    public static void playSylvainSound() {
+    public void playSylvainSound() {
         playSound("sounds/sylvain.wav");
     }
 }
