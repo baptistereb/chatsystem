@@ -31,6 +31,7 @@ public class UDPReceiver extends Thread {
         try {
             socket = new DatagramSocket(this.listeningPort);
         } catch (SocketException e) {
+            System.exit(1);
             throw new RuntimeException(e);
         }
         byte[] buf = new byte[256];
