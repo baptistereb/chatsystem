@@ -35,7 +35,7 @@ public class ChatView {
         });
     }
 
-    public void showContact() {
+    public synchronized void showContact() {
         userPanel.removeAll();
         userPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         userPanel.setPreferredSize(new Dimension(200, 0));
@@ -106,7 +106,7 @@ public class ChatView {
     }
 
 
-    private void reloadWindow() {
+    private synchronized void reloadWindow() {
         System.out.println(MessageManager.getInstance());
         if (user != null) {
             chatHistory.setText("");
@@ -125,7 +125,7 @@ public class ChatView {
     }
 
 
-    public void createForm() {
+    public synchronized void createForm() {
         frame.getContentPane().removeAll();
         frame.revalidate();
         frame.repaint();
