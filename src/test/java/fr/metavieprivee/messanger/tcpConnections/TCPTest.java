@@ -2,6 +2,7 @@ package fr.metavieprivee.messanger.tcpConnections;
 
 import fr.metavieprivee.messanger.model.MessageManager;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.util.ArrayList;
 
@@ -16,6 +17,11 @@ public class TCPTest {
         receiver = new TCPReceiver(4242);
         receiver.start();
         receiver.addObserver((message, sender_uuid) -> testMessages.add(message));
+    }
+
+    @BeforeEach
+    void clearMessages() {
+        testMessages.clear();
     }
 
     @org.junit.jupiter.api.Test
