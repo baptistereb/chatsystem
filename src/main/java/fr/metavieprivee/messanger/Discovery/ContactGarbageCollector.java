@@ -29,6 +29,7 @@ public class ContactGarbageCollector extends Thread {
                     UDPSender Sender = new UDPSender(port);
                     Sender.broadcastMessage("STILL_ALIVE "+my_uuid);
                 } catch (Exception e) {
+                    System.exit(1);
                     throw new RuntimeException(e);
                 }
             }
