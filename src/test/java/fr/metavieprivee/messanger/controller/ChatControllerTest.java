@@ -13,7 +13,7 @@ class ChatControllerTest {
 
     @BeforeAll
     static void setupTCPReceiver() {
-        TCPReceiver receiver = new TCPReceiver(4242);
+        TCPReceiver receiver = new TCPReceiver(4244);
         receiver.start();
         receiver.addObserver((message, sender_uuid) -> {
         });
@@ -21,7 +21,7 @@ class ChatControllerTest {
 
     @org.junit.jupiter.api.Test
     void sendMessage() {
-        assertDoesNotThrow(() -> ChatController.sendMessage("message", new User("username", UUID.randomUUID().toString(), "127.0.0.1", 4242)));
+        assertDoesNotThrow(() -> ChatController.sendMessage("message", new User("username", UUID.randomUUID().toString(), "127.0.0.1", 4244)));
     }
 
     @org.junit.jupiter.api.Test
