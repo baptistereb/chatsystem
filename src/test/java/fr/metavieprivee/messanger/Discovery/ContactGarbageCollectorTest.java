@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ContactGarbageCollectorTest {
-    private static final ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(31338, "me", 50);
+    private static final ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(31339, "me", 50);
     private static final User me = new User("ItsMeMario", "me", "127.0.0.1", 3141);
     private static final User pierre = new User("pierrot", "compte-de-menthe-et-cristaux", "127.0.0.1", 5926);
     private static final ContactManager contactList = ContactManager.getInstance();
@@ -20,7 +20,7 @@ public class ContactGarbageCollectorTest {
         contactList.addContact(pierre);
 
         // en lançant ça, on est certains que l'utilisateur "me" ne se déconnectera pas car il envoie et reçois des still alive
-        UDPReceiver receiver = new UDPReceiver(31338);
+        UDPReceiver receiver = new UDPReceiver(31339);
         receiver.addObserver((received, origin) -> {
             String[] parts = received.split(" ");
 
