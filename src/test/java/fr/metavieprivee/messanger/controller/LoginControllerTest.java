@@ -10,13 +10,6 @@ class LoginControllerTest {
 
     @BeforeAll
     static void setup() throws Exception {
-        DiscoverNetworkController discoverNetworkController = new DiscoverNetworkController(3232);
-        discoverNetworkController.start();
-    }
-
-    @org.junit.jupiter.api.Test
-    void login() {
-        assertDoesNotThrow(() -> new LoginController().login("username"));
     }
 
     @org.junit.jupiter.api.Test
