@@ -1,6 +1,5 @@
 package fr.metavieprivee.messanger.Discovery;
 
-import fr.metavieprivee.messanger.tcpConnections.TCPErrorException;
 import org.junit.jupiter.api.BeforeAll;
 
 import java.util.ArrayList;
