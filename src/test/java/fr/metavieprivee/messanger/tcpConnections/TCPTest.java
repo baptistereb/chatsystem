@@ -1,6 +1,7 @@
 package fr.metavieprivee.messanger.tcpConnections;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.util.ArrayList;
 
@@ -15,6 +16,11 @@ public class TCPTest {
         receiver = new TCPReceiver(4242);
         receiver.start();
         receiver.addObserver((message, sender_uuid) -> testMessages.add(message));
+    }
+
+    @BeforeEach
+    void clearMessages() {
+        testMessages.clear();
     }
 
     @org.junit.jupiter.api.Test
@@ -40,9 +46,8 @@ public class TCPTest {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        assertFalse(testMessages.isEmpty());
-        assertTrue(testMessages.contains("Hello World 2"));
-        assertTrue(testMessages.contains("Hello World 3"));
-        assertTrue(testMessages.contains("Hello World 4"));
+        assertEquals("Hello World 2", testMessages.get(0));
+        assertEquals("Hello World 3", testMessages.get(1));
+        assertEquals("Hello World 4", testMessages.get(2));
     }
 }
