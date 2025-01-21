@@ -27,8 +27,6 @@ public class TCPSender {
 
             // Envoyer le message
             LOGGER.info("[TCP] Envoi à {}:{} de : {}", serverHost, serverPort, fullMessage);
-            out.println(fullMessage);
-
         } catch (Exception e) {
             LOGGER.error("[TCP] Erreur lors de l'envoi du message");
             throw new TCPErrorException("Error Sending [" + message + "] to " + serverHost + ":" + serverPort);
