@@ -35,10 +35,7 @@ public class UDPTest {
     @org.junit.jupiter.api.Test
     void receiveNormalUDPPacket() {
         assertDoesNotThrow(() -> emitter.sendMessage("Hello World 2", "127.0.0.1"));
-        assertDoesNotThrow(() -> emitter.sendMessage("Hello World 2", "127.0.0.1"));
         assertDoesNotThrow(() -> emitter.sendMessage("Hello World 3", "127.0.0.1"));
-        assertDoesNotThrow(() -> emitter.sendMessage("Hello World 3", "127.0.0.1"));
-        assertDoesNotThrow(() -> emitter.sendMessage("Hello World 4", "127.0.0.1"));
         assertDoesNotThrow(() -> emitter.sendMessage("Hello World 4", "127.0.0.1"));
         //wait for the messages to be received
         try {
@@ -48,5 +45,7 @@ public class UDPTest {
         }
 
         //en soit y'a pas de garanti d'acheminement avec UDP
-        assertTrue(testMessages.contains("Hello World 2") || testMessages.contains("Hello World 3") || testMessages.contains("Hello World 4"));
+        assertEquals(true, testMessages.contains("Hello World 2") || testMessages.contains("Hello World 3") || testMessages.contains("Hello World 4"));
     }
+
+}
