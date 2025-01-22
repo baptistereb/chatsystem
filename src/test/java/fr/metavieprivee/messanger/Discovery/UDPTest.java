@@ -13,8 +13,8 @@ public class UDPTest {
 
     @BeforeAll
     static void setupUDPReceiver() {
-        receiver = new UDPReceiver(4242);
-        emitter = new UDPSender(4242);
+        receiver = new UDPReceiver(3643);
+        emitter = new UDPSender(3643);
         receiver.start();
         receiver.addObserver((message, inet_address) -> testMessages.add(message));
     }
