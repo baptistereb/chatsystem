@@ -44,7 +44,7 @@ public class UDPTest {
             e.printStackTrace();
         }
 
-        //en soit y'a pas de garanti d'acheminement avec UDP
+        //en soit y'a pas de garanti d'acheminement avec UDP donc on regarde si l'un des 3 packets au moins est reçu (improbable que les 3 fails)
         assertEquals(true, testMessages.contains("Hello World 2") || testMessages.contains("Hello World 3") || testMessages.contains("Hello World 4"));
     }
 
