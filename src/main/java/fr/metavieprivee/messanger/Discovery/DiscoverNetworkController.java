@@ -17,6 +17,7 @@ public class DiscoverNetworkController extends Thread {
     private static final String my_uid = UUID.randomUUID().toString();
     private static String my_pseudo = my_uid;
     private static UDPSender Sender;
+    public static UDPReceiver Receiver;
     private static final Logger LOGGER = LogManager.getLogger(DiscoverNetworkController.class);
 
     // observer
@@ -37,9 +38,9 @@ public class DiscoverNetworkController extends Thread {
     public DiscoverNetworkController(int port_clavardage) throws Exception {
         DiscoverNetworkController.port_clavardage = port_clavardage;
         Sender = new UDPSender(port_discovery);
-        UDPReceiver receiver = new UDPReceiver(port_discovery);
+        Receiver = new UDPReceiver(port_discovery);
 
-        receiver.start();
+        Receiver.start();
         Thread.sleep(1000);
         Sender.broadcastMessage("KNOCK_KNOCK");
         LOGGER.trace("Broadcast KNOCK_KNOCK message to the network");
@@ -47,7 +48,7 @@ public class DiscoverNetworkController extends Thread {
         ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(port_discovery, my_uid, 2000);
         contactGarbageCollector.start();
 
-        receiver.addObserver((received, origin) -> parseMessage(received, origin.toString()));
+        Receiver.addObserver((received, origin) -> parseMessage(received, origin.toString()));
     }
 
     public ContactManager getContactList() {
@@ -61,6 +62,10 @@ public class DiscoverNetworkController extends Thread {
                 obs.changingPseudo(reason);
             }
         }
+    }
+
+    public static String getPseudo() {
+        return my_pseudo;
     }
 
     public static void changePseudo(String inputPseudo) throws Exception {

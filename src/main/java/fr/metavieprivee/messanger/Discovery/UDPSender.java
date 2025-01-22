@@ -3,14 +3,14 @@ package fr.metavieprivee.messanger.Discovery;
 import java.net.*;
 
 public class UDPSender {
-    private static byte[] buf = new byte[1024];
-    private static int port;
+    private byte[] buf = new byte[1024];
+    private final int port;
 
-    public UDPSender(int port) {
-        UDPSender.port = port;
+    public UDPSender(int _port) {
+        port = _port;
     }
 
-    private static void setMsg(String msg) {
+    private void setMsg(String msg) {
         buf = msg.getBytes();
     }
 

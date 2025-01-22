@@ -1,6 +1,8 @@
 package fr.metavieprivee.messanger.model;
 
 import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,6 +20,8 @@ public class ContactManager {
 
     ConcurrentHashMap<String, User> contactList = new ConcurrentHashMap<>();
 
+    private static final Logger LOGGER = LogManager.getLogger(ContactManager.class);
+
     // observer
     private static final List<ContactManager.Observer> observers = new ArrayList<>();
     public interface Observer {
@@ -32,7 +36,7 @@ public class ContactManager {
 
     public synchronized void addContact(User user) {
         contactList.put(user.getID(), user);
-        showContacts();
+        LOGGER.info(showContacts());
         synchronized (observers) {
             for (ContactManager.Observer obs : observers) {
                 obs.updateContactListHandler();
@@ -42,7 +46,7 @@ public class ContactManager {
 
     public synchronized void removeContact(String uuid) {
         contactList.remove(uuid);
-        showContacts();
+        LOGGER.info(showContacts());
         synchronized (observers) {
             for (ContactManager.Observer obs : observers) {
                 obs.updateContactListHandler();
@@ -91,7 +95,7 @@ public class ContactManager {
     public synchronized  void updateUsername(String uuid, String username) {
         User user = getUserContact(uuid);
         user.setUsername(username);
-        showContacts();
+        LOGGER.info(showContacts());
         synchronized (observers) {
             for (ContactManager.Observer obs : observers) {
                 obs.updateContactListHandler();
@@ -103,7 +107,7 @@ public class ContactManager {
         User user = getUserContact(uuid);
         user.setIp(ip);
         user.setPort(port);
-        showContacts();
+        LOGGER.info(showContacts());
         synchronized (observers) {
             for (ContactManager.Observer obs : observers) {
                 obs.updateContactListHandler();
@@ -117,7 +121,7 @@ public class ContactManager {
                 contactList.remove(user.getID());
                 contactList.put(newUuid, user);
                 user.setUuid(newUuid);
-                showContacts();
+                LOGGER.info(showContacts());
             }
         }
         synchronized (observers) {
@@ -127,15 +131,15 @@ public class ContactManager {
         }
     }
 
-    public synchronized void showContacts() {
-        StringBuilder out = new StringBuilder("--------------------------------- CONTACT LIST ---------------------------------\n");
+    public synchronized String showContacts() {
+        StringBuilder out = new StringBuilder("\n--------------------------------- CONTACT LIST ---------------------------------\n");
         out.append("ID                                   | TTL | IP           | Port  | Username\n");
         out.append("--------------------------------------------------------------------------------\n");
         for (Map.Entry<String, User> entry : contactList.entrySet()) {
             out.append(entry.getValue().getID()).append(" |  ").append(entry.getValue().getTTL()).append("  | ").append(entry.getValue().getIP()).append(" | ").append(entry.getValue().getPort()).append(" | ").append(entry.getValue().getUsername()).append("\n");
         }
         out.append("--------------------------------------------------------------------------------\n");
-        System.out.println(out);
+        return out.toString();
     }
 
     public synchronized void addUniqueContact(User user) throws AlreadyTakenUsernameException {

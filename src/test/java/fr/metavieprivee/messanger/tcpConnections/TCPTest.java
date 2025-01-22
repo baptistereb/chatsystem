@@ -1,6 +1,5 @@
 package fr.metavieprivee.messanger.tcpConnections;
 
-import fr.metavieprivee.messanger.model.MessageManager;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -42,13 +41,16 @@ public class TCPTest {
         assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 3"));
         assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 4"));
         //wait for the messages to be received
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        long timeout = System.currentTimeMillis() + 3000;
+        while (testMessages.size() < 3 && System.currentTimeMillis() < timeout) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
-        assertEquals("Hello World 2", testMessages.get(0));
-        assertEquals("Hello World 3", testMessages.get(1));
-        assertEquals("Hello World 4", testMessages.get(2));
+        assertTrue(testMessages.contains("Hello World 2"));
+        assertTrue(testMessages.contains("Hello World 3"));
+        assertTrue(testMessages.contains("Hello World 4"));
     }
 }

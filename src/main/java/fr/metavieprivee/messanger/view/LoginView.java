@@ -3,7 +3,6 @@ package fr.metavieprivee.messanger.view;
 import fr.metavieprivee.messanger.controller.LoginController;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 
 public class LoginView {
     private final JFrame frame;
