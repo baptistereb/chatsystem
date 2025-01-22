@@ -38,10 +38,13 @@ public class UDPTest {
         assertDoesNotThrow(() -> emitter.sendMessage("Hello World 3", "127.0.0.1"));
         assertDoesNotThrow(() -> emitter.sendMessage("Hello World 4", "127.0.0.1"));
         //wait for the messages to be received
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        long timeout = System.currentTimeMillis() + 3000;
+        while (testMessages.size() < 1 && System.currentTimeMillis() < timeout) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
 
         //en soit y'a pas de garanti d'acheminement avec UDP donc on regarde si l'un des 3 packets au moins est reçu (improbable que les 3 fails)
