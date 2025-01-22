@@ -76,10 +76,10 @@ public class MessageManager {
 
     @Override
     public String toString() {
-        String out = "";
+        StringBuilder out = new StringBuilder();
         for (Conversation conversation : conversations) {
-            out += conversation.toString() + "\n\n";
+            out.append(conversation.toString()).append("\n\n");
         }
-        return out;
+        return out.toString();
     }
 }
