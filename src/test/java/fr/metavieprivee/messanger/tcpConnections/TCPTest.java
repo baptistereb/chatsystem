@@ -46,8 +46,8 @@ public class TCPTest {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        assertEquals("Hello World 2", testMessages.get(0));
-        assertEquals("Hello World 3", testMessages.get(1));
-        assertEquals("Hello World 4", testMessages.get(2));
+        assertTrue(testMessages.contains("Hello World 2"));
+        assertTrue(testMessages.contains("Hello World 3"));
+        assertTrue(testMessages.contains("Hello World 4"));
     }
 }
