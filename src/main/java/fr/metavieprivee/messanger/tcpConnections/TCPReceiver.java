@@ -71,7 +71,7 @@ public class TCPReceiver extends Thread {
         }
         String uuid = input.substring(0, 36);
         String message = input.substring(38);
-        LOGGER.debug("Split: UUID: {}, Timestamp: {}, Message: {}", uuid, message);
+        LOGGER.debug("Split: UUID: {}, Message: {}", uuid, message);
 
         return new SplitResult(uuid,message);
     }
