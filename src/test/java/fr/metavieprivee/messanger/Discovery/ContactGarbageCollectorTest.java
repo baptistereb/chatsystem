@@ -5,13 +5,12 @@ import fr.metavieprivee.messanger.model.ContactManager;
 import fr.metavieprivee.messanger.model.User;
 import org.junit.jupiter.api.BeforeAll;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ContactGarbageCollectorTest {
     private static final ContactGarbageCollector contactGarbageCollector = new ContactGarbageCollector(31339, "me", 50);
     private static final User me = new User("ItsMeMario", "me", "127.0.0.1", 3141);
-    private static final User pierre = new User("pierrot", "compte-de-menthe-et-cristaux", "127.0.0.1", 5926);
+    private static final User pierre = new User("pierrot", "comte-de-menthe-et-cristaux", "127.0.0.1", 5926);
     private static final ContactManager contactList = ContactManager.getInstance();
 
     @BeforeAll
@@ -30,7 +29,9 @@ public class ContactGarbageCollectorTest {
                     if (contactList.getUserContact(receiverUid) != null) {
                         contactList.updateTTL(receiverUid);
                     }
-                } catch (Exception e) {}
+                } catch (Exception e) {
+                    fail();
+                }
             }
         });
         receiver.start();
@@ -43,18 +44,22 @@ public class ContactGarbageCollectorTest {
         try {
             assertTrue(contactList.isUserKnown(me));
             assertTrue(contactList.isUserKnown(pierre));
-        } catch (AlreadyTakenUsernameException e) {}
+        } catch (AlreadyTakenUsernameException e) {
+            fail();
+        }
 
         try {
             Thread.sleep(250); // temps de 5 ttl (ici fixé à 50ms mais normalement 1 seconde (donc 5 sec avant de se faire deco)
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            fail();
         }
 
         // ici le TTL de pierre a normalement expiré mais celui de "me" a été update par ContactGarbageCollector
         try {
             assertTrue(contactList.isUserKnown(me));
             assertFalse(contactList.isUserKnown(pierre));
-        } catch (AlreadyTakenUsernameException e) {}
+        } catch (AlreadyTakenUsernameException e) {
+            fail();
+        }
     }
 }
