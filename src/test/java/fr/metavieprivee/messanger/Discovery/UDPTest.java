@@ -42,7 +42,7 @@ public class UDPTest {
         assertDoesNotThrow(() -> emitter.sendMessage("Hello World 4", "127.0.0.1"));
         //wait for the messages to be received
         try {
-            Thread.sleep(100);
+            Thread.sleep(500);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
