@@ -30,17 +30,15 @@ public class Main {
         try {
             DiscoverNetworkController discover = new DiscoverNetworkController(port_clavardage);
 
-            discover.addObserver((reason) -> {
-                CompletableFuture.runAsync(() -> {
-                    try {
-                        TimeUnit.MILLISECONDS.sleep(300);
-                        masterView.transmitError(reason);
-                        masterView.loadWindow("login");
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                });
-            });
+            discover.addObserver((reason) -> CompletableFuture.runAsync(() -> {
+                try {
+                    TimeUnit.MILLISECONDS.sleep(300);
+                    masterView.transmitError(reason);
+                    masterView.loadWindow("login");
+                } catch (InterruptedException e) {
+                    LOGGER.error("[MAIN] Interrupted Error",e);
+                }
+            }));
         } catch (Exception e){
             LOGGER.error(e);
         }
