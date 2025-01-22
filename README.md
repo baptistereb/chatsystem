@@ -30,9 +30,9 @@ mvn exec:java -Dexec.mainClass="fr.metavieprivee.messanger.Main"
 ```
 
 ### Testing
-> IN ORDER TO TEST, YOU MUST RUN THE TESTS OR THE PROGRAM, BUT NOT BOTH AT THE SAME TIME
+> **IN ORDER TO TEST, YOU MUST RUN THE TESTS OR THE PROGRAM, BUT NOT BOTH AT THE SAME TIME**
 ```bash
-mvn test
+mvn clean test
 ```
 
 ### Packaging
