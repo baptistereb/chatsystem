@@ -4,7 +4,7 @@ import java.net.*;
 
 public class UDPSender {
     private byte[] buf = new byte[1024];
-    private int port;
+    private final int port;
 
     public UDPSender(int _port) {
         port = _port;
