@@ -62,6 +62,10 @@ public class DiscoverNetworkController extends Thread {
         }
     }
 
+    public static String getPseudo() {
+        return my_pseudo;
+    }
+
     public static void changePseudo(String inputPseudo) throws Exception {
         if (!inputPseudo.matches("^[a-zA-Z0-9]{1,64}$")) {
             LOGGER.error("Invalid pseudo. nickname > 64 characters or containing invalid chars.");
