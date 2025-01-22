@@ -1,7 +1,6 @@
 package fr.metavieprivee.messanger.model;
 
 import fr.metavieprivee.messanger.Discovery.DiscoverNetworkController;
-import fr.metavieprivee.messanger.Main;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
