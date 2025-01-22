@@ -15,7 +15,11 @@ public class TCPTest {
     static void setupTCPReceiver() {
         receiver = new TCPReceiver(4242);
         receiver.start();
-        receiver.addObserver((message, sender_uuid) -> testMessages.add(message));
+        receiver.addObserver((message, sender) -> {
+            if (message.startsWith("TCP ")) {
+                testMessages.add(message);
+            }
+        });
     }
 
     @BeforeEach
@@ -37,9 +41,9 @@ public class TCPTest {
 
     @org.junit.jupiter.api.Test
     void receiveNormalTCPPacket() {
-        assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 2"));
-        assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 3"));
-        assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 4"));
+        assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "TCP Hello World 2"));
+        assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "TCP Hello World 3"));
+        assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "TCP Hello World 4"));
         //wait for the messages to be received
         long timeout = System.currentTimeMillis() + 3000;
         while (testMessages.size() < 3 && System.currentTimeMillis() < timeout) {
@@ -49,8 +53,8 @@ public class TCPTest {
                 e.printStackTrace();
             }
         }
-        assertTrue(testMessages.contains("Hello World 2"));
-        assertTrue(testMessages.contains("Hello World 3"));
-        assertTrue(testMessages.contains("Hello World 4"));
+        assertTrue(testMessages.contains("TCP Hello World 2"));
+        assertTrue(testMessages.contains("TCP Hello World 3"));
+        assertTrue(testMessages.contains("TCP Hello World 4"));
     }
 }
