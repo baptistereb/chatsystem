@@ -48,9 +48,5 @@ public class UDPTest {
         }
 
         //en soit y'a pas de garanti d'acheminement avec UDP
-        /*assertFalse(testMessages.isEmpty());
-        assertTrue(testMessages.contains("Hello World 2"));
-        assertTrue(testMessages.contains("Hello World 3"));
-        assertTrue(testMessages.contains("Hello World 4"));*/
+        assertTrue(testMessages.contains("Hello World 2") || testMessages.contains("Hello World 3") || testMessages.contains("Hello World 4"));
     }
-}
