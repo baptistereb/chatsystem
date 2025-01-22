@@ -41,10 +41,13 @@ public class TCPTest {
         assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 3"));
         assertDoesNotThrow(() -> TCPSender.sendMessage("127.0.0.1", 4242, "Hello World 4"));
         //wait for the messages to be received
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        long timeout = System.currentTimeMillis() + 3000;
+        while (testMessages.size() < 3 && System.currentTimeMillis() < timeout) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
         assertTrue(testMessages.contains("Hello World 2"));
         assertTrue(testMessages.contains("Hello World 3"));
