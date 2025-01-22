@@ -5,7 +5,7 @@ import java.util.Date;
 public class Message {
     private final User sender;
     private final User recipient;
-    private final Date time; // not implemented yet
+    private final Date time;
     private final String content;
 
     public Message(User sender, User recipient, String content) {
