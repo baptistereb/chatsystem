@@ -16,14 +16,8 @@ public class TCPSender {
         try (Socket socket = new Socket(serverHost, serverPort);
              PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
 
-            // Obtenir et formater l'horodatage
-            LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-            String timestamp = now.format(formatter);
-
-            // Ajouter l'horodatage au message
             String my_uuid = DiscoverNetworkController.getMy_UUID();
-            String fullMessage = my_uuid + "::[" + timestamp + "] " + "::" + message;
+            String fullMessage = my_uuid + "::" + message;
 
             // Envoyer le message
             LOGGER.info("[TCP] Envoi à {}:{} de : {}", serverHost, serverPort, fullMessage);
