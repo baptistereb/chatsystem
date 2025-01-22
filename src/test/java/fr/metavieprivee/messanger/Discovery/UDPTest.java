@@ -16,7 +16,11 @@ public class UDPTest {
         receiver = new UDPReceiver(3643);
         emitter = new UDPSender(3643);
         receiver.start();
-        receiver.addObserver((message, inet_address) -> testMessages.add(message));
+        receiver.addObserver((message, sender) -> {
+            if (message.startsWith("UDP ")) {
+                testMessages.add(message);
+            }
+        });
     }
 
     @org.junit.jupiter.api.Test
@@ -34,12 +38,12 @@ public class UDPTest {
 
     @org.junit.jupiter.api.Test
     void receiveNormalUDPPacket() {
-        assertDoesNotThrow(() -> emitter.sendMessage("Hello World 2", "127.0.0.1"));
-        assertDoesNotThrow(() -> emitter.sendMessage("Hello World 3", "127.0.0.1"));
-        assertDoesNotThrow(() -> emitter.sendMessage("Hello World 4", "127.0.0.1"));
+        assertDoesNotThrow(() -> emitter.sendMessage("UDP Hello World 2", "127.0.0.1"));
+        assertDoesNotThrow(() -> emitter.sendMessage("UDP Hello World 3", "127.0.0.1"));
+        assertDoesNotThrow(() -> emitter.sendMessage("UDP Hello World 4", "127.0.0.1"));
         //wait for the messages to be received
         long timeout = System.currentTimeMillis() + 3000;
-        while (testMessages.size() < 1 && System.currentTimeMillis() < timeout) {
+        while (testMessages.isEmpty() && System.currentTimeMillis() < timeout) {
             try {
                 Thread.sleep(10);
             } catch (InterruptedException e) {
@@ -48,7 +52,7 @@ public class UDPTest {
         }
 
         //en soit y'a pas de garanti d'acheminement avec UDP donc on regarde si l'un des 3 packets au moins est reçu (improbable que les 3 fails)
-        assertEquals(true, testMessages.contains("Hello World 2") || testMessages.contains("Hello World 3") || testMessages.contains("Hello World 4"));
+        assertTrue(testMessages.contains("UDP Hello World 2") || testMessages.contains("UDP Hello World 3") || testMessages.contains("UDP Hello World 4"));
     }
 
 }
