@@ -56,8 +56,4 @@ public class TranslationManager {
     public static void toggleLanguage() {
         currentLanguage = languages.values()[(currentLanguage.ordinal() + 1) % languages.values().length];
     }
-
-    public static languages getCurrentLanguage() {
-        return currentLanguage;
-    }
 }
