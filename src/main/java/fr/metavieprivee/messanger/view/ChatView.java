@@ -107,7 +107,6 @@ public class ChatView {
 
 
     private synchronized void reloadWindow() {
-        System.out.println(MessageManager.getInstance());
         if (user != null) {
             chatHistory.setText("");
             SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss");
