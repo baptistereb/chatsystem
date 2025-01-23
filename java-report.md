@@ -102,6 +102,9 @@ To ensure a better workflow, we used Git and followed a branching strategy.We di
 
 For each pull request, we waited for a code review and made sure all tests passed before merging it into the main branch.
 
+![Git Branching Strategy](branch.png)
+<center><b>Figure 1</b>: Example of our commit history</center>
+
 When we experienced some bugs, we created issues on GitHub to track them and solve them later. This allowed us to keep track of all the bugs and features we needed to implement.
 
 ### Code Structure and MVC
