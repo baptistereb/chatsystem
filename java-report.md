@@ -98,9 +98,11 @@ The tests were written using JUnit and cover nearly the entire codebase, with th
 Tests are executed on an Ubuntu virtual machine, which compiles and runs our test suite using `mvn test`.
 
 ### GIT
-To ensure a better workflow, we used Git and followed a branching strategy. All contributions were merged through `Pull Requests`.
+To ensure a better workflow, we used Git and followed a branching strategy.We did a branch for all features and worked separately in different branch to be more efficient. All contributions were merged through `Pull Requests`.
 
 For each pull request, we waited for a code review and made sure all tests passed before merging it into the main branch.
+
+When we experienced some bugs, we created issues on GitHub to track them and solve them later. This allowed us to keep track of all the bugs and features we needed to implement.
 
 ### Code Structure and MVC
 
@@ -115,7 +117,7 @@ The main function also initializes the `MasterView`, which manages the instantia
 ### Agile Method
 Given that our team consisted of only two members, we adopted a simplified Agile methodology to manage our development process.
 
-We held regular "meetings"(we are only 2) at the end of each sprint to discuss progress, define the next steps, and prioritize tasks. These sprints allowed us to divide the project into manageable iterations and ensure we stayed on track.
+We held regular "meetings" (even if we are only 2) at the end of each sprint to discuss progress, define the next steps, and prioritize tasks. These sprints allowed us to divide the project into manageable iterations and ensure we stayed on track.
 
 Our approach focused on iterative improvements, clear communication, and regular retrospectives to adjust our objectives as necessary.
 
@@ -126,4 +128,4 @@ We created detailed user stories to define the desired functionality from the us
 
 Our sprints lasted 3 days each. At the beginning of the project, we didn’t realize that using Jira was necessary, so only the last 5 sprints were well-organized and fully utilized. Despite this, Jira proved to be invaluable in helping us distribute tasks evenly and maintain a clear overview of the project’s progress and priorities.
 
-This tool enabled us to collaborate efficiently, plan ahead, and adjust our work dynamically based on our sprint retrospectives.
+This tool enabled us to collaborate efficiently, plan ahead, and adjust our work dynamically based on our sprint retrospectives. Now we learned how to use Jira and the Agile method, we will use it for our next project.
