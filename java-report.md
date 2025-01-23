@@ -59,8 +59,8 @@ This class is responsible for managing the TTL of contacts and sending 'STILL_AL
 Now, let's review how we designed the GUI for the chat window. let's take a look at the function createForm() in the ChatView class.
     
 ```java
-    titleLabel.setForeground(ThemeManager.getTextColor());
-    contactPanel.setBackground(ThemeManager.getBackgroundColor());
+titleLabel.setForeground(ThemeManager.getTextColor());
+contactPanel.setBackground(ThemeManager.getBackgroundColor());
 ```
 First, as you can see above, we use the ThemeManager to set the color of the text and the background of the panel. This allows us to easily switch between different themes without changing the code in multiple places. Now we can switch between dark mode, light mode, colorblind mode, and the Matrix easter egg mode using the ThemeManager.
 \
@@ -70,20 +70,60 @@ As you can see in the code, we designed our window with a main panel that contai
 Finally now let's see how we implemented the contact panel in the ChatView class.
 
 ```java
-    if (MessageManager.isConversationRead(user)) {
-        statusLabel.setBackground(ThemeManager.getBorderColor());
-    } else {
-        statusLabel.setBackground(ThemeManager.getAccentColor());
-    }
+if (MessageManager.isConversationRead(user)) {
+    statusLabel.setBackground(ThemeManager.getBorderColor());
+} else {
+    statusLabel.setBackground(ThemeManager.getAccentColor());
+}
 ```
 Here we use the MessageManager to check if the conversation with a specific user is read or not. If the conversation is read, the status label is set to the border color, indicating that the user has read the messages. If the conversation is unread, the status label is set to the accent color, indicating that there are unread messages. This feature helps users keep track of their conversations and ensures that they do not miss any important messages. The color coding makes it easy for users to identify which conversations need their attention, enhancing the overall user experience.
 
 ```java        
-    if(user.isMute()) {
-        muteSymbol = new JLabel(new ImageIcon(scaledMuteSymbole));
-    } else {
-        muteSymbol = new JLabel(new ImageIcon(scaledNoMuteSymbole));
-    }
+if(user.isMute()) {
+    muteSymbol = new JLabel(new ImageIcon(scaledMuteSymbole));
+} else {
+    muteSymbol = new JLabel(new ImageIcon(scaledNoMuteSymbole));
+}
 ```
 
 Here, we use the user object to check whether the user is muted. If the user is muted, the mute symbol is updated to the mute icon. By using an observer, the application can play a sound when a new message is received, unless the user is muted.
+
+## Project Management (PDLA + Project Management)
+
+### Testing
+To improve code quality, we heavily relied on testing and implemented continuous integration using GitHub Actions. This setup allowed us to be notified via email if any `push` broke the tests.
+
+The tests were written using JUnit and cover nearly the entire codebase, with the exception of the GUI.
+
+Tests are executed on an Ubuntu virtual machine, which compiles and runs our test suite using `mvn test`.
+
+### GIT
+To ensure a better workflow, we used Git and followed a branching strategy. All contributions were merged through `Pull Requests`.
+
+For each pull request, we waited for a code review and made sure all tests passed before merging it into the main branch.
+
+### Code Structure and MVC
+
+The code was designed following an MVC (Model-View-Controller) pattern, as documented in the codebase and visible in the UML diagrams located in the "uml" directory of the Git repository.
+
+There are also two additional packages dedicated to the `Discover Network` functionality and TCP message exchange.
+
+The main function launches the `Discover Network` module, which operates on a separate thread and uses UDP messages to handle its operations. This part of the code is linked to the "ContactManager" model.
+
+The main function also initializes the `MasterView`, which manages the instantiation of different views based on the application’s pages. These views instantiate their respective controllers. The controllers and views heavily interact with the models.
+
+### Agile Method
+Given that our team consisted of only two members, we adopted a simplified Agile methodology to manage our development process.
+
+We held regular "meetings"(we are only 2) at the end of each sprint to discuss progress, define the next steps, and prioritize tasks. These sprints allowed us to divide the project into manageable iterations and ensure we stayed on track.
+
+Our approach focused on iterative improvements, clear communication, and regular retrospectives to adjust our objectives as necessary.
+
+### Jira
+To manage the development of the chat system, we utilized Jira for task and project tracking.
+
+We created detailed user stories to define the desired functionality from the user's perspective. These user stories were further broken down into smaller tasks to make them more manageable. Additionally, we organized related stories and tasks under epics to structure the project effectively.
+
+Our sprints lasted 3 days each. At the beginning of the project, we didn’t realize that using Jira was necessary, so only the last 5 sprints were well-organized and fully utilized. Despite this, Jira proved to be invaluable in helping us distribute tasks evenly and maintain a clear overview of the project’s progress and priorities.
+
+This tool enabled us to collaborate efficiently, plan ahead, and adjust our work dynamically based on our sprint retrospectives.
